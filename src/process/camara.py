@@ -272,7 +272,7 @@ def projetos(mat: pd.DataFrame, autores: pd.DataFrame, c: dict, anos: list[int])
     out["origem"] = a["origem"].fillna("Sem autor registrado").values
     out["autores"] = a["autores"].fillna("").values
     out["autores_ids"] = a["autores_ids"].values
-    return out
+    return out.sort_values(["data_apresentacao", "id_materia"], ascending=False).reset_index(drop=True)
 
 
 def lista_materias(mat: pd.DataFrame, autores: pd.DataFrame) -> pd.DataFrame:

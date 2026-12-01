@@ -147,3 +147,12 @@ def test_presenca_e_votacoes(dados):
         d.filtrar_votacoes(vt, so_divergencia=True)["abstencao"].map(len)).gt(0).all()
     pid = int(dados["votos"]["id_parlamentar"].iloc[0])
     assert d.filtrar_votacoes(vt, id_parlamentar=pid)["ids"].map(lambda i: pid in i).all()
+
+
+def test_listas_do_mais_recente_para_o_mais_antigo(dados):
+    for nome, coluna in (("projetos", "data_apresentacao"), ("materias", "data_apresentacao"), ("normas", "data")):
+        datas = d.filtrar(dados[nome])[coluna]
+        assert datas.is_monotonic_decreasing, nome
+    assert d.filtrar(dados["projetos"], ano=2025)["data_apresentacao"].is_monotonic_decreasing
+    em = d.filtrar_emendas(dados["emendas"])
+    assert em["data_apresentacao"].is_monotonic_decreasing
