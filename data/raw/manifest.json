@@ -5987,30 +5987,30 @@
   "camara_sapl/materias-2022.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/materialegislativa/?ano=2022",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-11-04T14:54:13Z",
+    "baixado_em": "2026-12-01T14:18:11Z",
     "bytes": 17797898,
-    "sha256": "a0d9f01d97db05e6876237c5f98782ad161638a58f9af13fc9149571f3c475f7"
+    "sha256": "5e6c2b36ae1bfba22b536125e029c0385e6144d3f2bb9e246b7126aae8c8979b"
   },
   "camara_sapl/materias-2023.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/materialegislativa/?ano=2023",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-11-04T15:00:03Z",
+    "baixado_em": "2026-12-01T14:24:01Z",
     "bytes": 21566189,
-    "sha256": "2deb115b5535539d47e5cf00f0e90d6d71392eb00b0e752f471fb52dcdaafb86"
+    "sha256": "0d1208b740c0613f4b9527f851598be0378618728e5d48dbb6255c059c63b6c6"
   },
   "camara_sapl/materias-2024.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/materialegislativa/?ano=2024",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-11-04T15:07:44Z",
-    "bytes": 12965987,
-    "sha256": "4fdc824cd9c3b3dc4beaa22de153ac1c2f3ec0cbd923006c41d2ccef4db83074"
+    "baixado_em": "2026-12-01T14:29:26Z",
+    "bytes": 12965985,
+    "sha256": "8e3baeb7d254bf07f356afb772d0a88c984c17f393a487d922f2e9b8e71addd1"
   },
   "camara_sapl/materias-2025.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/materialegislativa/?ano=2025",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-11-04T15:13:27Z",
-    "bytes": 16352253,
-    "sha256": "1d2543355bab2a72eccb16e57e0593738563d96d9ae41e37945a7c18a10fd999"
+    "baixado_em": "2026-12-01T14:34:42Z",
+    "bytes": 16352260,
+    "sha256": "3b6cb612245819c5428c1543c6bf2ced4981c0969c2b1f157689e48845245180"
   },
   "camara_sapl/materias-2026.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/materialegislativa/?ano=2026",
@@ -6029,30 +6029,30 @@
   "camara_sapl/normas-2022.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/norma/normajuridica/?ano=2022",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-11-04T14:54:18Z",
+    "baixado_em": "2026-12-01T14:18:15Z",
     "bytes": 424688,
-    "sha256": "3a74733dde7f9d4b4c36d49b0c98429ac2c0582d7a86399b0cb2da6c4f3a5f8d"
+    "sha256": "116410d1b4c280bf45dd035077dd2c10d4ca0d013e87e3f995ce62df92da304b"
   },
   "camara_sapl/normas-2023.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/norma/normajuridica/?ano=2023",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-11-04T15:00:09Z",
-    "bytes": 493313,
-    "sha256": "43389d3ae4c7e62a06b698a71d06ec4345c7989b0115deeba8353f0b9e09f6d3"
+    "baixado_em": "2026-12-01T14:24:06Z",
+    "bytes": 493442,
+    "sha256": "7cc8accbc311503924d6d3efb05c36bb464b2a9a4890e5d45631b21fff57a2a2"
   },
   "camara_sapl/normas-2024.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/norma/normajuridica/?ano=2024",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-11-04T15:07:49Z",
-    "bytes": 494659,
-    "sha256": "a856d04d807d34becd2e96fb9ac220134de4854a6cb49d0c8540066b4c47d997"
+    "baixado_em": "2026-12-01T14:29:32Z",
+    "bytes": 494746,
+    "sha256": "97d52d3efe8ec8454b3d82c8674ab28b1669832c78b8e660c86bca7e012f454c"
   },
   "camara_sapl/normas-2025.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/norma/normajuridica/?ano=2025",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-11-04T15:13:34Z",
-    "bytes": 573161,
-    "sha256": "69886c5e06446de67a3f88619e5a6b4eb804b2a350f631c8441438032d14c6b1"
+    "baixado_em": "2026-12-01T14:34:48Z",
+    "bytes": 573202,
+    "sha256": "3fe417bb1149e82e34f09d603f89b602441641107fbe363dae60e986ec1f7959"
   },
   "camara_sapl/normas-2026.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/norma/normajuridica/?ano=2026",
@@ -6134,30 +6134,30 @@
   "camara_sapl/tramitacoes_projetos-2021.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/tramitacao/?materia=<id> (projetos de lei de 2021)",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-11-04T14:51:06Z",
+    "baixado_em": "2026-12-01T14:15:34Z",
     "bytes": 6370625,
-    "sha256": "65deab2162d063b24cbfaeb153e7b35adcf6f465e9662c5c1d2ad04c086d5cb8"
+    "sha256": "e54fd314bef4eba24e504cbbd98b9da8c76531afb19282d00030b03e5f02940a"
   },
   "camara_sapl/tramitacoes_projetos-2022.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/tramitacao/?materia=<id> (projetos de lei de 2022)",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-11-04T14:56:48Z",
+    "baixado_em": "2026-12-01T14:20:40Z",
     "bytes": 3018838,
-    "sha256": "250150f2dd431bea1a40f73469a819444468049baf353b0caed53edd2c35f026"
+    "sha256": "d8212b5c8a84f4ba727edca3715a14db5887470d0731b8e6b4afdad9f892f8cc"
   },
   "camara_sapl/tramitacoes_projetos-2023.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/tramitacao/?materia=<id> (projetos de lei de 2023)",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-11-04T15:04:28Z",
-    "bytes": 4604293,
-    "sha256": "0448908522c06321d73cc427aa1908c374546376d7019e729dbe35b39542d054"
+    "baixado_em": "2026-12-01T14:27:34Z",
+    "bytes": 4608893,
+    "sha256": "ed1bf7aaccfd7003c7645b2a0998fb94400e6b560ed0db9a2d07999a81d3ca3a"
   },
   "camara_sapl/tramitacoes_projetos-2024.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/tramitacao/?materia=<id> (projetos de lei de 2024)",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-11-04T15:11:11Z",
-    "bytes": 3408559,
-    "sha256": "e8ae2733786fcb8ea446c2d673f6a1a6f7a431745b98f94a85f8087cc5faf4ad"
+    "baixado_em": "2026-12-01T14:32:25Z",
+    "bytes": 3423906,
+    "sha256": "ff7cff9a0825f51580947a69276da8c3e833cae9ba7d06534a461a9a98f79269"
   },
   "camara_sapl/tramitacoes_projetos-2025.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/tramitacao/?materia=<id> (projetos de lei de 2025)",
