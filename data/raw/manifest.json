@@ -3145,7 +3145,7 @@
   "camara_sapl/emendas.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/materialegislativa/?tipo=65|66&ano=AAAA",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-11-23T21:05:08Z",
+    "baixado_em": "2026-12-01T14:46:17Z",
     "bytes": 458263,
     "sha256": "3a728fa8f94633068047a27dffaa8c2ce477e6903374dd5e72994a9f83b89714"
   },
@@ -6015,9 +6015,9 @@
   "camara_sapl/materias-2026.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/materialegislativa/?ano=2026",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-11-04T15:21:08Z",
-    "bytes": 14550969,
-    "sha256": "e12ac5246e6efb160f17b837837842e3dbc5ec18aff3af01ca57b75aea5be715"
+    "baixado_em": "2026-12-01T14:41:19Z",
+    "bytes": 16038794,
+    "sha256": "6c197d1da4957012f621f43586567135db997567e610b0098da6bb7ab5167e1c"
   },
   "camara_sapl/normas-2021.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/norma/normajuridica/?ano=2021",
@@ -6057,16 +6057,16 @@
   "camara_sapl/normas-2026.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/norma/normajuridica/?ano=2026",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-11-04T15:21:13Z",
-    "bytes": 401890,
-    "sha256": "ac236fe906ae549f36a04abc935d27ae4aa00b29fc3c3c39faf644de377d13e3"
+    "baixado_em": "2026-12-01T14:41:23Z",
+    "bytes": 454557,
+    "sha256": "7d3a0f4f3d3af76fe16e02e2c62a11a1f40c6370f1fbbb25a83ad9f853795985"
   },
   "camara_sapl/ordemdia.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/sessao/ordemdia/?o=id",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-11-23T22:04:57Z",
-    "bytes": 9476806,
-    "sha256": "5697082b4d7f36b93c881cd5498fd3e2b75c417d040b4c85a69123fabf48575e"
+    "baixado_em": "2026-12-01T14:49:16Z",
+    "bytes": 9504855,
+    "sha256": "d7593b12423a159be2b5b9bf7d68840cc5f704e73847b89b5d1d0b6d16685664"
   },
   "camara_sapl/parlamentares.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/parlamentares/parlamentar/",
@@ -6090,11 +6090,11 @@
     "sha256": "5a93af1a44768c7c446846f5db2402d85ac960b2a2b966c795d0e000e0ddd542"
   },
   "camara_sapl/sessoes.json": {
-    "url": "https://sapl.joaopessoa.pb.leg.br/api/sessao/sessaoplenaria/",
+    "url": "https://sapl.joaopessoa.pb.leg.br/api/sessao/sessaoplenaria/?o=id",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-12-01T14:04:15Z",
-    "bytes": 1474482,
-    "sha256": "abe6491566d896fd651c95823bdf835ab6fcb0b26eaff1c5cbd54582d203ef63"
+    "baixado_em": "2026-12-01T14:53:09Z",
+    "bytes": 1474481,
+    "sha256": "4d01f1a4a3822ec9fcc4c1170aba95c13e29a127110130c1bb68bc11002f7379"
   },
   "camara_sapl/status_tramitacao.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/statustramitacao/",
@@ -6162,16 +6162,16 @@
   "camara_sapl/tramitacoes_projetos-2025.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/tramitacao/?materia=<id> (projetos de lei de 2025)",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-11-04T15:18:55Z",
-    "bytes": 5867607,
-    "sha256": "60a27831f364354255511ccf2626f3aa36158f5ed1919722a18beff9a84d2189"
+    "baixado_em": "2026-12-01T14:39:07Z",
+    "bytes": 5989228,
+    "sha256": "b0d36102c70cb6f509ab322f67a0bec2a6c964b12235125c5bd5c04f74fff6b5"
   },
   "camara_sapl/tramitacoes_projetos-2026.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/tramitacao/?materia=<id> (projetos de lei de 2026)",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-11-04T15:26:23Z",
-    "bytes": 3899350,
-    "sha256": "4494b18be6e8a5a3508f44383c7c490df563df8199d08b10f9a64f94ecd78886"
+    "baixado_em": "2026-12-01T14:46:04Z",
+    "bytes": 4728997,
+    "sha256": "4ce92b752c1b5ec977ad0f75a2b3248c7e3593051306e3b29caf13570260c943"
   },
   "camara_sapl/votoparlamentar.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/sessao/votoparlamentar/?o=id",

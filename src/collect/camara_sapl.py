@@ -42,6 +42,7 @@ API = "https://sapl.joaopessoa.pb.leg.br/api/"
 FONTE = "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)"
 PASTA = DATA_RAW / "camara_sapl"
 TENTATIVAS = 8
+TENTATIVAS_CONSULTA = 3
 POR_PAGINA = 100
 PARALELO = 2
 
@@ -87,21 +88,30 @@ def consultar(caminho: str, paralelo: int = PARALELO, **params) -> list[dict]:
     Sem ordenação explícita, algumas listas (a ordem do dia, por exemplo) mudam de ordem entre uma
     página e outra: registros vêm repetidos e outros somem, com o total certo. Por isso a consulta
     pede `o=id` e confere que nenhum id se repete.
+
+    Se a lista muda durante a consulta (votos registrados numa reunião em andamento, por exemplo), o
+    total da primeira página não bate com as linhas recebidas: a consulta inteira é refeita, até
+    TENTATIVAS_CONSULTA vezes, antes de desistir.
     """
     params.setdefault("o", "id")
-    primeira = _get(caminho, page_size=POR_PAGINA, page=1, **params)
-    total = primeira["pagination"]["total_entries"]
-    paginas = math.ceil(total / POR_PAGINA)
-    with ThreadPoolExecutor(paralelo) as ex:
-        res = [primeira["results"]] + list(ex.map(
-            lambda p: _get(caminho, page_size=POR_PAGINA, page=p, **params)["results"], range(2, paginas + 1)))
-    linhas = [r for pagina in res for r in pagina]
-    if len(linhas) != total:
-        raise RuntimeError(f"{caminho} {params}: {len(linhas)} linhas, a API informa {total}")
-    ids = [r["id"] for r in linhas if "id" in r]
-    if len(ids) != len(set(ids)):
-        raise RuntimeError(f"{caminho} {params}: {len(ids) - len(set(ids))} registros repetidos entre as páginas")
-    return linhas
+    for tentativa in range(1, TENTATIVAS_CONSULTA + 1):
+        primeira = _get(caminho, page_size=POR_PAGINA, page=1, **params)
+        total = primeira["pagination"]["total_entries"]
+        paginas = math.ceil(total / POR_PAGINA)
+        with ThreadPoolExecutor(paralelo) as ex:
+            res = [primeira["results"]] + list(ex.map(
+                lambda p: _get(caminho, page_size=POR_PAGINA, page=p, **params)["results"], range(2, paginas + 1)))
+        linhas = [r for pagina in res for r in pagina]
+        ids = [r["id"] for r in linhas if "id" in r]
+        if len(linhas) == total and len(ids) == len(set(ids)):
+            return linhas
+        problema = (f"{len(linhas)} linhas, a API informa {total}" if len(linhas) != total
+                    else f"{len(ids) - len(set(ids))} registros repetidos entre as páginas")
+        if tentativa < TENTATIVAS_CONSULTA:
+            print(f"[aviso] {caminho} {params}: {problema}; a lista mudou durante a consulta, refazendo "
+                  f"({tentativa}/{TENTATIVAS_CONSULTA})")
+            time.sleep(60)
+    raise RuntimeError(f"{caminho} {params}: {problema}")
 
 
 def _salvar(nome: str, dados, url: str) -> None:
