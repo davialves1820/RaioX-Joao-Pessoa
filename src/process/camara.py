@@ -1,8 +1,7 @@
 """Processa os dados da Câmara Municipal: vereadores, produção legislativa, projetos, subsídio e
 folha de pessoal.
 
-A presença nas sessões fica de fora: o registro de presença do SAPL é incompleto (a ata da
-7ª sessão ordinária de 06/03/2025 lista vereadores presentes que o registro não tem; ver docs/camara.md).
+A presença nas sessões vem das atas, em src/process/camara_sessoes.py.
 
 Entradas: data/raw/camara_sapl/*.json (src/collect/camara_sapl.py), data/raw/tce_pb/servidores-AAAA.zip
 (src/collect/tce_pb.py), data/raw/siconfi/rgf-legislativo-*.json (src/collect/siconfi.py) e
@@ -21,11 +20,15 @@ Saídas (data/processed/camara/):
 - rgf.csv            despesa com pessoal da Câmara e limites da LRF (RGF do SICONFI)
 - metadados.json
 
-Uso: python -m src.process.camara
+Uso: python -m src.process.camara [--so-sapl]
+  --so-sapl  refaz só o que vem do SAPL (vereadores, matérias, projetos, normas, sessões) e mantém
+             subsídio, folha, despesas e RGF como estão; usado pela atualização automática semanal,
+             que não baixa a folha, os empenhos de todos os anos nem o SICONFI
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import zipfile
@@ -451,7 +454,7 @@ def checar(mat: pd.DataFrame, aut: pd.DataFrame, proj: pd.DataFrame, ver: pd.Dat
     }
 
 
-def main() -> None:
+def main(so_sapl: bool = False) -> None:
     SAIDA.mkdir(parents=True, exist_ok=True)
     anos = _anos()
     c = cadastros()
@@ -461,10 +464,17 @@ def main() -> None:
     autores = autores_por_materia(aut, c)
     proj = projetos(mat, autores, c, anos)
     resumo = checar(mat, aut, proj, ver)
-    por_elemento, diarias = despesas_camara()
-    contas = rgf()
-    df_folha = ler_folha([a for a in anos if (RAW_TCE / f"servidores-{a}.zip").exists()])
-    sub, sem_par = subsidio(df_folha, ver)
+    anterior = json.loads((SAIDA / "metadados.json").read_text(encoding="utf-8")) if so_sapl else {}
+    if so_sapl:
+        # subsídio, folha, despesas e RGF ficam como estão; o subsídio é relido para as checagens
+        sub = pd.read_csv(SAIDA / "subsidio.csv", dtype={"ano_mes": str})
+        ultimo_mes_folha, sem_par = anterior["ultimo_mes_folha"], anterior["eletivos_sem_correspondencia_no_sapl"]
+    else:
+        por_elemento, diarias = despesas_camara()
+        contas = rgf()
+        df_folha = ler_folha([a for a in anos if (RAW_TCE / f"servidores-{a}.zip").exists()])
+        sub, sem_par = subsidio(df_folha, ver)
+        ultimo_mes_folha = df_folha["ano_mes"].max()
 
     ver.to_csv(SAIDA / "vereadores.csv", index=False)
     producao(aut).to_csv(SAIDA / "producao.csv", index=False)
@@ -472,18 +482,21 @@ def main() -> None:
     lista_materias(mat, autores).to_parquet(SAIDA / "materias.parquet", index=False)
     lista_normas(c, anos).to_parquet(SAIDA / "normas.parquet", index=False)
     lista_sessoes().to_csv(SAIDA / "sessoes.csv", index=False)
-    sub.to_csv(SAIDA / "subsidio.csv", index=False)
-    folha_cargos(df_folha).to_csv(SAIDA / "folha_cargos.csv", index=False)
-    por_elemento.to_csv(SAIDA / "despesas_por_elemento.csv", index=False)
-    diarias.to_csv(SAIDA / "diarias.csv", index=False)
-    contas.to_csv(SAIDA / "rgf.csv", index=False)
+    if not so_sapl:
+        sub.to_csv(SAIDA / "subsidio.csv", index=False)
+        folha_cargos(df_folha).to_csv(SAIDA / "folha_cargos.csv", index=False)
+        por_elemento.to_csv(SAIDA / "despesas_por_elemento.csv", index=False)
+        diarias.to_csv(SAIDA / "diarias.csv", index=False)
+        contas.to_csv(SAIDA / "rgf.csv", index=False)
 
     manifest = load_manifest()
     meta = {
         "gerado_em": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "anos": anos,
         "legislaturas": list(LEGISLATURAS_CAMARA),
-        "ultimo_mes_folha": df_folha["ano_mes"].max(),
+        "ultimo_mes_folha": ultimo_mes_folha,
+        "folha_despesas_rgf_gerados_em": anterior.get("folha_despesas_rgf_gerados_em", anterior.get("gerado_em"))
+        if so_sapl else datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "checagens": resumo,
         "eletivos_sem_correspondencia_no_sapl": sem_par,
         "subsidio_fora_do_periodo_no_sapl": fora_do_periodo(sub, ver),
@@ -503,8 +516,14 @@ def main() -> None:
                 "vereador": 26000.0, "presidente": 32000.0, "vigencia": "2025-01-01 a 2028-12-31",
             },
         },
-        "arquivos_brutos": {k: v for k, v in manifest.items()
-                            if k.startswith(("camara_sapl/", "tce_pb/servidores-", "siconfi/rgf-legislativo-"))},
+        "arquivos_brutos": {
+            # no modo só SAPL, os arquivos da folha e do RGF são os da última rodada completa
+            **{k: v for k, v in anterior.get("arquivos_brutos", {}).items() if not k.startswith("camara_sapl/")},
+            # atas e emendas (subpastas) ficam nos metadados de camara_sessoes e camara_emendas
+            **{k: v for k, v in manifest.items()
+               if (k.startswith("camara_sapl/") and k.count("/") == 1)
+               or (not so_sapl and k.startswith(("tce_pb/servidores-", "siconfi/rgf-legislativo-")))},
+        },
     }
     (SAIDA / "metadados.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(mat):,} matérias ({anos[0]}–{anos[-1]}), {len(proj):,} projetos de lei, "
@@ -515,4 +534,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--so-sapl", action="store_true")
+    main(p.parse_args().so_sapl)

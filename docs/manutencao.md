@@ -86,7 +86,7 @@ O Streamlit Cloud publica a nova versão a cada push na `main`.
 | Unidades de saúde e equipes (CNES) | todo mês | `python -m src.collect.cnes --atualizar` e `python -m src.collect.cnes_base --force`, depois `python -m src.process.servicos` |
 | Escolas e matrículas (INEP) | uma vez por ano | `python -m src.collect.inep_catalogo --force`; para os microdados de outro ano, mude `ANO` em `src/collect/inep_microdados.py` (o processamento usa esse ano) e rode `python -m src.collect.inep_microdados` |
 | Praças, parques e bairros da Prefeitura (Filipeia) | quando a Prefeitura atualizar | exportação manual (ver acima) |
-| Câmara: matérias e sessões (SAPL), folha e despesas (TCE-PB), RGF (SICONFI) | toda semana há matérias novas; a folha sai por mês; o RGF, por quadrimestre | `python -m src.collect.camara_sapl --atualizar`, `python -m src.collect.tce_pb --atualizar` e `python -m src.collect.siconfi`; depois `python -m src.process.despesas`, `python -m src.process.camara`, `python -m src.process.camara_pedidos`, `python -m src.process.camara_emendas` e `python -m src.process.camara_sessoes` (antes, `python -m src.collect.camara_emendas` e `python -m src.collect.camara_sessoes --atualizar`) |
+| Câmara: matérias e sessões (SAPL), folha e despesas (TCE-PB), RGF (SICONFI) | toda semana há matérias novas (a parte do SAPL é automática, ver abaixo); a folha sai por mês; o RGF, por quadrimestre | `python -m src.collect.camara_sapl --atualizar`, `python -m src.collect.tce_pb --atualizar` e `python -m src.collect.siconfi`; depois `python -m src.process.despesas`, `python -m src.process.camara`, `python -m src.process.camara_pedidos`, `python -m src.process.camara_emendas` e `python -m src.process.camara_sessoes` (antes, `python -m src.collect.camara_emendas` e `python -m src.collect.camara_sessoes --atualizar`) |
 | Censos do IBGE, OpenStreetMap, leis da Câmara | raramente | `--force` no script da fonte |
 
 `python -m src.collect --atualizar` rebaixa de uma vez tudo o que muda com o tempo (despesas do ano
@@ -112,6 +112,35 @@ git add data/raw/manifest.json data/processed/despesas && git commit -m "dados: 
   com a mensagem do que falta.
 - **Teste que falha depois da atualização** (ex.: um ano novo fora da tolerância do SICONFI) é sinal de
   conferir a fonte antes de publicar, não de ajustar o teste.
+
+## Atualização automática da Câmara
+
+O workflow `.github/workflows/atualizar-camara.yml` roda às segundas e quintas (06:23 UTC) e pode ser
+disparado à mão em *Actions → Atualizar dados da Câmara → Run workflow*. Ele:
+
+1. coleta o que mudou no SAPL (`camara_sapl --atualizar`, `camara_emendas --atualizar`,
+   `camara_sessoes --atualizar`) e as despesas do TCE-PB do ano corrente (`tce_pb --atualizar --so-ano-corrente`),
+   usadas na execução das emendas;
+2. processa `camara --so-sapl` (vereadores, matérias, projetos, normas e sessões; mantém subsídio,
+   folha, despesas e RGF como estão), `camara_pedidos`, `camara_emendas` e `camara_sessoes`;
+3. roda os testes: se algum falha, o workflow para e nada é proposto;
+4. se algum dado mudou (além da data de geração nos metadados), abre ou atualiza o PR da branch
+   `feat/atualizacao-camara`, com um resumo do que mudou (`.github/scripts/resumo_camara.py`).
+
+Nada vai direto para o `main`: o PR é revisado e mergeado à mão, e o site se atualiza no merge.
+
+- **Arquivos brutos:** `data/raw/` não é versionado; o workflow guarda `data/raw/camara_sapl` e
+  `data/raw/tce_pb` no cache do Actions. A primeira rodada baixa tudo (dezenas de minutos); as
+  seguintes, só o que mudou. O GitHub apaga o cache depois de 7 dias sem uso (por isso as duas rodadas por semana); se isso acontecer, a rodada seguinte baixa tudo de novo.
+- **Configuração necessária no GitHub:** em *Settings → Actions → General → Workflow permissions*,
+  marcar "Allow GitHub Actions to create and approve pull requests". Sem isso, o passo do PR falha.
+- **CI no PR:** PRs abertos pelo token do Actions não disparam o workflow de testes; os testes já
+  rodaram no próprio workflow de atualização (o link da execução vai no corpo do PR).
+- **O que continua manual:** folha, subsídio, despesas por elemento, diárias e RGF (rode a receita da
+  tabela acima e `python -m src.process.camara` sem `--so-sapl`). No modo só SAPL, um vereador que
+  assumiu depois da última rodada completa aparece sem subsídio até a próxima rodada completa.
+- **Situação dos projetos de anos anteriores:** `--atualizar` rebaixa só as matérias e tramitações do
+  ano corrente; projetos de anos anteriores que mudaram de situação só se atualizam com `--force`.
 
 ## Testes automáticos (CI)
 

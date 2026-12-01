@@ -1,0 +1,129 @@
+name: Atualizar dados da Câmara
+
+# Duas vezes por semana: coleta o que mudou no SAPL da Câmara (e as despesas do TCE-PB do ano corrente, para a
+# execução das emendas), refaz o processamento, roda os testes e abre (ou atualiza) um PR com os dados
+# novos. Nada vai direto para o main: o PR é revisado e mergeado à mão. Ver docs/manutencao.md.
+on:
+  schedule:
+    # segunda e quinta, 06:23 UTC (03:23 em João Pessoa). Duas vezes por semana também mantém vivo o
+    # cache dos arquivos brutos, que o GitHub apaga depois de 7 dias sem uso.
+    - cron: "23 6 * * 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: atualizar-camara
+  cancel-in-progress: false
+
+env:
+  BRANCH: feat/atualizacao-camara
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Instalar dependências
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
+          pip install -r requirements.txt pytest==9.1.1
+
+      # data/raw/ não é versionado. O cache guarda os arquivos brutos entre as rodadas, para cada
+      # semana baixar só o que mudou (a primeira rodada baixa tudo e leva mais tempo).
+      - name: Restaurar arquivos brutos
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/raw/camara_sapl
+            data/raw/tce_pb
+          key: brutos-camara-${{ github.run_id }}
+          restore-keys: brutos-camara-
+      # O manifesto versionado pode não ter os arquivos baixados numa rodada cujo PR ainda não foi
+      # mergeado: recupera esses registros (URL, data e SHA-256) da cópia guardada no cache.
+      - name: Recuperar registros do manifesto
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          copia = pathlib.Path("data/raw/camara_sapl/manifesto-cache.json")
+          if copia.exists():
+              m = pathlib.Path("data/raw/manifest.json")
+              atual = json.loads(m.read_text(encoding="utf-8"))
+              for k, v in json.loads(copia.read_text(encoding="utf-8")).items():
+                  if k not in atual and pathlib.Path("data/raw", k).exists():
+                      atual[k] = v
+              m.write_text(json.dumps(dict(sorted(atual.items())), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          PY
+
+      - name: Coletar
+        run: |
+          python -m src.collect.camara_sapl --atualizar
+          python -m src.collect.camara_emendas --atualizar
+          python -m src.collect.camara_sessoes --atualizar
+          python -m src.collect.tce_pb --atualizar --so-ano-corrente
+
+      - name: Guardar arquivos brutos
+        if: always()
+        run: cp data/raw/manifest.json data/raw/camara_sapl/manifesto-cache.json 2>/dev/null || true
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: |
+            data/raw/camara_sapl
+            data/raw/tce_pb
+          key: brutos-camara-${{ github.run_id }}
+
+      - name: Processar
+        run: |
+          python -m src.process.camara --so-sapl
+          python -m src.process.camara_pedidos
+          python -m src.process.camara_emendas
+          python -m src.process.camara_sessoes
+
+      - name: Testar
+        run: pytest -q
+
+      - name: Verificar se há dados novos
+        id: mudou
+        run: |
+          # metadados e manifesto mudam a cada rodada (data de geração); só abre PR se mudou algum dado
+          if git diff --quiet -- data/processed ':(exclude)data/processed/*metadados*.json' \
+             && [ -z "$(git ls-files --others --exclude-standard data/processed)" ]; then
+            echo "Nenhum dado novo."
+            echo "sim=nao" >> "$GITHUB_OUTPUT"
+          else
+            echo "sim=sim" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Abrir ou atualizar o PR
+        if: steps.mudou.outputs.sim == 'sim'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python .github/scripts/resumo_camara.py > "$RUNNER_TEMP/resumo.md"
+          printf '\nTestes: passaram nesta rodada ([execução](%s/%s/actions/runs/%s)).\n' \
+            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$RUNNER_TEMP/resumo.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add data/processed data/raw/manifest.json
+          git commit -q -m "dados: atualização automática da Câmara ($(date -u +%d/%m/%Y))"
+          git push -f origin "$BRANCH"
+          aberto=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=${GITHUB_REPOSITORY_OWNER}:$BRANCH&state=open" --jq '.[0].number // empty')
+          if [ -n "$aberto" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$aberto" -F body=@"$RUNNER_TEMP/resumo.md" > /dev/null
+            echo "PR #$aberto atualizado."
+          else
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pulls" -f title="Atualização dos dados da Câmara" \
+              -f head="$BRANCH" -f base=main -F body=@"$RUNNER_TEMP/resumo.md" --jq '.html_url'
+          fi

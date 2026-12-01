@@ -8,9 +8,11 @@ Baixa também a listagem do repositório de arquivos (formato S3), que traz a da
 em que o TCE-PB gerou cada arquivo, e a folha de pessoal (servidores-AAAA.zip, mensal,
 com nome, cargo e valor; o CPF já vem mascarado pelo TCE-PB), usada no módulo da Câmara.
 
-Uso: python -m src.collect.tce_pb [--force] [--atualizar]
-  --force      rebaixa todos os arquivos
-  --atualizar  rebaixa só o que muda com o tempo: o ano corrente e a listagem
+Uso: python -m src.collect.tce_pb [--force] [--atualizar] [--so-ano-corrente]
+  --force            rebaixa todos os arquivos
+  --atualizar        rebaixa só o que muda com o tempo: o ano corrente e a listagem
+  --so-ano-corrente  baixa só a listagem e os arquivos do ano corrente (usado pela atualização
+                     automática da Câmara, que precisa só das despesas recentes)
 """
 
 from __future__ import annotations
@@ -33,8 +35,10 @@ def url_despesas(ano: int) -> str:
     return f"{BASE}/dados-por-municipio/{COD_MUNICIPIO_TCE}/despesas/despesas-{ano}.zip"
 
 
-def main(force: bool = False, atualizar: bool = False) -> None:
+def main(force: bool = False, atualizar: bool = False, so_ano_corrente: bool = False) -> None:
     ano_corrente = date.today().year
+    inicio_despesas = ano_corrente if so_ano_corrente else ANO_INICIAL_DESPESAS
+    inicio_servidores = ano_corrente if so_ano_corrente else ANO_INICIAL_CAMARA
     download(
         f"{BASE}/?prefix=dados-por-municipio/{COD_MUNICIPIO_TCE}/",
         Path("tce_pb/listagem.xml"),
@@ -42,7 +46,7 @@ def main(force: bool = False, atualizar: bool = False) -> None:
         force=force or atualizar,
         tentativas=TENTATIVAS,
     )
-    for ano in range(ANO_INICIAL_DESPESAS, ano_corrente + 1):
+    for ano in range(inicio_despesas, ano_corrente + 1):
         download(
             url_despesas(ano),
             Path(f"tce_pb/despesas-{ano}.zip"),
@@ -50,7 +54,7 @@ def main(force: bool = False, atualizar: bool = False) -> None:
             force=force or (atualizar and ano == ano_corrente),
             tentativas=TENTATIVAS,
         )
-    for ano in range(ANO_INICIAL_CAMARA, ano_corrente + 1):
+    for ano in range(inicio_servidores, ano_corrente + 1):
         download(
             f"{BASE}/dados-por-municipio/{COD_MUNICIPIO_TCE}/servidores/servidores-{ano}.zip",
             Path(f"tce_pb/servidores-{ano}.zip"),
@@ -64,5 +68,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--force", action="store_true")
     p.add_argument("--atualizar", action="store_true")
+    p.add_argument("--so-ano-corrente", action="store_true")
     a = p.parse_args()
-    main(a.force, a.atualizar)
+    main(a.force, a.atualizar, a.so_ano_corrente)

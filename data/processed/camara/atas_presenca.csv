@@ -1,7 +1,9 @@
 id_sessao,data,tipo,numero,legislatura,cadeiras,listados,conferida,motivo,link_ata
+2006,2026-11-26,Sessão ordinária,68,19,29,29,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2006/ata/ata_68a_so_26.11.2026.pdf
+2005,2026-11-24,Sessão ordinária,67,19,29,29,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2005/ata/minuta_da_ata_da_67a_so_24.11.2026.pdf
 2002,2026-11-19,Sessão extraordinária,2,19,29,0,False,bloco de presença não encontrado,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2002/ata/minuta_da_ata_da_2a_ssextraord._eleicao_mesa_19.11.26.pdf
 1997,2026-11-17,Sessão ordinária,66,19,29,0,False,bloco de presença não encontrado,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/1997/ata/minuta_66a_so_17-11-2026.pdf
-1991,2026-11-12,Sessão ordinária,65,19,29,29,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/1991/ata/minuta_da_ata_da_65a_so_12.11.2026.pdf
+1991,2026-11-12,Sessão ordinária,65,19,29,29,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/1991/ata/minuta_oficial_da_ata_da_65a_so_12.11.2026.pdf
 1984,2026-11-10,Sessão ordinária,60,19,29,29,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/1984/ata/ata_60a_so_10.11.2026.pdf
 1985,2026-11-10,Sessão ordinária,61,19,29,29,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/1985/ata/ata_61a_so_10.11.2026.pdf
 1986,2026-11-10,Sessão ordinária,62,19,29,29,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/1986/ata/ata_62a_so_10.11.2026.pdf
