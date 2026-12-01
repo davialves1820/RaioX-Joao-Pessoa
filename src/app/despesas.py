@@ -92,6 +92,56 @@ def _layout(fig: go.Figure, altura: int = 360, eixo_y: str = "") -> go.Figure:
     return fig
 
 
+def _quebra(texto: str, largura: int) -> str:
+    """Quebra um rótulo longo em linhas de até `largura` caracteres (<br> do Plotly), sem cortar palavras."""
+    linhas, atual = [], ""
+    for palavra in str(texto).split():
+        if atual and len(atual) + 1 + len(palavra) > largura:
+            linhas.append(atual)
+            atual = palavra
+        else:
+            atual = f"{atual} {palavra}".strip()
+    return "<br>".join(linhas + [atual])
+
+
+def _pct_curto(p: float) -> str:
+    return "menos de 1%" if 0 < p < 0.5 else d.fmt_pct(p)
+
+
+def _barras(rotulos: list[str], valores, pcts, hover: list[str] | None = None) -> go.Figure:
+    """Barras horizontais, da maior para a menor, com valor e % escritos ao lado. A barra do resto somado
+    ("Outros…", "Outras…") fica num tom mais claro. Rótulos longos quebram em linhas (mais curtas no
+    celular, onde o rótulo espremia as barras)."""
+    T = tema.atual()
+    celular = dados_bairros.eh_celular(st.context.headers.get("User-Agent"))
+    hover = hover or list(rotulos)
+    rotulos = [_quebra(r, 16 if celular else 34) for r in rotulos]
+    linhas = max(r.count("<br>") + 1 for r in rotulos) if rotulos else 1
+    fig = go.Figure(go.Bar(
+        x=[v / 1e6 for v in valores], y=rotulos, orientation="h",
+        marker=dict(color=[T["azul_claro"] if r.startswith(("Outros ", "Outras ")) else T["azul"] for r in rotulos],
+                    cornerradius=4),
+        text=[f"{d.fmt_reais(v)} · {_pct_curto(p)}" for v, p in zip(valores, pcts)], textposition="outside",
+        textfont=dict(color=T["tinta"], size=11 if celular else 12), cliponaxis=False,
+        customdata=hover, hovertemplate="<b>%{customdata}</b><br>%{text}<extra></extra>",
+    ))
+    fig = _layout(fig, (30 + 12 * (linhas - 1)) * len(rotulos) + 40)
+    fig.update_layout(yaxis=dict(autorange="reversed", gridcolor="rgba(0,0,0,0)", automargin=True,
+                                 tickfont=dict(color=T["tinta"], size=11 if celular else 12)),
+                      xaxis=dict(visible=False), margin=dict(r=120 if celular else 150), bargap=0.25)
+    return fig
+
+
+def _primeiros(df: pd.DataFrame, n: int, rotulo_resto: str) -> pd.DataFrame:
+    """As n primeiras linhas (já ordenadas) e o resto somado numa linha só, com `rotulo` = rotulo_resto."""
+    if len(df) <= n + 1:
+        return df
+    resto = df.iloc[n:]
+    soma = {"rotulo": rotulo_resto.format(n=len(resto)), "valor": resto["valor"].sum(), "pct": resto["pct"].sum(),
+            "hover": rotulo_resto.format(n=len(resto))}
+    return pd.concat([df.iloc[:n], pd.DataFrame([soma])], ignore_index=True)
+
+
 def _rotulo_valor(corrigido: bool, meta: dict) -> str:
     if corrigido:
         ano, mes = meta["ipca"]["mes_referencia"].split("-")
@@ -213,8 +263,8 @@ def aba_por_area(df, col, corrigido, meta):
     T = tema.atual()
     _pergunta(
         "Em que áreas o dinheiro é gasto?",
-        "Cada retângulo tem tamanho proporcional ao valor. Clique numa área para ver o detalhe "
-        "(subfunções) e clique no topo do quadro para voltar.",
+        "Áreas (funções de governo) da maior para a menor, com o valor e a parte do total. Escolha uma área "
+        "logo abaixo para ver como ela se divide (subfunções).",
     )
     anos = sorted(df["ano"].unique())
     ano = st.columns([1, 4])[0].selectbox("Ano", anos[::-1], index=1 if len(anos) > 1 else 0, key="pa_ano")
@@ -224,27 +274,23 @@ def aba_por_area(df, col, corrigido, meta):
     st.info(_md(f"Em {ano}, {d.resumo_areas(df, ano, col)} Valores {_rotulo_valor(corrigido, meta)}."), icon="💡")
     f = sel.groupby(["funcao", "subfuncao"], as_index=False)[col].sum()
     f = f[f[col] > 0]
-    tot_f = f.groupby("funcao")[col].sum()
-    ids = list(tot_f.index) + [f"{a} / {s}" for a, s in zip(f.funcao, f.subfuncao)]
-    labels = list(tot_f.index) + list(f.subfuncao)
-    parents = [""] * len(tot_f) + list(f.funcao)
-    values = list(tot_f.values) + list(f[col])
+    tot_f = f.groupby("funcao")[col].sum().sort_values(ascending=False)
     total = tot_f.sum()
-    fig = go.Figure(go.Treemap(
-        ids=ids, labels=labels, parents=parents, values=values, branchvalues="total",
-        # mesma rampa nos dois temas, só nos tons em que o texto branco é legível
-        marker=dict(colors=values, colorscale=[[i / 3, c] for i, c in enumerate(tema.AZUL_SEQ[3:])],
-                    line=dict(color=T["superficie"], width=2)),
-        hovertext=[f"{d.fmt_reais(v)} ({100 * v / total:.1f}% do total)".replace(".", ",") for v in values],
-        hovertemplate="<b>%{label}</b><br>%{hovertext}<extra></extra>",
-        texttemplate="<b>%{label}</b><br>%{percentRoot:.1%}", textfont=dict(color="#ffffff"),
-        maxdepth=2,
-    ))
-    fig.update_layout(height=520, margin=dict(l=0, r=0, t=0, b=0), separators=",.")
-    st.plotly_chart(fig, config={"displayModeBar": False})
+    barras = _primeiros(pd.DataFrame({"rotulo": tot_f.index, "valor": tot_f.values, "pct": 100 * tot_f.values / total,
+                                      "hover": tot_f.index}), 14, "Outras {n} áreas")
+    st.plotly_chart(_barras(list(barras["rotulo"]), barras["valor"], barras["pct"], list(barras["hover"])),
+                    config={"displayModeBar": False})
+
+    area_det = st.columns([2, 3])[0].selectbox("Ver as subfunções de", list(tot_f.index), key="pa_sub")
+    sub = f[f["funcao"] == area_det].sort_values(col, ascending=False)
+    sub = _primeiros(pd.DataFrame({"rotulo": sub["subfuncao"], "valor": sub[col].values,
+                                   "pct": 100 * sub[col].values / tot_f[area_det], "hover": sub["subfuncao"]}),
+                     10, "Outras {n} subfunções")
+    st.caption(f"{area_det} em {ano}: {d.fmt_reais(tot_f[area_det])}. A porcentagem é da área.")
+    st.plotly_chart(_barras(list(sub["rotulo"]), sub["valor"], sub["pct"], list(sub["hover"])),
+                    config={"displayModeBar": False})
 
     totais_ant = df[df["ano"] == ano - 1].groupby("funcao")[col].sum()
-    tot_f = tot_f.sort_values(ascending=False)
     tabela = pd.DataFrame({"Valor": tot_f, "% do total": 100 * tot_f / total})
     variacao = f"Variação frente a {ano - 1}"
     if d.anos_comparaveis(ano, meta) and d.anos_comparaveis(ano - 1, meta) and len(totais_ant):
@@ -273,8 +319,8 @@ def aba_por_orgao(dados, col, corrigido, meta, poder, sem_intra):
     _pergunta(
         "Quais órgãos gastam mais?",
         f"De {info['ano_inicial']} em diante, por órgão (secretaria, procuradoria, Câmara…) e pelas unidades de cada um "
-        "(fundos, autarquias e a própria secretaria). Clique num órgão para abrir as unidades e no topo do quadro para "
-        "voltar.",
+        "(fundos, autarquias e a própria secretaria): os órgãos da maior para a menor despesa, e logo abaixo as unidades "
+        "do órgão escolhido.",
     )
     df = d.filtrar(dados["orgaos"], poder, sem_intra)
     anos = sorted(df["ano"].unique())
@@ -290,32 +336,28 @@ def aba_por_orgao(dados, col, corrigido, meta, poder, sem_intra):
     st.info(_md(f"Em {ano}, {frase} somaram {d.fmt_pct(top.pct.sum())} do valor. Valores {_rotulo_valor(corrigido, meta)}."),
             icon="💡")
 
-    # treemap órgão → unidade orçamentária
+    # órgãos em barras; abaixo, as unidades orçamentárias do órgão escolhido
     a = df[df["ano"] == ano]
     u = a.groupby(["cod_orgao", "cod_uo", "unidade_orcamentaria"], as_index=False)[col].sum()
     u = u[u[col] > 0]
-    nomes = res.set_index("cod_orgao")
-    total = res["valor"].sum()
-    ids = list(nomes.index) + [f"{o}/{c}" for o, c in zip(u.cod_orgao, u.cod_uo)]
-    curto = [r.sigla if isinstance(r.sigla, str) else r.orgao for r in nomes.itertuples()]
-    labels = curto + [d.nome_unidade(n) for n in u.unidade_orcamentaria]
-    parents = [""] * len(nomes) + list(u.cod_orgao)
-    values = list(nomes["valor"]) + list(u[col])
-    completos = [d.rotulo_orgao(r.orgao, r.sigla) for r in nomes.itertuples()] + [
-        f"{d.nome_unidade(n)}<br>{d.rotulo_orgao(nomes.loc[o, 'orgao'], nomes.loc[o, 'sigla'])}"
-        for o, n in zip(u.cod_orgao, u.unidade_orcamentaria)]
-    fig = go.Figure(go.Treemap(
-        ids=ids, labels=labels, parents=parents, values=values, branchvalues="total",
-        marker=dict(colors=values, colorscale=[[i / 3, c] for i, c in enumerate(tema.AZUL_SEQ[3:])],
-                    line=dict(color=T["superficie"], width=2)),
-        customdata=completos,
-        hovertext=[f"{d.fmt_reais(v)} ({100 * v / total:.1f}% do total)".replace(".", ",") for v in values],
-        hovertemplate="<b>%{customdata}</b><br>%{hovertext}<extra></extra>",
-        texttemplate="<b>%{label}</b><br>%{percentRoot:.1%}", textfont=dict(color="#ffffff"),
-        maxdepth=2,
-    ))
-    fig.update_layout(height=520, margin=dict(l=0, r=0, t=0, b=0), separators=",.")
-    st.plotly_chart(fig, config={"displayModeBar": False})
+    curto = [r.sigla if isinstance(r.sigla, str) else r.orgao for r in res.itertuples()]
+    barras = _primeiros(pd.DataFrame({"rotulo": curto, "valor": res["valor"].values, "pct": res["pct"].values,
+                                      "hover": [d.rotulo_orgao(r.orgao, r.sigla) for r in res.itertuples()]}),
+                        14, "Outros {n} órgãos")
+    st.plotly_chart(_barras(list(barras["rotulo"]), barras["valor"], barras["pct"], list(barras["hover"])),
+                    config={"displayModeBar": False})
+
+    opcoes_un = dict(zip(res.cod_orgao, [d.rotulo_orgao(r.orgao, r.sigla) for r in res.itertuples()]))
+    cod_un = st.columns([2, 3])[0].selectbox("Ver as unidades de", list(opcoes_un), format_func=opcoes_un.get,
+                                             key="po_unidades")
+    total_org = res.set_index("cod_orgao").loc[cod_un, "valor"]
+    un = u[u["cod_orgao"] == cod_un].sort_values(col, ascending=False)
+    nomes_un = [d.nome_unidade(n) for n in un["unidade_orcamentaria"]]
+    un = _primeiros(pd.DataFrame({"rotulo": nomes_un, "valor": un[col].values, "pct": 100 * un[col].values / total_org,
+                                  "hover": nomes_un}), 10, "Outras {n} unidades")
+    st.caption(f"{opcoes_un[cod_un]} em {ano}: {d.fmt_reais(total_org)}. A porcentagem é do órgão.")
+    st.plotly_chart(_barras(list(un["rotulo"]), un["valor"], un["pct"], list(un["hover"])),
+                    config={"displayModeBar": False})
 
     ant = d.resumo_orgaos(df, ano - 1, col).set_index("cod_orgao")["valor"] if ano - 1 in anos else pd.Series(dtype=float)
     tabela = pd.DataFrame({
@@ -340,22 +382,12 @@ def aba_por_orgao(dados, col, corrigido, meta, poder, sem_intra):
     inicial = max(areas, key=lambda f: (n_orgaos.get(f, 0), -areas.index(f)))
     area = st.columns([2, 3])[0].selectbox("Área", areas, index=areas.index(inicial), key="po_area")
     oa = d.orgaos_da_area(df, ano, col, area)
-    rotulos = [d.rotulo_orgao(n, s) for n, s in zip(oa.orgao, oa.sigla)]
-    if len(oa) > 12:  # os 12 maiores; o resto somado numa barra só
-        resto = oa.iloc[12:]
-        rotulos = rotulos[:12] + [f"Outros {len(resto)} órgãos"]
-        oa = pd.concat([oa.iloc[:12], pd.DataFrame([{"valor": resto["valor"].sum(), "pct": resto["pct"].sum()}])])
-    fig = go.Figure(go.Bar(
-        x=oa["valor"] / 1e6, y=rotulos, orientation="h",
-        marker=dict(color=[T["azul_claro"] if r.startswith("Outros ") else T["azul"] for r in rotulos], cornerradius=4),
-        text=[f"{d.fmt_reais(v)} · {d.fmt_pct(p)}" for v, p in zip(oa["valor"], oa["pct"])], textposition="outside",
-        textfont=dict(color=T["tinta"]), cliponaxis=False,
-        hovertemplate="<b>%{y}</b><br>%{text}<extra></extra>",
-    ))
-    fig = _layout(fig, 40 * len(oa) + 40)
-    fig.update_layout(yaxis=dict(autorange="reversed", gridcolor="rgba(0,0,0,0)", tickfont=dict(color=T["tinta"])),
-                      xaxis=dict(visible=False), margin=dict(r=140))
-    st.plotly_chart(fig, config={"displayModeBar": False})
+    barras = _primeiros(pd.DataFrame({
+        "rotulo": [s_ if isinstance(s_, str) and s_ else n for n, s_ in zip(oa.orgao, oa.sigla)],
+        "valor": oa["valor"].values, "pct": oa["pct"].values,
+        "hover": [d.rotulo_orgao(n, s_) for n, s_ in zip(oa.orgao, oa.sigla)]}), 12, "Outros {n} órgãos")
+    st.plotly_chart(_barras(list(barras["rotulo"]), barras["valor"], barras["pct"], list(barras["hover"])),
+                    config={"displayModeBar": False})
 
     st.subheader("Um órgão ao longo dos anos")
     st.caption(tema.texto(f"De {info['ano_inicial']} em diante. Barras claras: ano em andamento.", T))
@@ -468,7 +500,7 @@ def aba_licitacao(df, col, corrigido, meta):
     _pergunta(
         "Como as compras e contratações são feitas?",
         "Cada barra é um ano, dividida pela modalidade de licitação dos empenhos (soma 100%). "
-        "Passe o mouse para ver os percentuais.",
+        "Passe o mouse (ou toque) numa faixa para ver o percentual; a tabela completa está logo abaixo.",
     )
     with st.expander("O que significa cada modalidade?"):
         st.markdown(MODALIDADES_EXPLICADAS)
@@ -479,6 +511,15 @@ def aba_licitacao(df, col, corrigido, meta):
     part = d.participacao_licitacao(df, col, sem_pessoal)
     ref = max(a for a in part.index if d.status_ano(a, meta) is None)
     st.info(f"Em {ref}, as maiores fatias foram: {d.resumo_licitacao(part, ref)}.", icon="💡")
+    # Legenda em HTML acima do gráfico: a do Plotly ficava por cima dos anos (embaixo) ou das barras (em cima)
+    # e não quebra linha bem no celular. Mesma ordem das faixas, de baixo para cima.
+    itens = "".join(
+        f'<span style="display:inline-flex;align-items:center;gap:0.35rem;margin:0 0.9rem 0.3rem 0;'
+        f'white-space:nowrap"><span style="width:0.8rem;height:0.8rem;border-radius:0.15rem;'
+        f'background:{T["cat"][i]};display:inline-block"></span>{m}</span>'
+        for i, m in enumerate(d.ORDEM_LICITACAO))
+    st.markdown(f'<div style="display:flex;flex-wrap:wrap;font-size:0.88rem;margin:0.4rem 0 -0.2rem">{itens}</div>',
+                unsafe_allow_html=True)
     fig = go.Figure()
     for i, m in enumerate(d.ORDEM_LICITACAO):
         fig.add_trace(go.Bar(
@@ -486,7 +527,10 @@ def aba_licitacao(df, col, corrigido, meta):
             hovertemplate=f"<b>{m}</b><br>%{{x}}: %{{y:.1f}}%<extra></extra>",
         ))
     fig = _layout(fig, 420, "% do valor do ano")
-    fig.update_layout(barmode="stack", showlegend=True, legend=dict(orientation="h", y=-0.15, traceorder="normal"))
+    fig.update_layout(barmode="stack", showlegend=False)
+    # todos os anos no desktop; no celular, um a cada três (senão os rótulos se sobrepõem)
+    celular = dados_bairros.eh_celular(st.context.headers.get("User-Agent"))
+    fig.update_xaxes(dtick=3 if celular else 1, tickangle=0)
     st.plotly_chart(fig, config={"displayModeBar": False})
     st.caption("2016 está incompleto no TCE-PB; o ano em andamento é parcial. As participações são proporções do próprio ano.")
     with st.expander("Ver em tabela"):

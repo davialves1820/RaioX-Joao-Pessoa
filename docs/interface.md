@@ -15,7 +15,12 @@ logo abaixo, em vez de uma página longa:
   painel do bairro em cartões (índice e área verde, distâncias, serviços por 10 mil moradores); abas
   *Mais gente, menos serviços*, *Índice de acesso*, *Matrículas*, *Renda e acesso*, *Gasto em saúde e
   educação* e *Fontes e limitações*.
-- **Para onde vai o dinheiro:** as opções que valem para todas as abas ficam num quadro próprio.
+- **Para onde vai o dinheiro:** as opções que valem para todas as abas ficam num quadro próprio. Em *Por
+  área* e *Por órgão*, barras horizontais da maior para a menor, com valor e porcentagem escritos (as 14
+  maiores e o resto somado), e um seletor logo abaixo para ver as subfunções da área ou as unidades do
+  órgão. Esses gráficos eram mapas de retângulos (treemap), em que dois ou três retângulos ocupavam
+  quase tudo e os demais ficavam ilegíveis. Em *Licitação*, a legenda fica acima do gráfico, em HTML,
+  quebrando linha no celular (a do Plotly cobria os anos ou as barras).
 - **Câmara Municipal:** seções em dois níveis no topo: seis grupos (*Vereadores*, *Produção
   legislativa*, *Plenário e comissões*, *Bairros e emendas*, *Gestão e contas*, *Sobre os dados*) e, dentro
   de cada grupo, as seções. A seção aberta vai para a URL (`?secao=Presença`), para o link poder ser
