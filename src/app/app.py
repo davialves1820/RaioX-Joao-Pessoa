@@ -402,8 +402,7 @@ def main() -> None:
     tema.cabecalho(
         "Raio-X dos Bairros de João Pessoa",
         "População, renda e saneamento dos 64 bairros nos Censos 2010 e 2022 do IBGE. Arraste para mover o "
-        "mapa, use a roda do mouse para aproximar e clique num bairro para ver o detalhe.",
-    )
+        "mapa, use a roda do mouse para aproximar e clique num bairro para ver o detalhe.", pagina="bairros")
 
     # --- estado do bairro selecionado
     maior = ind.loc[ind.pop_2022.idxmax()]
@@ -457,7 +456,7 @@ def main() -> None:
         secao_tabela(ind)
     with abas[2]:
         secao_sobre(meta, totais)
-    st.caption("Código e metodologia: README do repositório. Dados: IBGE, Censos Demográficos 2010 e 2022.")
+    st.caption(f"Código e metodologia: [README do repositório]({tema.REPOSITORIO}#readme). Dados: IBGE, Censos Demográficos 2010 e 2022.")
 
 
 if __name__ == "__main__":

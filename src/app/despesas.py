@@ -603,7 +603,7 @@ valor é nominal ou corrigido.
     )
     with st.expander("Arquivos de origem"):
         st.dataframe(arquivos, hide_index=True, width="stretch")
-    st.caption(f"Dados processados em {meta['gerado_em']} (UTC). Metodologia completa no README do repositório.")
+    st.caption(f"Dados processados em {meta['gerado_em']} (UTC). Metodologia completa no [README do repositório]({tema.REPOSITORIO}#readme).")
 
 
 def main() -> None:
@@ -612,7 +612,7 @@ def main() -> None:
     tema.preparar_pagina(tema.atual())
     ult = pd.Timestamp(meta["ultima_data_de_empenho"]).strftime("%d/%m/%Y")
     tema.cabecalho("Para onde vai o dinheiro de João Pessoa",
-                   f"Despesas dos órgãos municipais, de 2009 a {ult}. {AVISO}")
+                   f"Despesas dos órgãos municipais, de 2009 a {ult}. {AVISO}", pagina="dinheiro")
     with st.expander("Entenda os termos usados nesta página"):
         st.markdown(GLOSSARIO)
 

@@ -677,7 +677,7 @@ def secao_fontes(dados: dict) -> None:
             for k, v in meta["arquivos_brutos"].items()
         ])
         st.dataframe(arquivos, hide_index=True, width="stretch")
-        st.caption(f"Dados processados em {meta['gerado_em']} (UTC). Metodologia completa no README do repositório.")
+        st.caption(f"Dados processados em {meta['gerado_em']} (UTC). Metodologia completa no [README do repositório]({tema.REPOSITORIO}#readme).")
 
 
 def _atualizar_link(nomes: pd.Series) -> None:
@@ -711,8 +711,7 @@ def main() -> None:
     tema.cabecalho(
         "Serviços públicos e acesso",
         "Escolas públicas, unidades de saúde do SUS, praças e parques nos 64 bairros. Ligue e desligue as "
-        "camadas, passe o mouse sobre um ponto para ver o nome e clique num bairro para ver o detalhe.",
-    )
+        "camadas, passe o mouse sobre um ponto para ver o nome e clique num bairro para ver o detalhe.", pagina="servicos")
     celular = dados_bairros.eh_celular(st.context.headers.get("User-Agent"))
     aviso = ("Só escolas públicas e unidades do SUS; distâncias em linha reta e pelas ruas (OpenStreetMap); área verde "
              "só de praças e parques do cadastro da Prefeitura (matas aparecem no mapa, mas fora do índice). Fontes, "

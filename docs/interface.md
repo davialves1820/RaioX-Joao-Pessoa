@@ -60,3 +60,19 @@ O Streamlit não informa a largura da tela, então o app usa o navegador (User-A
 celulares. Neles, os mapas ficam mais baixos (460 px), com zoom menor para a cidade inteira caber na
 largura, e a escala de cor fica deitada no rodapé do mapa. As colunas empilham sozinhas, e a página não
 rola na horizontal (conferido a 390 px de largura); só as tabelas largas rolam dentro delas.
+
+Ajustes de CSS para telas de até 640 px (`_CSS` em `src/app/tema.py`):
+
+- **Menu de páginas no topo:** o menu do Streamlit vai para trás do ícone da barra lateral no celular, e
+  quem chega por um link podia nunca ver as outras páginas. `tema.cabecalho(..., pagina=...)` mostra, só no
+  celular, links para Bairros, Serviços, Dinheiro e Câmara, com a página atual destacada.
+- **Números lado a lado:** fileiras de até 3 números (`st.metric` em `st.columns`) continuam lado a lado,
+  em vez de um embaixo do outro, com o rótulo em mais de uma linha se precisar. A regra vale só para
+  colunas que têm o número direto nelas, para não espremer o layout mapa | detalhe.
+- **Botões em pílula** (`st.pills`) quebram linha: antes, as camadas do mapa de serviços que não cabiam
+  sumiam pela direita, sem como chegar nelas.
+
+## Rodapé
+
+Todas as páginas terminam com o mesmo rodapé (`tema.rodape()`, chamado em `streamlit_app.py`): o que é o
+projeto, as fontes e o link para o repositório, com o convite para contribuir.

@@ -830,7 +830,7 @@ def main() -> None:
     tema.preparar_pagina(tema.atual())
     tema.cabecalho("Câmara Municipal de João Pessoa",
                    "Vereadores, projetos, pedidos, leis, sessões, servidores e contas da Câmara, com dados do SAPL "
-                   "da Câmara, do TCE-PB e do Tesouro Nacional, de 2021 em diante.")
+                   "da Câmara, do TCE-PB e do Tesouro Nacional, de 2021 em diante.", pagina="camara")
     # Link direto para um perfil (?vereador=ID) abre a seção de vereadores; ao trocar de seção, o perfil fecha
     if st.query_params.get("vereador") and "c_secao" not in st.session_state:
         st.session_state["c_secao"] = "Vereadores"
