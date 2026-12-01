@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-01T15:05:12Z",
+  "gerado_em": "2026-12-01T16:28:54Z",
   "emendas": 401,
   "com_texto_lido": 401,
   "com_valor": 383,
@@ -2850,7 +2850,7 @@
     "tce_pb/despesas-2026.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2026.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-12-01T15:03:47Z",
+      "baixado_em": "2026-12-01T16:21:44Z",
       "bytes": 3673769,
       "sha256": "8a28d2230f3c738f2ebbc04d77a4249805a746c893749ead37e1bf2b4ed6adf9"
     }

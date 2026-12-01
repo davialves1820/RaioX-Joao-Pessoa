@@ -67,6 +67,7 @@ id_parlamentar,ano_mes,cargo,valor
 17,202607,Presidente,32000.0
 17,202608,Presidente,32000.0
 17,202609,Presidente,32000.0
+17,202610,Presidente,32000.0
 345,202101,Vereador,15000.0
 345,202102,Vereador,15000.0
 345,202103,Vereador,15000.0
@@ -115,6 +116,7 @@ id_parlamentar,ano_mes,cargo,valor
 345,202607,Vereador,26000.0
 345,202608,Vereador,26000.0
 345,202609,Vereador,26000.0
+345,202610,Vereador,26000.0
 347,202501,Vereador,24754.71
 347,202502,Vereador,26000.0
 347,202503,Vereador,26000.0
@@ -169,6 +171,7 @@ id_parlamentar,ano_mes,cargo,valor
 351,202607,Vereador,26000.0
 351,202608,Vereador,26000.0
 351,202609,Vereador,26000.0
+351,202610,Vereador,26000.0
 353,202101,Vereador,15000.0
 353,202102,Vereador,15000.0
 353,202103,Vereador,15000.0
@@ -232,6 +235,7 @@ id_parlamentar,ano_mes,cargo,valor
 353,202607,Vereador,26000.0
 353,202608,Vereador,26000.0
 353,202609,Vereador,26000.0
+353,202610,Vereador,26000.0
 358,202101,Vereador,15000.0
 358,202102,Vereador,15000.0
 358,202103,Vereador,15000.0
@@ -346,6 +350,7 @@ id_parlamentar,ano_mes,cargo,valor
 382,202607,Vereador,26000.0
 382,202608,Vereador,26000.0
 382,202609,Vereador,26000.0
+382,202610,Vereador,26000.0
 385,202101,Vereador,15000.0
 385,202102,Vereador,15000.0
 385,202103,Vereador,15000.0
@@ -414,6 +419,7 @@ id_parlamentar,ano_mes,cargo,valor
 385,202607,Vereador,26000.0
 385,202608,Vereador,26000.0
 385,202609,Vereador,26000.0
+385,202610,Vereador,26000.0
 392,202501,Vereador,24754.71
 392,202502,Vereador,26000.0
 392,202503,Vereador,26000.0
@@ -434,6 +440,7 @@ id_parlamentar,ano_mes,cargo,valor
 392,202607,Vereador,26000.0
 392,202608,Vereador,26000.0
 392,202609,Vereador,26000.0
+392,202610,Vereador,26000.0
 401,202101,Vereador,15000.0
 401,202102,Vereador,15000.0
 401,202103,Vereador,15000.0
@@ -484,6 +491,7 @@ id_parlamentar,ano_mes,cargo,valor
 401,202412,Vereador,41781.3
 401,202608,Vereador,17612.9
 401,202609,Vereador,26000.0
+401,202610,Vereador,26000.0
 404,202503,Vereador,21806.45
 404,202504,Vereador,26000.0
 404,202505,Vereador,26000.0
@@ -502,6 +510,7 @@ id_parlamentar,ano_mes,cargo,valor
 404,202607,Vereador,26000.0
 404,202608,Vereador,26000.0
 404,202609,Vereador,26000.0
+404,202610,Vereador,26000.0
 412,202101,Vereador,15000.0
 412,202102,Vereador,15000.0
 412,202103,Vereador,15000.0
@@ -567,6 +576,7 @@ id_parlamentar,ano_mes,cargo,valor
 412,202604,Vereador,26000.0
 412,202605,Vereador,3354.84
 412,202609,Vereador,24266.67
+412,202610,Vereador,26000.0
 419,202101,Vereador,15000.0
 419,202102,Vereador,15000.0
 419,202103,Vereador,15000.0
@@ -767,6 +777,7 @@ id_parlamentar,ano_mes,cargo,valor
 455,202607,Vereador,26000.0
 455,202608,Vereador,26000.0
 455,202609,Vereador,26000.0
+455,202610,Vereador,26000.0
 459,202101,Vereador,15000.0
 459,202102,Vereador,15000.0
 459,202103,Vereador,15000.0
@@ -832,6 +843,7 @@ id_parlamentar,ano_mes,cargo,valor
 459,202607,Vereador,26000.0
 459,202608,Vereador,26000.0
 459,202609,Vereador,26000.0
+459,202610,Vereador,26000.0
 460,202101,Vereador,15000.0
 460,202102,Vereador,15000.0
 460,202103,Vereador,15000.0
@@ -926,6 +938,7 @@ id_parlamentar,ano_mes,cargo,valor
 461,202607,Vereador,26000.0
 461,202608,Vereador,26000.0
 461,202609,Vereador,26000.0
+461,202610,Vereador,26000.0
 462,202101,Vereador,15000.0
 462,202102,Vereador,15000.0
 462,202103,Vereador,15000.0
@@ -1099,6 +1112,7 @@ id_parlamentar,ano_mes,cargo,valor
 471,202607,Vereador,26000.0
 471,202608,Vereador,26000.0
 471,202609,Vereador,26000.0
+471,202610,Vereador,26000.0
 476,202101,Vereador,15000.0
 476,202102,Vereador,15000.0
 476,202103,Vereador,15000.0
@@ -1251,6 +1265,7 @@ id_parlamentar,ano_mes,cargo,valor
 478,202607,Vereador,26000.0
 478,202608,Vereador,26000.0
 478,202609,Vereador,26000.0
+478,202610,Vereador,26000.0
 479,202101,Vereador,15000.0
 479,202102,Vereador,15000.0
 479,202103,Vereador,15000.0
@@ -1303,6 +1318,7 @@ id_parlamentar,ano_mes,cargo,valor
 479,202607,Vereador,26000.0
 479,202608,Vereador,26000.0
 479,202609,Vereador,26000.0
+479,202610,Vereador,26000.0
 480,202101,Vereador,15000.0
 480,202102,Vereador,15000.0
 480,202103,Vereador,15000.0
@@ -1368,6 +1384,7 @@ id_parlamentar,ano_mes,cargo,valor
 480,202607,Vereador,26000.0
 480,202608,Vereador,26000.0
 480,202609,Vereador,26000.0
+480,202610,Vereador,26000.0
 481,202101,Vereador,15000.0
 481,202102,Vereador,15000.0
 481,202103,Vereador,15000.0
@@ -1482,6 +1499,7 @@ id_parlamentar,ano_mes,cargo,valor
 482,202607,Vereador,26000.0
 482,202608,Vereador,26000.0
 482,202609,Vereador,26000.0
+482,202610,Vereador,26000.0
 483,202101,Vereador,15000.0
 483,202102,Vereador,15000.0
 483,202103,Vereador,15000.0
@@ -1547,6 +1565,7 @@ id_parlamentar,ano_mes,cargo,valor
 483,202607,Vereador,26000.0
 483,202608,Vereador,26000.0
 483,202609,Vereador,26000.0
+483,202610,Vereador,26000.0
 484,202101,Vereador,15000.0
 484,202102,Vereador,15000.0
 484,202103,Vereador,15000.0
@@ -1608,6 +1627,7 @@ id_parlamentar,ano_mes,cargo,valor
 484,202603,Vereador,26000.0
 484,202604,Vereador,26000.0
 484,202609,Vereador,26000.0
+484,202610,Vereador,26000.0
 485,202101,Vereador,15000.0
 485,202102,Vereador,15000.0
 485,202103,Vereador,15000.0
@@ -1673,6 +1693,7 @@ id_parlamentar,ano_mes,cargo,valor
 485,202607,Vereador,26000.0
 485,202608,Vereador,26000.0
 485,202609,Vereador,26000.0
+485,202610,Vereador,26000.0
 486,202204,Vereador,15193.2
 486,202205,Vereador,18991.5
 486,202206,Vereador,23739.38
@@ -1735,6 +1756,7 @@ id_parlamentar,ano_mes,cargo,valor
 490,202607,Vereador,26000.0
 490,202608,Vereador,26000.0
 490,202609,Vereador,26000.0
+490,202610,Vereador,26000.0
 491,202209,Vereador,27568.31
 491,202210,Vereador,18991.5
 491,202211,Vereador,18991.5
@@ -1783,6 +1805,7 @@ id_parlamentar,ano_mes,cargo,valor
 506,202607,Vereador,26000.0
 506,202608,Vereador,26000.0
 506,202609,Vereador,26000.0
+506,202610,Vereador,26000.0
 507,202501,Vereador,24754.71
 507,202502,Vereador,26000.0
 507,202503,Vereador,26000.0
@@ -1803,6 +1826,7 @@ id_parlamentar,ano_mes,cargo,valor
 507,202607,Vereador,26000.0
 507,202608,Vereador,26000.0
 507,202609,Vereador,26000.0
+507,202610,Vereador,26000.0
 508,202501,Vereador,24754.71
 508,202502,Vereador,26000.0
 508,202503,Vereador,26000.0
@@ -1823,6 +1847,7 @@ id_parlamentar,ano_mes,cargo,valor
 508,202607,Vereador,26000.0
 508,202608,Vereador,26000.0
 508,202609,Vereador,26000.0
+508,202610,Vereador,26000.0
 509,202501,Vereador,24754.71
 509,202502,Vereador,26000.0
 509,202503,Vereador,26000.0
@@ -1843,6 +1868,7 @@ id_parlamentar,ano_mes,cargo,valor
 509,202607,Vereador,26000.0
 509,202608,Vereador,26000.0
 509,202609,Vereador,26000.0
+509,202610,Vereador,26000.0
 510,202501,Vereador,24754.71
 510,202502,Vereador,26000.0
 510,202503,Vereador,26000.0
@@ -1863,6 +1889,7 @@ id_parlamentar,ano_mes,cargo,valor
 510,202607,Vereador,26000.0
 510,202608,Vereador,26000.0
 510,202609,Vereador,26000.0
+510,202610,Vereador,26000.0
 511,202501,Vereador,24754.71
 511,202502,Vereador,26000.0
 511,202503,Vereador,26000.0
@@ -1880,6 +1907,7 @@ id_parlamentar,ano_mes,cargo,valor
 511,202604,Vereador,26000.0
 511,202605,Vereador,26000.0
 511,202606,Vereador,6933.33
+511,202610,Vereador,26000.0
 512,202501,Vereador,24754.71
 512,202502,Vereador,26000.0
 512,202503,Vereador,26000.0
@@ -1900,6 +1928,7 @@ id_parlamentar,ano_mes,cargo,valor
 512,202607,Vereador,26000.0
 512,202608,Vereador,26000.0
 512,202609,Vereador,26000.0
+512,202610,Vereador,26000.0
 513,202503,Vereador,10064.52
 513,202504,Vereador,26000.0
 513,202505,Vereador,26000.0
@@ -1918,6 +1947,7 @@ id_parlamentar,ano_mes,cargo,valor
 513,202607,Vereador,26000.0
 513,202608,Vereador,26000.0
 513,202609,Vereador,26000.0
+513,202610,Vereador,26000.0
 514,202601,Vereador,20967.74
 514,202602,Vereador,26000.0
 514,202603,Vereador,26000.0

@@ -73,21 +73,34 @@ eles e atualize `TAG` em `src/collect/restaurar.py`.
 
 ## Atualizar os dados
 
-**Nada se atualiza sozinho.** O site lê os arquivos de `data/processed/` que estão no repositório; o
-único fluxo automático do GitHub é o de testes. Para atualizar, rode a coleta e o processamento, confira
-com os testes e faça commit dos arquivos processados (o manifesto, `data/raw/manifest.json`, vai junto).
-O Streamlit Cloud publica a nova versão a cada push na `main`.
+O site lê os arquivos de `data/processed/` que estão no repositório e é publicado pelo Streamlit Cloud a
+cada push na `main`. Parte dos dados é atualizada por um workflow do GitHub, que abre um PR para revisão
+(seção seguinte); o resto é atualizado à mão: rode a coleta e o processamento, confira com os testes e faça
+commit dos arquivos processados (o manifesto, `data/raw/manifest.json`, vai junto).
 
-| O que muda | Com que frequência | Como atualizar |
-|---|---|---|
-| Despesas do ano corrente (TCE-PB) | o TCE-PB regera o arquivo com frequência | receita abaixo |
-| IPCA e estimativas de população (IBGE) | IPCA todo mês; população uma vez por ano | `python -m src.collect.ibge_sidra --atualizar` |
-| Conferência com o Tesouro (SICONFI) | uma vez por ano, após a prestação de contas | `python -m src.collect.siconfi` (baixa até o ano anterior os arquivos que ainda não estão em `data/raw/siconfi/`) |
-| Unidades de saúde e equipes (CNES) | todo mês | `python -m src.collect.cnes --atualizar` e `python -m src.collect.cnes_base --force`, depois `python -m src.process.servicos` |
-| Escolas e matrículas (INEP) | uma vez por ano | `python -m src.collect.inep_catalogo --force`; para os microdados de outro ano, mude `ANO` em `src/collect/inep_microdados.py` (o processamento usa esse ano) e rode `python -m src.collect.inep_microdados` |
-| Praças, parques e bairros da Prefeitura (Filipeia) | quando a Prefeitura atualizar | exportação manual (ver acima) |
-| Câmara: matérias e sessões (SAPL), folha e despesas (TCE-PB), RGF (SICONFI) | toda semana há matérias novas (a parte do SAPL é automática, ver abaixo); a folha sai por mês; o RGF, por quadrimestre | `python -m src.collect.camara_sapl --atualizar`, `python -m src.collect.tce_pb --atualizar` e `python -m src.collect.siconfi`; depois `python -m src.process.despesas`, `python -m src.process.camara`, `python -m src.process.camara_pedidos`, `python -m src.process.camara_emendas` e `python -m src.process.camara_sessoes` (antes, `python -m src.collect.camara_emendas` e `python -m src.collect.camara_sessoes --atualizar`) |
-| Censos do IBGE, OpenStreetMap, leis da Câmara | raramente | `--force` no script da fonte |
+| Dado | Frequência na fonte | Atualização | Como (à mão) |
+|---|---|---|---|
+| Câmara: matérias, normas, sessões, atas, votos e emendas (SAPL) | contínua (toda semana há matérias novas) | **automática**, segundas e quintas | `python -m src.collect.camara_sapl --atualizar`, `python -m src.collect.camara_emendas --atualizar` e `python -m src.collect.camara_sessoes --atualizar`; depois `python -m src.process.camara`, `camara_pedidos`, `camara_emendas` e `camara_sessoes` |
+| Despesas do ano corrente (TCE-PB) | o TCE-PB regera o arquivo com frequência | **automática**: ano corrente às segundas e quintas (execução das emendas); página "Para onde vai o dinheiro" no dia 15 de cada mês | receita dos gastos, abaixo |
+| Folha de pessoal e subsídio dos vereadores (TCE-PB) | mensal | **automática**, dia 15 de cada mês | `python -m src.collect.tce_pb --atualizar` e `python -m src.process.camara` |
+| IPCA e estimativas de população (IBGE/SIDRA) | IPCA mensal; população anual | **automática**, dia 15 de cada mês | `python -m src.collect.ibge_sidra --atualizar` e `python -m src.process.despesas` |
+| RGF do Legislativo e contas anuais (SICONFI) | RGF quadrimestral; DCA anual | **automática**, dia 15 de cada mês (baixa o que ainda não foi baixado) | `python -m src.collect.siconfi` |
+| Unidades de saúde e equipes (CNES) | mensal | **manual, todo mês** (pelo menos a cada trimestre). A base nacional de cada competência fica disponível no DATASUS por tempo limitado. Não é automática porque o processamento dos serviços depende da exportação manual do Filipeia | `python -m src.collect.cnes --atualizar` e `python -m src.collect.cnes_base --force`, depois `python -m src.process.servicos` |
+| Escolas e matrículas (INEP) | anual | **manual, uma vez por ano**, quando sair a nova edição dos microdados do Censo Escolar (o link muda a cada edição) | `python -m src.collect.inep_catalogo --force`; para os microdados de outro ano, mude `ANO` em `src/collect/inep_microdados.py` (o processamento usa esse ano), rode `python -m src.collect.inep_microdados` e `python -m src.process.servicos` |
+| Praças, parques e bairros da Prefeitura (Filipeia) | quando a Prefeitura atualizar | **manual, a cada 6 meses** (conferir se mudou). Exportação manual no portal, sem link fixo | ver `src/collect/filipeia.py`; depois `python -m src.process.servicos` |
+| OpenStreetMap (ruas, praças, matas, escolas) | contínua | **manual, uma vez por ano**, revisando as distâncias antes de publicar (a malha de ruas muda o índice de acesso) | `--force` em `python -m src.collect.osm`, depois `python -m src.process.servicos` |
+| Censos do IBGE (2010 e 2022) | só em novas divulgações | **manual, quando o IBGE divulgar** novos agregados do Censo 2022 por setor ou bairro | `--force` no script da fonte (`ibge_censo2022`), depois `python -m src.process.build` |
+| Limites dos bairros (geodata-jp), leis e LOA da Câmara | estáticos | **manual, só se mudarem** | `--force` no script da fonte |
+| Release com a cópia dos dados brutos | — | **manual, uma vez por ano** ou depois de uma atualização manual grande | ver "Cópia dos dados brutos", acima |
+
+**Calendário das atualizações manuais:**
+- **Todo mês:** CNES (unidades de saúde e equipes).
+- **A cada 6 meses:** conferir o Filipeia (praças, parques e bairros).
+- **Uma vez por ano:** INEP (nova edição do Censo Escolar), OpenStreetMap e o release de dados brutos.
+- **Na virada do ano:** a versão final das despesas do ano que terminou (ver abaixo).
+- **Quando o IBGE divulgar:** agregados novos do Censo 2022.
+- **Quando a atualização automática falhar:** a rodada que falha não abre PR; veja a execução em *Actions*
+  e rode à mão a parte que falhou.
 
 `python -m src.collect --atualizar` rebaixa de uma vez tudo o que muda com o tempo (despesas do ano
 corrente, IPCA, população, CNES, folha de pessoal e dados da Câmara).
@@ -113,34 +126,39 @@ git add data/raw/manifest.json data/processed/despesas && git commit -m "dados: 
 - **Teste que falha depois da atualização** (ex.: um ano novo fora da tolerância do SICONFI) é sinal de
   conferir a fonte antes de publicar, não de ajustar o teste.
 
-## Atualização automática da Câmara
+## Atualização automática
 
-O workflow `.github/workflows/atualizar-camara.yml` roda às segundas e quintas (06:23 UTC) e pode ser
-disparado à mão em *Actions → Atualizar dados da Câmara → Run workflow*. Ele:
+O workflow `.github/workflows/atualizar-dados.yml` ("Atualizar dados") tem dois modos. Os dois rodam os
+testes e, se algum dado mudou (além da data de geração nos metadados), abrem ou atualizam o PR da branch
+`feat/atualizacao-dados`, com um resumo do que mudou em relação ao `main`
+(`.github/scripts/resumo_atualizacao.py`). Nada vai direto para o `main`: o PR é revisado e mergeado à
+mão, e o site se atualiza no merge.
 
-1. coleta o que mudou no SAPL (`camara_sapl --atualizar`, `camara_emendas --atualizar`,
-   `camara_sessoes --atualizar`) e as despesas do TCE-PB do ano corrente (`tce_pb --atualizar --so-ano-corrente`),
-   usadas na execução das emendas;
-2. processa `camara --so-sapl` (vereadores, matérias, projetos, normas e sessões; mantém subsídio,
-   folha, despesas e RGF como estão), `camara_pedidos`, `camara_emendas` e `camara_sessoes`;
-3. roda os testes: se algum falha, o workflow para e nada é proposto;
-4. se algum dado mudou (além da data de geração nos metadados), abre ou atualiza o PR da branch
-   `feat/atualizacao-camara`, com um resumo do que mudou (`.github/scripts/resumo_camara.py`).
+| Modo | Quando | Coleta | Processamento |
+|---|---|---|---|
+| `camara` | segundas e quintas, 06:23 UTC (03:23 em João Pessoa) | SAPL (`camara_sapl`, `camara_emendas` e `camara_sessoes` com `--atualizar`) e despesas do TCE-PB do ano corrente (`tce_pb --atualizar --so-ano-corrente`) | `camara --so-sapl` (mantém subsídio, folha, despesas e RGF como estão), `camara_pedidos`, `camara_emendas` e `camara_sessoes` |
+| `completo` | dia 15 de cada mês, 05:47 UTC | o mesmo do SAPL, mais `tce_pb --atualizar` (todos os anos; o corrente é rebaixado), `ibge_sidra --atualizar` e `siconfi` | `despesas`, `camara` completo, `camara_pedidos`, `camara_emendas` e `camara_sessoes` |
 
-Nada vai direto para o `main`: o PR é revisado e mergeado à mão, e o site se atualiza no merge.
+Os dois também podem ser disparados à mão em *Actions → Atualizar dados → Run workflow*, escolhendo o modo.
 
-- **Arquivos brutos:** `data/raw/` não é versionado; o workflow guarda `data/raw/camara_sapl` e
-  `data/raw/tce_pb` no cache do Actions. A primeira rodada baixa tudo (dezenas de minutos); as
-  seguintes, só o que mudou. O GitHub apaga o cache depois de 7 dias sem uso (por isso as duas rodadas por semana); se isso acontecer, a rodada seguinte baixa tudo de novo.
+- **Testes como trava:** se algum teste falha (uma ata que não fecha, um total fora da tolerância do
+  SICONFI, um órgão novo sem nome oficial), a rodada para e nada é proposto.
+- **Várias rodadas antes do merge:** se o PR de atualização ainda está aberto, a rodada seguinte parte
+  dele (com o `main` mesclado), para não descartar o que uma rodada anterior trouxe; sem PR aberto, a
+  branch recomeça do `main`.
+- **Arquivos brutos:** `data/raw/` não é versionado; o workflow guarda `camara_sapl`, `tce_pb`, `siconfi`
+  e `ibge_sidra` no cache do Actions. A primeira rodada baixa tudo (dezenas de minutos); as seguintes, só o
+  que mudou. O GitHub apaga o cache depois de 7 dias sem uso (por isso as duas rodadas por semana); se isso
+  acontecer, a rodada seguinte baixa tudo de novo. O manifesto dos arquivos baixados numa rodada ainda não
+  mergeada é recuperado de uma cópia no cache.
 - **Configuração necessária no GitHub:** em *Settings → Actions → General → Workflow permissions*,
   marcar "Allow GitHub Actions to create and approve pull requests". Sem isso, o passo do PR falha.
 - **CI no PR:** PRs abertos pelo token do Actions não disparam o workflow de testes; os testes já
   rodaram no próprio workflow de atualização (o link da execução vai no corpo do PR).
-- **O que continua manual:** folha, subsídio, despesas por elemento, diárias e RGF (rode a receita da
-  tabela acima e `python -m src.process.camara` sem `--so-sapl`). No modo só SAPL, um vereador que
-  assumiu depois da última rodada completa aparece sem subsídio até a próxima rodada completa.
+- **Modo `camara` e o subsídio:** um vereador que assumiu depois da última rodada completa aparece sem
+  subsídio até a próxima rodada completa (dia 15).
 - **Situação dos projetos de anos anteriores:** `--atualizar` rebaixa só as matérias e tramitações do
-  ano corrente; projetos de anos anteriores que mudaram de situação só se atualizam com `--force`.
+  ano corrente; projetos de anos anteriores que mudaram de situação só se atualizam com `--force` (à mão).
 
 ## Testes automáticos (CI)
 

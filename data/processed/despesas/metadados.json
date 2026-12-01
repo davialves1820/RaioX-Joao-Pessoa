@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-10-30T12:18:38Z",
+  "gerado_em": "2026-12-01T16:24:52Z",
   "anos": [
     2009,
     2010,
@@ -20,22 +20,22 @@
     2025,
     2026
   ],
-  "ultima_data_de_empenho": "2026-10-09",
+  "ultima_data_de_empenho": "2026-11-27",
   "anos_incompletos": {
     "2016": "dados incompletos no TCE-PB (só Prefeitura e Câmara; −42% frente ao SICONFI)"
   },
   "ano_parcial": 2026,
   "ipca": {
-    "mes_referencia": "2026-09",
-    "indice_referencia": 7695.82
+    "mes_referencia": "2026-10",
+    "indice_referencia": 7706.59
   },
   "checagens": {
-    "empenhos": 520067,
-    "empenhos_zerados_anulados": 29390,
+    "empenhos": 524795,
+    "empenhos_zerados_anulados": 30164,
     "empenhos_valor_negativo": 0,
     "credores_por_tipo": {
-      "PJ": 313752,
-      "PF": 206258,
+      "PJ": 316310,
+      "PF": 208428,
       "indefinido": 57
     }
   },
@@ -368,268 +368,429 @@
     "ibge_sidra/ipca_tabela1737.json": {
       "url": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/all",
       "fonte": "IBGE - SIDRA tabela 1737 - IPCA número-índice",
-      "baixado_em": "2026-10-14T21:48:46Z",
-      "bytes": 170403,
-      "sha256": "f3b75095981322b5f0b2b261d18b76c32a5430812ef491d98c5134a368c26b97"
+      "baixado_em": "2026-12-01T16:22:56Z",
+      "bytes": 170707,
+      "sha256": "9f192aefc838d83c5768fe63e66aa7a343ce6c4a60fe2f41e07eb7d0ae2ba63c"
     },
     "ibge_sidra/populacao_estimada_tabela6579.json": {
       "url": "https://apisidra.ibge.gov.br/values/t/6579/n6/2507507/v/9324/p/all",
       "fonte": "IBGE - SIDRA tabela 6579 - Estimativas de população",
-      "baixado_em": "2026-10-14T21:48:46Z",
+      "baixado_em": "2026-12-01T16:22:56Z",
       "bytes": 6336,
       "sha256": "028078f70a82dbdc2a7821c646feefbe6f2b76fad77b224c500e64185dd28ade"
     },
     "siconfi/dca-anexo-I-D-2009.json": {
       "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2009&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
       "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-      "baixado_em": "2026-10-14T21:48:37Z",
+      "baixado_em": "2026-12-01T16:22:57Z",
       "bytes": 539,
       "sha256": "d8da2af5869160166d0802eb98e470ab01c54f80a843cc9ed2f4307112214b73"
     },
     "siconfi/dca-anexo-I-D-2010.json": {
       "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2010&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
       "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-      "baixado_em": "2026-10-14T21:48:38Z",
+      "baixado_em": "2026-12-01T16:22:57Z",
       "bytes": 539,
       "sha256": "1e59a704efa64b81383f6f844d38fc1b7c0cf339050882debbb303dfc44ea45d"
     },
     "siconfi/dca-anexo-I-D-2011.json": {
       "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2011&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
       "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-      "baixado_em": "2026-10-14T21:48:39Z",
+      "baixado_em": "2026-12-01T16:22:58Z",
       "bytes": 539,
       "sha256": "c22fff1f9d0eae2137e10eaf1608d4e4d53b48fbb1e9766a82241f4ffd74ac42"
     },
     "siconfi/dca-anexo-I-D-2012.json": {
       "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2012&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
       "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-      "baixado_em": "2026-10-14T21:48:39Z",
+      "baixado_em": "2026-12-01T16:22:59Z",
       "bytes": 539,
       "sha256": "7758ed71fc5385f2b6b28d8d3f790e684ec89f9f397e0a1d2fe3297cd70def0d"
     },
     "siconfi/dca-anexo-I-D-2013.json": {
       "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2013&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
       "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-      "baixado_em": "2026-10-14T21:48:40Z",
+      "baixado_em": "2026-12-01T16:22:59Z",
       "bytes": 539,
       "sha256": "38ac6306e7b5e084e21105c66071363ea26f57288f560a0dec6693e19c2d0f18"
     },
     "siconfi/dca-anexo-I-D-2014.json": {
       "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2014&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
       "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-      "baixado_em": "2026-10-14T21:48:40Z",
+      "baixado_em": "2026-12-01T16:23:00Z",
       "bytes": 61707,
       "sha256": "1e65ad28b01b4e2cf8e791591f8c5b875810ab9853515a72c16165647c2b6338"
     },
     "siconfi/dca-anexo-I-D-2015.json": {
       "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2015&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
       "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-      "baixado_em": "2026-10-14T21:48:41Z",
+      "baixado_em": "2026-12-01T16:23:01Z",
       "bytes": 82456,
       "sha256": "7f8168ae94fcb1024b22e237a890df30034423ed216120a1aa1f8206f7ae44cb"
     },
     "siconfi/dca-anexo-I-D-2016.json": {
       "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2016&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
       "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-      "baixado_em": "2026-10-14T21:48:41Z",
+      "baixado_em": "2026-12-01T16:23:03Z",
       "bytes": 85077,
       "sha256": "8950d94daf1f772456746c09adeeeca8d23660aef645681442cfbf22f74ee531"
     },
     "siconfi/dca-anexo-I-D-2017.json": {
       "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2017&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
       "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-      "baixado_em": "2026-10-14T21:48:41Z",
+      "baixado_em": "2026-12-01T16:23:05Z",
       "bytes": 86513,
       "sha256": "2fb4578dd6f148523737cc3fc9e4734b696a17b861d37d5bccedef981b8c2b3c"
     },
     "siconfi/dca-anexo-I-D-2018.json": {
       "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2018&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
       "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-      "baixado_em": "2026-10-14T21:48:42Z",
+      "baixado_em": "2026-12-01T16:23:06Z",
       "bytes": 85985,
       "sha256": "9be5bdd5a9e20437d7a43997e37818102ad99e80eadef5a8ce1784d44c348b8e"
     },
     "siconfi/dca-anexo-I-D-2019.json": {
       "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2019&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
       "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-      "baixado_em": "2026-10-14T21:48:42Z",
+      "baixado_em": "2026-12-01T16:23:07Z",
       "bytes": 91677,
       "sha256": "e7c26777bd72083f8ed947147efbbfd217cfe759cc7a4d4a985a4dc1b396a4d6"
     },
     "siconfi/dca-anexo-I-D-2020.json": {
       "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2020&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
       "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-      "baixado_em": "2026-10-14T21:48:42Z",
+      "baixado_em": "2026-12-01T16:23:09Z",
       "bytes": 95243,
       "sha256": "8a0360d6ef3ad046641066705b03b4d05204e3e6d029eefe3ab46e9046033b75"
     },
     "siconfi/dca-anexo-I-D-2021.json": {
       "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2021&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
       "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-      "baixado_em": "2026-10-14T21:48:43Z",
+      "baixado_em": "2026-12-01T16:23:10Z",
       "bytes": 69515,
       "sha256": "3f31321aedc5d608dd0c0a8dabbe1103fd558638bdd3b7864a9e5b7b0bd48342"
     },
     "siconfi/dca-anexo-I-D-2022.json": {
       "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2022&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
       "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-      "baixado_em": "2026-10-14T21:48:43Z",
+      "baixado_em": "2026-12-01T16:23:11Z",
       "bytes": 94643,
       "sha256": "980751f34bb037643b79cff39b3cd064b6e9d828d5a183f3207c2ed718b2ebd9"
     },
     "siconfi/dca-anexo-I-D-2023.json": {
       "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2023&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
       "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-      "baixado_em": "2026-10-14T21:48:43Z",
+      "baixado_em": "2026-12-01T16:23:13Z",
       "bytes": 99315,
       "sha256": "632dd4bfea9183154d75aadcb86d27856ccb8b8e2cbce0aa6ceb5215cca13ef8"
     },
     "siconfi/dca-anexo-I-D-2024.json": {
       "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2024&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
       "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-      "baixado_em": "2026-10-14T21:48:44Z",
+      "baixado_em": "2026-12-01T16:23:14Z",
       "bytes": 98564,
       "sha256": "e8e7c335dd3d26b884839175787399f9020d25d74d68184cfc724e920241ae56"
     },
     "siconfi/dca-anexo-I-D-2025.json": {
       "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2025&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
       "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-      "baixado_em": "2026-10-14T21:48:44Z",
+      "baixado_em": "2026-12-01T16:23:16Z",
       "bytes": 104136,
       "sha256": "d9479ce1c7eca313bf8c60d65c03d38db5a1de9eabe9a43d5ef67288a010d15f"
+    },
+    "siconfi/rgf-legislativo-2021-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2021&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-01T16:23:18Z",
+      "bytes": 27163,
+      "sha256": "878b38e5fc2ca971042ff20687e05434aaed749ebd04522d59212b1824532a30"
+    },
+    "siconfi/rgf-legislativo-2021-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2021&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-01T16:23:21Z",
+      "bytes": 27170,
+      "sha256": "aaa3f1298b91c997e666e6ce0e72100bb04aa582092d02da232d372deb2d326f"
+    },
+    "siconfi/rgf-legislativo-2021-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2021&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-01T16:23:24Z",
+      "bytes": 27168,
+      "sha256": "f47ad3b82296427d1d0afc2e3054282d8f371d66ce56a9d927abee42e700967f"
+    },
+    "siconfi/rgf-legislativo-2022-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2022&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-01T16:23:28Z",
+      "bytes": 27173,
+      "sha256": "9a6b9f376695104b918116bad12869f856296623a5cb2801675228dfb74da5aa"
+    },
+    "siconfi/rgf-legislativo-2022-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2022&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-01T16:23:31Z",
+      "bytes": 27173,
+      "sha256": "0bada5530d177fbda711f3b9681d36bc56327356ff6cde671e27367aba69fc12"
+    },
+    "siconfi/rgf-legislativo-2022-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2022&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-01T16:23:34Z",
+      "bytes": 27172,
+      "sha256": "fa6e85f3e05fe3f2178023dde80ed94d1cb7b7b599c263f2bf937be6e5a3c812"
+    },
+    "siconfi/rgf-legislativo-2023-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2023&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-01T16:23:37Z",
+      "bytes": 27501,
+      "sha256": "ba994fe9c74aa62ad19c8ebc0d43dd7c1dd5f56b673bfaa34cd5ac3890538b50"
+    },
+    "siconfi/rgf-legislativo-2023-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2023&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-01T16:23:40Z",
+      "bytes": 27172,
+      "sha256": "9ed9edacab831d7c958ce0b908d188b4bba715ddf519b86c9f2651285f3d32c7"
+    },
+    "siconfi/rgf-legislativo-2023-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2023&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-01T16:23:43Z",
+      "bytes": 28188,
+      "sha256": "ca905331fe22d0bfbdaff91ce890f55d008a388be14eaa0afa5143b3c607fe90"
+    },
+    "siconfi/rgf-legislativo-2024-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2024&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-01T16:23:45Z",
+      "bytes": 31319,
+      "sha256": "17e732d97bb4a4052b5be50638a4d01857859b018f83a3e63a98a33e3e257500"
+    },
+    "siconfi/rgf-legislativo-2024-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2024&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-01T16:23:47Z",
+      "bytes": 32902,
+      "sha256": "440af4fe013634daa734e39163ecd6ba86f703713ca99a3cb38715570c0bb30c"
+    },
+    "siconfi/rgf-legislativo-2024-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2024&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-01T16:23:50Z",
+      "bytes": 35258,
+      "sha256": "ee640b3f3cecec435eed693e073474fd87b7e6600a45891393c11a3d7b415dbf"
+    },
+    "siconfi/rgf-legislativo-2025-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-01T16:23:53Z",
+      "bytes": 37946,
+      "sha256": "a77b76463ec9962c3131b54be5997a03b2d72f9e37e4599116bd6c4ec0ab142e"
+    },
+    "siconfi/rgf-legislativo-2025-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-01T16:23:55Z",
+      "bytes": 39524,
+      "sha256": "cf39dcc8f645bf7696959de6130cabaeaed811150a9ef3a29afb84105cd35a47"
+    },
+    "siconfi/rgf-legislativo-2025-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-01T16:23:57Z",
+      "bytes": 40331,
+      "sha256": "31dc86633e9a1061ece971d60788816c760bdec169027aa32080c7168a49ade8"
+    },
+    "siconfi/rgf-legislativo-2026-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-01T16:23:58Z",
+      "bytes": 41400,
+      "sha256": "89b497f0e9fbdaccc3f6ac955caed4f82c7ea97f62a1a4eb55e7077f982745fd"
+    },
+    "siconfi/rgf-legislativo-2026-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-01T16:23:59Z",
+      "bytes": 39044,
+      "sha256": "4b020e96f4d14bf4a8e1514cf8d7246d422f85235c35860eba0df57d88aa948b"
     },
     "tce_pb/despesas-2009.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2009.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-10-14T21:47:24Z",
+      "baixado_em": "2026-12-01T16:20:32Z",
       "bytes": 1991999,
       "sha256": "0377ed785ee032f093cd3f3e95a4861bd6a14c845451959d5914983ec1a98788"
     },
     "tce_pb/despesas-2010.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2010.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-10-14T21:47:29Z",
+      "baixado_em": "2026-12-01T16:20:36Z",
       "bytes": 1957448,
       "sha256": "47334c012878fe40049b04316ed80433064687f4addc7be43e8a8758a7002df8"
     },
     "tce_pb/despesas-2011.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2011.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-10-14T21:47:34Z",
+      "baixado_em": "2026-12-01T16:20:40Z",
       "bytes": 2294173,
       "sha256": "9f10a9a8eaaed58d5fc221111aede955f5f23acd045292deab315b96ecd0491a"
     },
     "tce_pb/despesas-2012.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2012.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-10-14T21:47:38Z",
+      "baixado_em": "2026-12-01T16:20:45Z",
       "bytes": 1859102,
       "sha256": "01c4be4a04f0788e4c753378f4295af152b3e9bc42bb8503e46c413aac40ba52"
     },
     "tce_pb/despesas-2013.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2013.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-10-14T21:47:42Z",
+      "baixado_em": "2026-12-01T16:20:49Z",
       "bytes": 1805681,
       "sha256": "15dfbb49c02e2db0ce9978c52388674575117b0f0c74b25c88925a9cdea0aa4c"
     },
     "tce_pb/despesas-2014.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2014.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-10-14T21:47:45Z",
+      "baixado_em": "2026-12-01T16:20:52Z",
       "bytes": 1520154,
       "sha256": "55f00e98f24547b474a09514c071d2540a2954254eec88b5a9f108ac132a043a"
     },
     "tce_pb/despesas-2015.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2015.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-10-14T21:47:48Z",
+      "baixado_em": "2026-12-01T16:20:56Z",
       "bytes": 1349440,
       "sha256": "1e96ec29b48e73f0798caa7a4e970f7a03de7bf0a7f8da1cef53b86787da68e6"
     },
     "tce_pb/despesas-2016.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2016.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-10-14T21:47:52Z",
+      "baixado_em": "2026-12-01T16:20:58Z",
       "bytes": 576665,
       "sha256": "f3ad29a50fecc099da507e9a4bba42832b86781a469b668e00ba312914b9aa73"
     },
     "tce_pb/despesas-2017.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2017.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-10-14T21:47:56Z",
+      "baixado_em": "2026-12-01T16:21:02Z",
       "bytes": 1378456,
       "sha256": "889aa586d79d823c002d6f358cf990ad264a1cc2aea98aced135f5a6277a9eaa"
     },
     "tce_pb/despesas-2018.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2018.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-10-14T21:48:00Z",
+      "baixado_em": "2026-12-01T16:21:08Z",
       "bytes": 1462633,
       "sha256": "3304f42dd045b835dd766605b6fab24995891f42e2e056a35ac7cf43ba7f94f7"
     },
     "tce_pb/despesas-2019.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2019.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-10-14T21:48:03Z",
+      "baixado_em": "2026-12-01T16:21:12Z",
       "bytes": 1475812,
       "sha256": "0412a270d1342e429796a193daeebd11ee21a14ec8e93b054c2a62d6777712ee"
     },
     "tce_pb/despesas-2020.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2020.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-10-14T21:48:07Z",
+      "baixado_em": "2026-12-01T16:21:16Z",
       "bytes": 2032822,
       "sha256": "fd3698787a0853dd4673e3da614b9c9be52519395f306791f4a56454aca34327"
     },
     "tce_pb/despesas-2021.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2021.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-10-14T21:48:12Z",
+      "baixado_em": "2026-12-01T16:21:21Z",
       "bytes": 2308894,
       "sha256": "ac004635fcba33c795d6006f415ac91ee962a589c559ad495df56becda501eaf"
     },
     "tce_pb/despesas-2022.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2022.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-10-14T21:48:17Z",
+      "baixado_em": "2026-12-01T16:21:25Z",
       "bytes": 2588227,
       "sha256": "6bcfcfe037487c9328f1ce2b6503caa8a523c85f449e799d7713433d714e220a"
     },
     "tce_pb/despesas-2023.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2023.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-10-14T21:48:21Z",
+      "baixado_em": "2026-12-01T16:21:30Z",
       "bytes": 2883251,
       "sha256": "c49e1be6e7819adbeed241f3631dc4b1633a3d68096619767637265f7ae2c84d"
     },
     "tce_pb/despesas-2024.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2024.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-10-14T21:48:26Z",
+      "baixado_em": "2026-12-01T16:21:34Z",
       "bytes": 3120860,
       "sha256": "257a5d47aa0fab5f40c3c339fc994bdd18d2bee939a4ce245601fb9a071f313a"
     },
     "tce_pb/despesas-2025.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2025.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-10-14T21:48:31Z",
+      "baixado_em": "2026-12-01T16:21:39Z",
       "bytes": 4047753,
       "sha256": "5a5e0ca297cc559f0c494bf173645534f22c2df40d5e0a28d6b5d576be6e5c4b"
     },
     "tce_pb/despesas-2026.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2026.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-10-14T21:48:36Z",
-      "bytes": 3224852,
-      "sha256": "ce4f35faddf4665ecfaa7b8e02c49aebb26bdc7320bba44e1a9772199463be6b"
+      "baixado_em": "2026-12-01T16:21:44Z",
+      "bytes": 3673769,
+      "sha256": "8a28d2230f3c738f2ebbc04d77a4249805a746c893749ead37e1bf2b4ed6adf9"
     },
     "tce_pb/listagem.xml": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/?prefix=dados-por-municipio/095/",
       "fonte": "TCE-PB - listagem do repositório de dados abertos (datas de geração)",
-      "baixado_em": "2026-10-14T21:47:19Z",
-      "bytes": 27466,
-      "sha256": "8e761e03949e54b0e32ff464e2a4dea86d9e8f2b1ccc68ddac5952bcb1341f38"
+      "baixado_em": "2026-12-01T16:20:24Z",
+      "bytes": 27469,
+      "sha256": "86be15ba38e91365e111c8998108650772debb7d5951135d43536f261db43f6e"
+    },
+    "tce_pb/servidores-2021.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2021.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-01T16:21:51Z",
+      "bytes": 15158623,
+      "sha256": "2c779dbd7907d9272085876c21533310d183369e59e9a254df14c15bc9ed7f29"
+    },
+    "tce_pb/servidores-2022.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2022.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-01T16:21:59Z",
+      "bytes": 14729493,
+      "sha256": "0b3155a5e271d823f7eb2fb023462cabd10e67a8a383092c648f79be6ed55e86"
+    },
+    "tce_pb/servidores-2023.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2023.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-01T16:22:07Z",
+      "bytes": 14725466,
+      "sha256": "05acc67cead615cda7cab967a5f9eb11693013496c60b4fc419282dd38cd0cc4"
+    },
+    "tce_pb/servidores-2024.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2024.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-01T16:22:40Z",
+      "bytes": 310542,
+      "sha256": "eada26e34f9c2b8457fd25196f36844daa40cee3cceb350a1d0833a0ffc6e779"
+    },
+    "tce_pb/servidores-2025.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2025.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-01T16:22:48Z",
+      "bytes": 12276875,
+      "sha256": "9851df8b84a0fe06f94d3a01b4a36afdc527a94bc6d7caf3a0922ad568a6af31"
+    },
+    "tce_pb/servidores-2026.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2026.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-01T16:22:55Z",
+      "bytes": 11953541,
+      "sha256": "61c3f7202d7f996bd16328eb19adf182baa7dc1d17808c7c7689830ad31b0c56"
     }
   }
 }
