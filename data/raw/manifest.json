@@ -6365,14 +6365,14 @@
   "ibge_sidra/ipca_tabela1737.json": {
     "url": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/2266/p/all",
     "fonte": "IBGE - SIDRA tabela 1737 - IPCA número-índice",
-    "baixado_em": "2026-10-14T21:48:46Z",
-    "bytes": 170403,
-    "sha256": "f3b75095981322b5f0b2b261d18b76c32a5430812ef491d98c5134a368c26b97"
+    "baixado_em": "2026-12-01T16:22:56Z",
+    "bytes": 170707,
+    "sha256": "9f192aefc838d83c5768fe63e66aa7a343ce6c4a60fe2f41e07eb7d0ae2ba63c"
   },
   "ibge_sidra/populacao_estimada_tabela6579.json": {
     "url": "https://apisidra.ibge.gov.br/values/t/6579/n6/2507507/v/9324/p/all",
     "fonte": "IBGE - SIDRA tabela 6579 - Estimativas de população",
-    "baixado_em": "2026-10-14T21:48:46Z",
+    "baixado_em": "2026-12-01T16:22:56Z",
     "bytes": 6336,
     "sha256": "028078f70a82dbdc2a7821c646feefbe6f2b76fad77b224c500e64185dd28ade"
   },
@@ -6421,42 +6421,42 @@
   "siconfi/dca-anexo-I-D-2009.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2009&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-10-14T21:48:37Z",
+    "baixado_em": "2026-12-01T16:22:57Z",
     "bytes": 539,
     "sha256": "d8da2af5869160166d0802eb98e470ab01c54f80a843cc9ed2f4307112214b73"
   },
   "siconfi/dca-anexo-I-D-2010.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2010&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-10-14T21:48:38Z",
+    "baixado_em": "2026-12-01T16:22:57Z",
     "bytes": 539,
     "sha256": "1e59a704efa64b81383f6f844d38fc1b7c0cf339050882debbb303dfc44ea45d"
   },
   "siconfi/dca-anexo-I-D-2011.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2011&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-10-14T21:48:39Z",
+    "baixado_em": "2026-12-01T16:22:58Z",
     "bytes": 539,
     "sha256": "c22fff1f9d0eae2137e10eaf1608d4e4d53b48fbb1e9766a82241f4ffd74ac42"
   },
   "siconfi/dca-anexo-I-D-2012.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2012&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-10-14T21:48:39Z",
+    "baixado_em": "2026-12-01T16:22:59Z",
     "bytes": 539,
     "sha256": "7758ed71fc5385f2b6b28d8d3f790e684ec89f9f397e0a1d2fe3297cd70def0d"
   },
   "siconfi/dca-anexo-I-D-2013.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2013&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-10-14T21:48:40Z",
+    "baixado_em": "2026-12-01T16:22:59Z",
     "bytes": 539,
     "sha256": "38ac6306e7b5e084e21105c66071363ea26f57288f560a0dec6693e19c2d0f18"
   },
   "siconfi/dca-anexo-I-D-2014.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2014&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-10-14T21:48:40Z",
+    "baixado_em": "2026-12-01T16:23:00Z",
     "bytes": 61707,
     "sha256": "1e65ad28b01b4e2cf8e791591f8c5b875810ab9853515a72c16165647c2b6338"
   },
@@ -6827,7 +6827,7 @@
   "tce_pb/servidores-2026.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2026.zip",
     "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
-    "baixado_em": "2026-12-01T15:03:53Z",
+    "baixado_em": "2026-12-01T16:22:55Z",
     "bytes": 11953541,
     "sha256": "61c3f7202d7f996bd16328eb19adf182baa7dc1d17808c7c7689830ad31b0c56"
   }
