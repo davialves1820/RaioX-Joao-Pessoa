@@ -144,9 +144,20 @@ def sem_subsidio_desde(sub: pd.DataFrame, id_parlamentar: int, leg: int, mes_fol
 # --- Listas
 
 
+def mais_recentes_primeiro(df: pd.DataFrame) -> pd.DataFrame:
+    """Ordena da data mais recente para a mais antiga (e, no mesmo dia, do maior número para o menor)."""
+    data = next((c for c in ("data_apresentacao", "data") if c in df), None)
+    if data is None:
+        return df
+    colunas = [data] + [c for c in ("numero", "id_materia", "id_norma") if c in df]
+    return df.sort_values(colunas, ascending=False, kind="stable")
+
+
 def filtrar(df: pd.DataFrame, texto: str = "", ano: int | None = None, id_parlamentar: int | None = None,
             coluna_ano: str = "ano") -> pd.DataFrame:
-    """Filtra por palavras (todas, sem acento e sem caixa, na ementa, nos autores e no número), ano e autor."""
+    """Filtra por palavras (todas, sem acento e sem caixa, na ementa, nos autores e no número), ano e autor.
+
+    O resultado vem do mais recente para o mais antigo."""
     out = df
     if ano is not None:
         out = out[out[coluna_ano] == ano]
@@ -155,7 +166,7 @@ def filtrar(df: pd.DataFrame, texto: str = "", ano: int | None = None, id_parlam
     for p in normalizar(texto).split():
         num = out["numero"].astype(str) == p.lstrip("0") if p.isdigit() else False
         out = out[out["busca"].str.contains(p, regex=False) | num]
-    return out
+    return mais_recentes_primeiro(out)
 
 
 def paginar(df: pd.DataFrame, pagina: int, por_pagina: int = POR_PAGINA) -> tuple[pd.DataFrame, int]:
@@ -256,7 +267,7 @@ def filtrar_emendas(em: pd.DataFrame, texto: str = "", id_parlamentar: int | Non
     for p in normalizar(texto).split():
         num = out["numero"].astype(str) == p.lstrip("0") if p.isdigit() else False
         out = out[out["busca"].str.contains(p, regex=False) | num]
-    return out.sort_values(["ano", "numero"], ascending=[False, True])
+    return out.sort_values(["data_apresentacao", "ano", "numero"], ascending=False, kind="stable")
 
 
 def resumo_emendas(em: pd.DataFrame) -> dict:
