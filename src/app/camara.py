@@ -7,6 +7,8 @@ sessão, quem trabalha na Câmara e quanto ela gasta.
 
 from __future__ import annotations
 
+import html
+
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -17,9 +19,19 @@ from src.app import dados_despesas as dd
 from src.app import tema
 from src.process.camara_pedidos import TEMAS as TEMAS_PEDIDOS
 
-SECOES = ["Vereadores", "Projetos de lei", "Indicações", "Requerimentos", "Pedidos por bairro", "Emendas impositivas", "Votos e moções", "Leis",
-          "Resoluções", "Decretos legislativos", "Pautas e atas", "Presença", "Votações nas comissões", "Servidores", "Despesas", "Diárias",
-          "Prestação de contas", "Sobre os dados"]
+# Seções em grupos: no topo, os grupos; dentro de cada grupo com mais de uma seção, as seções.
+# 18 botões de uma vez ocupavam meia tela no celular antes de qualquer conteúdo.
+GRUPOS = {
+    "Vereadores": ["Vereadores"],
+    "Produção legislativa": ["Projetos de lei", "Indicações", "Requerimentos", "Votos e moções", "Leis",
+                             "Resoluções", "Decretos legislativos"],
+    "Plenário e comissões": ["Pautas e atas", "Presença", "Votações nas comissões"],
+    "Bairros e emendas": ["Pedidos por bairro", "Emendas impositivas"],
+    "Gestão e contas": ["Servidores", "Despesas", "Diárias", "Prestação de contas"],
+    "Sobre os dados": ["Sobre os dados"],
+}
+SECOES = [s for secoes in GRUPOS.values() for s in secoes]
+GRUPO_DA_SECAO = {s: g for g, secoes in GRUPOS.items() for s in secoes}
 
 AVISO_QUANTIDADE = (
     "Quantidade não mede trabalho: um requerimento de obra costuma ser um pedido curto e padronizado; um "
@@ -178,39 +190,58 @@ def secao_vereadores(dados: dict) -> None:
     with topo[0]:
         leg = _legislatura("cv_leg")
     mostrar = topo[1].radio("Mostrar", ["Todos", "Titulares", "Suplentes"], horizontal=True, key="cv_mostrar")
+    nome = topo[2].text_input("Buscar vereador", key="cv_busca", placeholder="Nome ou partido")
     st.caption(AVISO_QUANTIDADE)
     ver = d.vereadores_da_legislatura(dados["vereadores"], leg)
     if mostrar != "Todos":
         ver = ver[ver["titular"] == (mostrar == "Titulares")]
-    colunas = st.columns(3)
-    for n, (_, v) in enumerate(ver.iterrows()):
-        with colunas[n % 3].container(border=True):
-            _card_vereador(dados, v, leg)
+    if nome:
+        alvo = d.normalizar(nome)
+        ver = ver[(ver["nome"] + " " + ver["nome_completo"] + " " + ver["partido"].fillna("")).map(d.normalizar)
+                  .str.contains(alvo, regex=False)]
+        if ver.empty:
+            st.caption("Nenhum vereador encontrado nesta legislatura.")
+    # Uma fileira de 3 por vez: no celular as colunas se empilham, e a ordem alfabética se mantém
+    # (com uma coluna por posição, o celular mostrava a 1ª coluna inteira, depois a 2ª...)
+    for inicio in range(0, len(ver), 3):
+        colunas = st.columns(3)
+        for col, (_, v) in zip(colunas, ver.iloc[inicio:inicio + 3].iterrows()):
+            with col.container(border=True, height="stretch"):
+                _card_vereador(dados, v, leg)
+
+
+def _metricas(itens: list[tuple[str, int, str]]) -> str:
+    """Grade de números (rótulo, valor, explicação) em 3 colunas, também no celular."""
+    celulas = "".join(
+        f'<div><div class="rx-rot"{f' title="{html.escape(dica)}"' if dica else ""}>{html.escape(rot)}</div>'
+        f'<div class="rx-val">{_int(val)}</div></div>' for rot, val, dica in itens)
+    return f'<div class="rx-metricas">{celulas}</div>'
 
 
 def _card_vereador(dados: dict, v: pd.Series, leg: int) -> None:
     c = d.contagem(dados["producao"], v["id_parlamentar"], leg)
     pj = d.resumo_projetos(d.projetos_do_vereador(dados["projetos"], v["id_parlamentar"], leg))
-    topo = st.columns([1, 3])
-    if foto := _foto(v["foto"]):
-        topo[0].image(foto, width=64)
-    topo[1].markdown(f"**{v['nome']}**  \n{v['partido'] or 'sem partido registrado'} · "
-                     f"{'titular' if v['titular'] else 'suplente'}")
-    topo[1].caption("; ".join(d.fmt_periodo(a, b) for a, b in v["periodos"]))
+    foto = _foto(v["foto"])
+    img = f'<img src="{html.escape(foto)}" alt="">' if foto else ""
+    sub = (f"{v['partido'] or 'sem partido registrado'} · {'titular' if v['titular'] else 'suplente'}<br>"
+           + "; ".join(d.fmt_periodo(a, b) for a, b in v["periodos"]))
+    st.markdown(f'<div class="rx-vereador">{img}<div><div class="rx-nome">{html.escape(v["nome"])}</div>'
+                f'<div class="rx-sub">{html.escape(sub).replace("&lt;br&gt;", "<br>")}</div></div></div>',
+                unsafe_allow_html=True)
     if parou := d.sem_subsidio_desde(dados["subsidio"], v["id_parlamentar"], leg, dados["meta"]["ultimo_mes_folha"]):
         st.caption(f"⚠️ Sem subsídio da Câmara desde {d.fmt_mes(parou)}.")
-    m = st.columns(3)
-    m[0].metric("Projetos de lei", _int(c.get("Projetos de lei", 0)))
-    m[1].metric("Viraram lei", _int(pj["Virou lei"]))
-    m[2].metric("Encerrados", _int(sum(pj[s] for s in d.ENCERRADOS)),
-                help="Projetos do vereador que não viraram lei e não estão mais em tramitação: arquivados, "
-                     "vetados, rejeitados em plenário ou retirados pelo autor.")
-    m = st.columns(3)
-    m[0].metric("Indicações", _int(c.get("Indicações", 0)))
-    m[1].metric("Requerimentos", _int(c.get("Requerimentos de obras e serviços", 0) + c.get("Outros requerimentos", 0)),
-                help="Requerimentos de obras e serviços e demais requerimentos.")
-    m[2].metric("Votos e moções", _int(c.get("Votos de aplauso, pesar e similares", 0)),
-                help="Votos de aplauso, pesar e similares (o SAPL de João Pessoa não tem o tipo 'moção').")
+    st.markdown(_metricas([
+        ("Projetos de lei", c.get("Projetos de lei", 0), ""),
+        ("Viraram lei", pj["Virou lei"], ""),
+        ("Encerrados", sum(pj[s] for s in d.ENCERRADOS),
+         "Projetos que não viraram lei e não estão mais em tramitação: arquivados, vetados, rejeitados em "
+         "plenário ou retirados pelo autor."),
+        ("Indicações", c.get("Indicações", 0), ""),
+        ("Requerimentos", c.get("Requerimentos de obras e serviços", 0) + c.get("Outros requerimentos", 0),
+         "Requerimentos de obras e serviços e demais requerimentos."),
+        ("Votos e moções", c.get("Votos de aplauso, pesar e similares", 0),
+         "Votos de aplauso, pesar e similares (o SAPL de João Pessoa não tem o tipo 'moção')."),
+    ]), unsafe_allow_html=True)
     if ult := d.ultimo_subsidio(dados["subsidio"], v["id_parlamentar"]):
         st.caption(_md(f"Subsídio em {d.fmt_mes(ult[0])}: **{_reais(ult[1])}**"))
     if st.button("Ver perfil", key=f"perfil_{v['id_parlamentar']}_{leg}", width="stretch"):
@@ -825,18 +856,34 @@ def secao_sobre(dados: dict) -> None:
                f"Gerado em {meta['gerado_em'][:10]}. Detalhes em docs/camara.md no repositório.")
 
 
+def _navegacao() -> str:
+    """Grupos e seções no topo. A seção vai para a URL (?secao=...), para o link poder ser compartilhado;
+    um link para um perfil (?vereador=ID) abre a seção de vereadores; ao trocar de seção, o perfil fecha."""
+    if "c_grupo" not in st.session_state:
+        pedida = st.query_params.get("secao")
+        inicial = "Vereadores" if st.query_params.get("vereador") else pedida if pedida in GRUPO_DA_SECAO else "Vereadores"
+        st.session_state["c_grupo"] = GRUPO_DA_SECAO[inicial]
+        st.session_state[f"c_sub_{GRUPO_DA_SECAO[inicial]}"] = inicial
+    grupo = st.pills("Grupo", list(GRUPOS), key="c_grupo", label_visibility="collapsed") or "Vereadores"
+    secoes = GRUPOS[grupo]
+    secao = secoes[0]
+    if len(secoes) > 1:
+        secao = st.pills("Seção", secoes, default=secoes[0], key=f"c_sub_{grupo}",
+                         label_visibility="collapsed") or secoes[0]
+    if secao != "Vereadores" and "vereador" in st.query_params:
+        del st.query_params["vereador"]
+    if st.query_params.get("secao") != secao:
+        st.query_params["secao"] = secao
+    return secao
+
+
 def main() -> None:
     dados, credores, bairros, geo = _carregar()
     tema.preparar_pagina(tema.atual())
     tema.cabecalho("Câmara Municipal de João Pessoa",
                    "Vereadores, projetos, pedidos, leis, sessões, servidores e contas da Câmara, com dados do SAPL "
                    "da Câmara, do TCE-PB e do Tesouro Nacional, de 2021 em diante.")
-    # Link direto para um perfil (?vereador=ID) abre a seção de vereadores; ao trocar de seção, o perfil fecha
-    if st.query_params.get("vereador") and "c_secao" not in st.session_state:
-        st.session_state["c_secao"] = "Vereadores"
-    secao = st.pills("Seção", SECOES, default="Vereadores", key="c_secao", label_visibility="collapsed") or "Vereadores"
-    if secao != "Vereadores" and "vereador" in st.query_params:
-        del st.query_params["vereador"]
+    secao = _navegacao()
     st.divider()
     if secao == "Vereadores":
         secao_vereadores(dados)

@@ -402,7 +402,7 @@ def main() -> None:
     tema.cabecalho(
         "Raio-X dos Bairros de João Pessoa",
         "População, renda e saneamento dos 64 bairros nos Censos 2010 e 2022 do IBGE. Arraste para mover o "
-        "mapa, use a roda do mouse para aproximar e clique num bairro para ver o detalhe.",
+        "mapa, aproxime com a roda do mouse (no celular, com dois dedos) e toque num bairro para ver o detalhe.",
     )
 
     # --- estado do bairro selecionado
