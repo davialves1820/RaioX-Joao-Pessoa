@@ -3,6 +3,10 @@
 - Se o arquivo já existe, não baixa de novo (use force=True para rebaixar).
 - O download vai para um arquivo .part e só é renomeado ao final, então uma
   interrupção nunca deixa um arquivo pela metade com o nome final.
+- O arquivo baixado é conferido antes de ser aceito: o tamanho tem de bater com o
+  Content-Length (quando o servidor informa) e um .zip (ou .docx/.xlsx) tem de abrir
+  sem erro. Servidores como o do TCE-PB às vezes encerram a transferência sem erro
+  no meio do arquivo; isso conta como falha e o download é tentado de novo.
 - O manifesto guarda URL, data de download, tamanho e SHA-256 de cada arquivo.
 """
 
@@ -13,6 +17,7 @@ import json
 import shutil
 import time
 import urllib.request
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -27,6 +32,28 @@ def _sha256(path: Path) -> str:
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+# Formatos que são um .zip por dentro e por isso podem ser conferidos ao final do download
+_FORMATOS_ZIP = {".zip", ".docx", ".xlsx"}
+
+
+def conferir(caminho: Path, tamanho_esperado: int | None, formato: str | None = None) -> None:
+    """Levanta OSError se o arquivo baixado está incompleto ou corrompido.
+
+    `formato` é a extensão do arquivo final (o baixado ainda se chama .part); sem ela, vale a do caminho.
+    """
+    tamanho = caminho.stat().st_size
+    if tamanho_esperado is not None and tamanho != tamanho_esperado:
+        raise OSError(f"download incompleto: {tamanho:,} de {tamanho_esperado:,} bytes")
+    if (formato or caminho.suffix).lower() in _FORMATOS_ZIP:
+        try:
+            with zipfile.ZipFile(caminho) as z:
+                ruim = z.testzip()
+        except zipfile.BadZipFile as e:
+            raise OSError(f"arquivo zip corrompido ou incompleto ({tamanho:,} bytes): {e}") from e
+        if ruim is not None:
+            raise OSError(f"arquivo zip com conteúdo corrompido ({ruim})")
 
 
 def load_manifest() -> dict:
@@ -72,7 +99,9 @@ def download(
     for tentativa in range(1, tentativas + 1):
         try:
             with urllib.request.urlopen(req, timeout=300) as resp, tmp.open("wb") as out:
+                esperado = resp.headers.get("Content-Length")
                 shutil.copyfileobj(resp, out)
+            conferir(tmp, int(esperado) if esperado and esperado.isdigit() else None, formato=dest.suffix)
             break
         except OSError as e:  # URLError, reset de conexão, timeout
             if tentativa == tentativas:
