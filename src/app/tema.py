@@ -187,6 +187,17 @@ h3 {font-size: 1.15rem !important;}
 #rx-tema:hover {background: rgba(128, 128, 128, 0.15);}
 #rx-tema:focus-visible {outline: 2px solid currentColor; outline-offset: 2px;}
 .rx-kicker {font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; margin: 0;}
+/* card de vereador: cabeçalho com foto e números em grade de 3 colunas também no celular */
+.rx-vereador {display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.4rem;}
+.rx-vereador img {width: 56px; height: 56px; object-fit: cover; border-radius: 0.5rem; flex: none;}
+.rx-vereador .rx-nome {font-weight: 600; line-height: 1.25;}
+.rx-vereador .rx-sub {font-size: 0.85rem; opacity: 0.75; line-height: 1.3;}
+.rx-metricas {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem 0.5rem;
+              margin: 0.5rem 0 0.6rem;}
+.rx-metricas div {min-width: 0;}
+.rx-metricas .rx-rot {font-size: 0.78rem; opacity: 0.75; line-height: 1.2;}
+.rx-metricas .rx-rot[title] {text-decoration: underline dotted; text-underline-offset: 2px; cursor: help;}
+.rx-metricas .rx-val {font-size: 1.3rem; font-weight: 500; line-height: 1.3;}
 </style>
 """
 
