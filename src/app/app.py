@@ -402,7 +402,9 @@ def main() -> None:
     tema.cabecalho(
         "Raio-X dos Bairros de João Pessoa",
         "População, renda e saneamento dos 64 bairros nos Censos 2010 e 2022 do IBGE. Arraste para mover o "
-        "mapa, use a roda do mouse para aproximar e clique num bairro para ver o detalhe.", pagina="bairros")
+        "mapa, aproxime com a roda do mouse (no celular, com dois dedos) e toque num bairro para ver o detalhe.",
+        pagina="bairros",
+    )
 
     # --- estado do bairro selecionado
     maior = ind.loc[ind.pop_2022.idxmax()]

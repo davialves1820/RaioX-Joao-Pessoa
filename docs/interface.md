@@ -16,10 +16,14 @@ logo abaixo, em vez de uma página longa:
   *Mais gente, menos serviços*, *Índice de acesso*, *Matrículas*, *Renda e acesso*, *Gasto em saúde e
   educação* e *Fontes e limitações*.
 - **Para onde vai o dinheiro:** as opções que valem para todas as abas ficam num quadro próprio.
-- **Câmara Municipal:** seções em botões no topo, com listas em vez de gráficos agregados. Em
-  *Vereadores*, cards em ordem alfabética e o perfil de cada vereador ("Ver perfil", com link direto
-  `?vereador=ID`). As listas (projetos, indicações, requerimentos, votos, leis, resoluções, decretos
-  legislativos) têm busca sem acento, filtro de ano e de vereador, e 20 itens por página. *Pedidos por
+- **Câmara Municipal:** seções em dois níveis no topo: seis grupos (*Vereadores*, *Produção
+  legislativa*, *Plenário e comissões*, *Bairros e emendas*, *Gestão e contas*, *Sobre os dados*) e, dentro
+  de cada grupo, as seções. A seção aberta vai para a URL (`?secao=Presença`), para o link poder ser
+  compartilhado. Listas em vez de gráficos agregados. Em *Vereadores*, busca por nome ou partido e cards
+  em ordem alfabética, em fileiras de três (no celular, um embaixo do outro, na mesma ordem), com os
+  números numa grade de três colunas também no celular; e o perfil de cada vereador ("Ver perfil", com
+  link direto `?vereador=ID`). As listas (projetos, indicações, requerimentos, votos, leis, resoluções, decretos
+  legislativos) têm busca sem acento, filtro de ano e de vereador, 20 itens por página e os mais recentes primeiro. *Pedidos por
   bairro* mostra no mapa os requerimentos de obras por bairro, e *Emendas impositivas*, o valor de cada
   emenda e os empenhos que a citam. *Pautas e atas* traz a ata, o vídeo (quando cadastrado) e a presença
   na ata de cada sessão; *Presença*, uma tabela por vereador em ordem alfabética; *Votações nas
