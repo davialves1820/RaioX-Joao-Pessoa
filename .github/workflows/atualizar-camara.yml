@@ -70,7 +70,7 @@ jobs:
           python -m src.collect.camara_sapl --atualizar
           python -m src.collect.camara_emendas --atualizar
           python -m src.collect.camara_sessoes --atualizar
-          python -m src.collect.tce_pb --so-ano-corrente
+          python -m src.collect.tce_pb --atualizar --so-ano-corrente
 
       - name: Guardar arquivos brutos
         if: always()

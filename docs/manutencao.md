@@ -119,7 +119,7 @@ O workflow `.github/workflows/atualizar-camara.yml` roda às segundas e quintas 
 disparado à mão em *Actions → Atualizar dados da Câmara → Run workflow*. Ele:
 
 1. coleta o que mudou no SAPL (`camara_sapl --atualizar`, `camara_emendas --atualizar`,
-   `camara_sessoes --atualizar`) e as despesas do TCE-PB do ano corrente (`tce_pb --so-ano-corrente`),
+   `camara_sessoes --atualizar`) e as despesas do TCE-PB do ano corrente (`tce_pb --atualizar --so-ano-corrente`),
    usadas na execução das emendas;
 2. processa `camara --so-sapl` (vereadores, matérias, projetos, normas e sessões; mantém subsídio,
    folha, despesas e RGF como estão), `camara_pedidos`, `camara_emendas` e `camara_sessoes`;
