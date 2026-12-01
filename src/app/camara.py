@@ -882,7 +882,7 @@ def main() -> None:
     tema.preparar_pagina(tema.atual())
     tema.cabecalho("Câmara Municipal de João Pessoa",
                    "Vereadores, projetos, pedidos, leis, sessões, servidores e contas da Câmara, com dados do SAPL "
-                   "da Câmara, do TCE-PB e do Tesouro Nacional, de 2021 em diante.")
+                   "da Câmara, do TCE-PB e do Tesouro Nacional, de 2021 em diante.", pagina="camara")
     secao = _navegacao()
     st.divider()
     if secao == "Vereadores":

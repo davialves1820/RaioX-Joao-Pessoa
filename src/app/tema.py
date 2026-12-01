@@ -198,6 +198,32 @@ h3 {font-size: 1.15rem !important;}
 .rx-metricas .rx-rot {font-size: 0.78rem; opacity: 0.75; line-height: 1.2;}
 .rx-metricas .rx-rot[title] {text-decoration: underline dotted; text-underline-offset: 2px; cursor: help;}
 .rx-metricas .rx-val {font-size: 1.3rem; font-weight: 500; line-height: 1.3;}
+/* botões em pílula (st.pills): quebram linha em vez de sumir pela direita no celular */
+[data-testid="stButtonGroup"] > div {flex-wrap: wrap !important; row-gap: 0.4rem;}
+/* menu entre as páginas no celular: o menu do topo do Streamlit some atrás do ícone da barra lateral */
+.rx-nav-cel {display: none;}
+@media (max-width: 640px) {
+  .rx-nav-cel {display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.6rem;}
+  .rx-nav-cel a {font-size: 0.85rem; padding: 0.2rem 0.65rem; border-radius: 1rem; text-decoration: none;
+                 color: inherit; border: 1px solid rgba(128, 128, 128, 0.35);}
+  .rx-nav-cel a.rx-atual {font-weight: 600; border-color: currentColor;}
+  /* números lado a lado (até 3 por linha) também no celular, em vez de um embaixo do outro */
+  /* só fileiras cujas colunas têm o número direto nelas (não o layout mapa | detalhe, que tem números
+     mais para dentro), com até 3 colunas */
+  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:last-child:nth-child(-n+3) > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] > [data-testid="stMetric"]) {
+    flex-wrap: nowrap !important; gap: 0.6rem !important;}
+  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:last-child:nth-child(-n+3) > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] > [data-testid="stMetric"])
+    > [data-testid="stColumn"] {min-width: 0 !important; width: auto !important; flex: 1 1 0 !important;}
+  [data-testid="stMetricValue"] {font-size: 1.2rem;}
+  /* rótulo do número em mais de uma linha, em vez de cortado com reticências */
+  [data-testid="stMetricLabel"], [data-testid="stMetricLabel"] * {white-space: normal !important;
+                                                                   overflow: visible !important;}
+  /* espaço para o menu de páginas não ficar sob a barra do topo */
+  .block-container {padding-top: 2.8rem !important;}
+}
+.rx-rodape {font-size: 0.85rem; opacity: 0.8; margin-top: 2.5rem; padding-top: 1rem;
+            border-top: 1px solid rgba(128, 128, 128, 0.25);}
+.rx-rodape a {color: inherit;}
 </style>
 """
 
@@ -302,6 +328,26 @@ def preparar_pagina(t: dict) -> None:
     components.html(_OBSERVADOR % t["tipo"], height=0)
 
 
-def cabecalho(titulo: str, subtitulo: str) -> None:
+REPOSITORIO = "https://github.com/davialves1820/RaioX-Joao-Pessoa"
+# Páginas do site, na ordem do menu (o caminho é o url_path de streamlit_app.py; a primeira é a inicial)
+PAGINAS = {"bairros": ("Bairros", "./"), "servicos": ("Serviços", "./servicos"),
+           "dinheiro": ("Dinheiro", "./dinheiro"), "camara": ("Câmara", "./camara")}
+
+
+def cabecalho(titulo: str, subtitulo: str, pagina: str | None = None) -> None:
+    """Título da página. No celular, mostra antes um menu com as páginas (o do Streamlit fica escondido)."""
+    links = "".join(f'<a href="{href}" target="_self"{" class=\"rx-atual\"" if chave == pagina else ""}>{nome}</a>'
+                    for chave, (nome, href) in PAGINAS.items())
+    st.markdown(f'<nav class="rx-nav-cel" aria-label="Páginas">{links}</nav>', unsafe_allow_html=True)
     st.title(titulo)
     st.caption(subtitulo)
+
+
+def rodape() -> None:
+    """Rodapé de todas as páginas: o que é o projeto e onde está o código."""
+    st.markdown(
+        '<div class="rx-rodape">Raio-X dos Bairros de João Pessoa é um projeto aberto, feito só com dados públicos '
+        "oficiais (IBGE, TCE-PB, SAPL da Câmara, Tesouro Nacional, DATASUS, INEP e outros). Cada número aponta "
+        "para o arquivo de origem, e as limitações estão explicadas em cada página. Código, metodologia e fontes no "
+        f'<a href="{REPOSITORIO}" target="_blank" rel="noopener">GitHub</a>; sugestões e contribuições são '
+        "bem-vindas.</div>", unsafe_allow_html=True)

@@ -403,6 +403,7 @@ def main() -> None:
         "Raio-X dos Bairros de João Pessoa",
         "População, renda e saneamento dos 64 bairros nos Censos 2010 e 2022 do IBGE. Arraste para mover o "
         "mapa, aproxime com a roda do mouse (no celular, com dois dedos) e toque num bairro para ver o detalhe.",
+        pagina="bairros",
     )
 
     # --- estado do bairro selecionado
@@ -457,7 +458,7 @@ def main() -> None:
         secao_tabela(ind)
     with abas[2]:
         secao_sobre(meta, totais)
-    st.caption("Código e metodologia: README do repositório. Dados: IBGE, Censos Demográficos 2010 e 2022.")
+    st.caption(f"Código e metodologia: [README do repositório]({tema.REPOSITORIO}#readme). Dados: IBGE, Censos Demográficos 2010 e 2022.")
 
 
 if __name__ == "__main__":
