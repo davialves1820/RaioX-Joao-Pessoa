@@ -31,6 +31,8 @@ concurrency:
 
 env:
   BRANCH: feat/atualizacao-dados
+  # uma conexão por vez com o SAPL: com duas, a primeira rodada levou 503 em quase tudo
+  SAPL_PARALELO: "1"
   # o agendamento mensal (e o disparo manual com modo "completo") faz a rodada completa
   MODO: ${{ (github.event.schedule == '47 5 15 * *' || inputs.modo == 'completo') && 'completo' || 'camara' }}
 

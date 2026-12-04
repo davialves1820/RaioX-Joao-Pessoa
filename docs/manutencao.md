@@ -151,6 +151,12 @@ Os dois também podem ser disparados à mão em *Actions → Atualizar dados →
   que mudou. O GitHub apaga o cache depois de 7 dias sem uso (por isso as duas rodadas por semana); se isso
   acontecer, a rodada seguinte baixa tudo de novo. O manifesto dos arquivos baixados numa rodada ainda não
   mergeada é recuperado de uma cópia no cache.
+- **SAPL fora do ar ou sobrecarregado:** a coleta usa uma conexão por vez no workflow (`SAPL_PARALELO=1`) e,
+  quando o servidor responde 429, 502, 503 ou 504, espera mais antes de tentar de novo (segue o `Retry-After`
+  ou vai de 15 s a 5 min; as 8 tentativas de uma página somam cerca de 17 min). Se ainda assim falhar, a
+  rodada não abre PR, mas guarda no cache o que já baixou: a seguinte (ou um *Run workflow* à mão)
+  continua dali. Na primeira rodada (04/12/2026, cache vazio), com 2 conexões e esperas de no máximo 30 s,
+  o SAPL respondeu 503 a quase tudo depois dos cadastros, e a coleta desistiu em 4 minutos.
 - **Configuração necessária no GitHub:** em *Settings → Actions → General → Workflow permissions*,
   marcar "Allow GitHub Actions to create and approve pull requests". Sem isso, o passo do PR falha.
 - **CI no PR:** PRs abertos pelo token do Actions não disparam o workflow de testes; os testes já
