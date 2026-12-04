@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import time
 import urllib.parse
 import urllib.request
@@ -35,7 +36,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
-from src.collect.download import registrar
+from src.collect.download import espera_apos_erro, registrar
 from src.config import ANO_INICIAL_CAMARA, DATA_RAW
 
 API = "https://sapl.joaopessoa.pb.leg.br/api/"
@@ -44,7 +45,9 @@ PASTA = DATA_RAW / "camara_sapl"
 TENTATIVAS = 8
 TENTATIVAS_CONSULTA = 3
 POR_PAGINA = 100
-PARALELO = 2
+# Conexões simultâneas. A atualização automática usa 1 (SAPL_PARALELO=1): na primeira rodada no GitHub, com
+# 2 conexões, o servidor passou a responder 503 a quase tudo depois dos cadastros.
+PARALELO = int(os.environ.get("SAPL_PARALELO", "2"))
 
 CADASTROS = {
     "parlamentares": "parlamentares/parlamentar/",
@@ -77,7 +80,7 @@ def _get(caminho: str, **params) -> dict:
         except OSError as e:  # URLError, reset de conexão, timeout
             if tentativa == TENTATIVAS:
                 raise
-            espera = min(2**tentativa, 30)
+            espera = espera_apos_erro(e, tentativa)
             print(f"[erro] {e}; nova tentativa em {espera}s ({tentativa}/{TENTATIVAS})")
             time.sleep(espera)
 

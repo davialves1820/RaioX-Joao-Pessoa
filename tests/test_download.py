@@ -36,3 +36,21 @@ def test_tamanho_diferente_do_informado_falha(tmp_path):
     with pytest.raises(OSError, match="incompleto"):
         conferir(f, 1000, formato=".json")
     conferir(f, None, formato=".json")  # sem Content-Length e sem formato conferível: aceita
+
+
+def test_espera_maior_para_servidor_sobrecarregado():
+    import urllib.error
+    from email.message import Message
+
+    from src.collect.download import espera_apos_erro
+
+    def erro(codigo, retry=None):
+        h = Message()
+        if retry:
+            h["Retry-After"] = retry
+        return urllib.error.HTTPError("https://x", codigo, "erro", h, None)
+
+    assert [espera_apos_erro(erro(503), t) for t in range(1, 9)] == [15, 30, 60, 120, 240, 300, 300, 300]
+    assert espera_apos_erro(erro(503, "90"), 1) == 90
+    assert espera_apos_erro(erro(404), 3) == 8
+    assert espera_apos_erro(ConnectionResetError(), 6) == 30

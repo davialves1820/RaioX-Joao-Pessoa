@@ -16,6 +16,7 @@ import hashlib
 import json
 import shutil
 import time
+import urllib.error
 import urllib.request
 import zipfile
 from datetime import datetime, timezone
@@ -54,6 +55,17 @@ def conferir(caminho: Path, tamanho_esperado: int | None, formato: str | None = 
             raise OSError(f"arquivo zip corrompido ou incompleto ({tamanho:,} bytes): {e}") from e
         if ruim is not None:
             raise OSError(f"arquivo zip com conteúdo corrompido ({ruim})")
+
+
+def espera_apos_erro(e: OSError, tentativa: int) -> int:
+    """Segundos até a próxima tentativa: bem mais para servidor sobrecarregado (429, 502, 503, 504), seguindo
+    o Retry-After quando vier; 2, 4, 8... até 30 s para queda de conexão, timeout e arquivo incompleto."""
+    if isinstance(e, urllib.error.HTTPError) and e.code in (429, 502, 503, 504):
+        pedido = (e.headers or {}).get("Retry-After", "")
+        if str(pedido).isdigit():
+            return min(int(pedido), 600)
+        return min(15 * 2 ** (tentativa - 1), 300)
+    return min(2**tentativa, 30)
 
 
 def load_manifest() -> dict:
@@ -107,7 +119,7 @@ def download(
             if tentativa == tentativas:
                 tmp.unlink(missing_ok=True)
                 raise
-            espera = min(2**tentativa, 30)
+            espera = espera_apos_erro(e, tentativa)
             print(f"[erro] {e}; nova tentativa em {espera}s ({tentativa}/{tentativas})")
             time.sleep(espera)
     tmp.replace(dest)
