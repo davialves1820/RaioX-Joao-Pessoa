@@ -20,7 +20,8 @@ no máximo 2 conexões simultâneas, e cada página é tentada até 8 vezes.
 
 Uso: python -m src.collect.camara_sapl [--force] [--atualizar]
   --force      rebaixa tudo
-  --atualizar  rebaixa os cadastros, as sessões e o ano corrente
+  --atualizar  rebaixa os cadastros, as sessões e o ano corrente (as tramitações de projetos que já
+               saíram de tramitação são reaproveitadas do arquivo anterior)
 """
 
 from __future__ import annotations
@@ -140,6 +141,15 @@ def tramitacoes(ids: list[int]) -> dict[str, list[dict]]:
         return dict(ex.map(uma, ids))
 
 
+def reaproveitar(projetos: list[dict], anteriores: dict[str, list]) -> tuple[dict[str, list], list[int]]:
+    """Na atualização, as tramitações de projetos que já saíram de tramitação (em_tramitacao falso) e já
+    foram baixadas antes são reaproveitadas; só as dos demais são consultadas de novo. Consultar as de
+    todos os projetos do ano, uma por projeto, levava horas com o SAPL limitando as requisições."""
+    guardadas = {str(p["id"]): anteriores[str(p["id"])] for p in projetos
+                 if not p.get("em_tramitacao") and str(p["id"]) in anteriores}
+    return guardadas, [p["id"] for p in projetos if str(p["id"]) not in guardadas]
+
+
 def main(force: bool = False, atualizar: bool = False) -> None:
     ano_corrente = date.today().year
     for nome, caminho in {**CADASTROS, **SESSOES}.items():
@@ -153,10 +163,16 @@ def main(force: bool = False, atualizar: bool = False) -> None:
         if _precisa(f"normas-{ano}.json", refazer):
             _salvar(f"normas-{ano}.json", consultar("norma/normajuridica/", ano=ano),
                     f"{API}norma/normajuridica/?ano={ano}")
-        if _precisa(f"tramitacoes_projetos-{ano}.json", refazer):
+        nome = f"tramitacoes_projetos-{ano}.json"
+        if _precisa(nome, refazer):
             materias = json.loads((PASTA / f"materias-{ano}.json").read_text(encoding="utf-8"))
-            ids = [m["id"] for m in materias if m["tipo"] in TIPOS_PROJETO]
-            _salvar(f"tramitacoes_projetos-{ano}.json", tramitacoes(ids),
+            projetos = [m for m in materias if m["tipo"] in TIPOS_PROJETO]
+            anteriores = (json.loads((PASTA / nome).read_text(encoding="utf-8"))
+                          if not force and (PASTA / nome).exists() else {})
+            guardadas, buscar = reaproveitar(projetos, anteriores)
+            print(f"[tramitações {ano}] {len(buscar)} projetos consultados, {len(guardadas)} reaproveitados "
+                  "(fora de tramitação, já baixados)")
+            _salvar(nome, {**guardadas, **tramitacoes(buscar)},
                     f"{API}materia/tramitacao/?materia=<id> (projetos de lei de {ano})")
 
 
