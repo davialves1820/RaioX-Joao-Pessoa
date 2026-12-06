@@ -104,16 +104,31 @@ jobs:
               m.write_text(json.dumps(dict(sorted(atual.items())), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
           PY
 
+      # O SAPL limita as requisições vindas do GitHub (centenas de 503 numa rodada), e a primeira rodada, com
+      # o cache vazio, não cabe no limite de 5h30 do job. A coleta para antes (270 min), o cache guarda o que
+      # já foi baixado e a rodada termina com um aviso, sem processar: a próxima continua dali.
       - name: Coletar (Câmara)
+        id: coleta
         run: |
-          python -m src.collect.camara_sapl --atualizar
-          python -m src.collect.camara_emendas --atualizar
-          python -m src.collect.camara_sessoes --atualizar
+          set +e
+          timeout --signal=INT 270m bash -c '
+            set -e
+            python -m src.collect.camara_sapl --atualizar
+            python -m src.collect.camara_emendas --atualizar
+            python -m src.collect.camara_sessoes --atualizar'
+          codigo=$?
+          if [ "$codigo" -eq 124 ]; then
+            echo "completa=nao" >> "$GITHUB_OUTPUT"
+            echo "::warning::Coleta do SAPL incompleta (limite de 270 min). O que já foi baixado fica no cache; a próxima rodada continua dali. Nada foi processado nem proposto."
+            exit 0
+          fi
+          echo "completa=sim" >> "$GITHUB_OUTPUT"
+          exit "$codigo"
       - name: Coletar (TCE-PB, ano corrente)
-        if: env.MODO == 'camara'
+        if: env.MODO == 'camara' && steps.coleta.outputs.completa == 'sim'
         run: python -m src.collect.tce_pb --atualizar --so-ano-corrente
       - name: Coletar (TCE-PB, IBGE e SICONFI)
-        if: env.MODO == 'completo'
+        if: env.MODO == 'completo' && steps.coleta.outputs.completa == 'sim'
         run: |
           python -m src.collect.tce_pb --atualizar
           python -m src.collect.ibge_sidra --atualizar
@@ -133,9 +148,10 @@ jobs:
           key: brutos-${{ github.run_id }}
 
       - name: Processar (despesas)
-        if: env.MODO == 'completo'
+        if: env.MODO == 'completo' && steps.coleta.outputs.completa == 'sim'
         run: python -m src.process.despesas
       - name: Processar (Câmara)
+        if: steps.coleta.outputs.completa == 'sim'
         run: |
           if [ "$MODO" = completo ]; then python -m src.process.camara; else python -m src.process.camara --so-sapl; fi
           python -m src.process.camara_pedidos
@@ -143,9 +159,11 @@ jobs:
           python -m src.process.camara_sessoes
 
       - name: Testar
+        if: steps.coleta.outputs.completa == 'sim'
         run: pytest -q
 
       - name: Verificar se há dados novos
+        if: steps.coleta.outputs.completa == 'sim'
         id: mudou
         run: |
           # metadados e manifesto mudam a cada rodada (data de geração); só abre PR se mudou algum dado
@@ -158,7 +176,7 @@ jobs:
           fi
 
       - name: Abrir ou atualizar o PR
-        if: steps.mudou.outputs.sim == 'sim'
+        if: steps.coleta.outputs.completa == 'sim' && steps.mudou.outputs.sim == 'sim'
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ steps.base.outputs.pr }}

@@ -54,3 +54,14 @@ def test_espera_maior_para_servidor_sobrecarregado():
     assert espera_apos_erro(erro(503, "90"), 1) == 90
     assert espera_apos_erro(erro(404), 3) == 8
     assert espera_apos_erro(ConnectionResetError(), 6) == 30
+
+
+def test_tramitacoes_reaproveitadas_so_fora_de_tramitacao():
+    from src.collect.camara_sapl import reaproveitar
+
+    projetos = [{"id": 1, "em_tramitacao": False}, {"id": 2, "em_tramitacao": True},
+                {"id": 3, "em_tramitacao": False}]
+    anteriores = {"1": [{"id": 10}], "2": [{"id": 20}]}
+    guardadas, buscar = reaproveitar(projetos, anteriores)
+    assert guardadas == {"1": [{"id": 10}]}  # 2 está em tramitação; 3 não foi baixado antes
+    assert buscar == [2, 3]
