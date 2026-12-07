@@ -1,6 +1,11 @@
 id_sessao,data,tipo,numero,legislatura,link_pauta,link_ata,link_sapl
-2010,2026-12-01,Reunião da CCJRLP,29,19,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2010/pauta/pauta_ccj_01_12_2026.pdf,,https://sapl.joaopessoa.pb.leg.br/sessao/2010
-2008,2026-12-01,Sessão ordinária,69,19,,,https://sapl.joaopessoa.pb.leg.br/sessao/2008
+2017,2026-12-04,Sessão especial,31,19,,,https://sapl.joaopessoa.pb.leg.br/sessao/2017
+2016,2026-12-03,Sessão solene,39,19,,,https://sapl.joaopessoa.pb.leg.br/sessao/2016
+2014,2026-12-03,Sessão ordinária,70,19,,,https://sapl.joaopessoa.pb.leg.br/sessao/2014
+2015,2026-12-02,Audiência pública,11,19,,,https://sapl.joaopessoa.pb.leg.br/sessao/2015
+2013,2026-12-01,Audiência pública,10,19,,,https://sapl.joaopessoa.pb.leg.br/sessao/2013
+2010,2026-12-01,Reunião da CCJRLP,29,19,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2010/pauta/pauta_ccj_01_12_2026.pdf,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2010/ata/ata_ccj_01_12_2026.pdf,https://sapl.joaopessoa.pb.leg.br/sessao/2010
+2008,2026-12-01,Sessão ordinária,69,19,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2008/ata/minuta_da_ata_da_69a_so_01.12.2026.pdf,https://sapl.joaopessoa.pb.leg.br/sessao/2008
 2012,2026-11-30,Sessão especial,30,19,,,https://sapl.joaopessoa.pb.leg.br/sessao/2012
 2011,2026-11-30,Reunião CFOOAP,8,19,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2011/pauta/pauta_cfo_30_11_2026.pdf,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2011/ata/ata_cfo_30_11_2026.pdf,https://sapl.joaopessoa.pb.leg.br/sessao/2011
 2009,2026-11-27,Sessão solene,38,19,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2009/ata/38a_ss_tit_gabriela_27.11.2026.pdf,https://sapl.joaopessoa.pb.leg.br/sessao/2009
@@ -37,7 +42,7 @@ id_sessao,data,tipo,numero,legislatura,link_pauta,link_ata,link_sapl
 1975,2026-10-22,Sessão ordinária,56,19,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/1975/ata/minuta_da_ata_da_56a_so_20.10.26.pdf,https://sapl.joaopessoa.pb.leg.br/sessao/1975
 1976,2026-10-21,Sessão especial,25,19,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/1976/ata/minuta_da_ata_da_25a_se_defesa_pessoa_idosa_21.10.2026.pdf,https://sapl.joaopessoa.pb.leg.br/sessao/1976
 1957,2026-10-21,Reunião CPP,7,19,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/1957/pauta/pauta_cpp_21_10_2026.pdf,,https://sapl.joaopessoa.pb.leg.br/sessao/1957
-1974,2026-10-20,Sessão especial,24,19,,,https://sapl.joaopessoa.pb.leg.br/sessao/1974
+1974,2026-10-20,Sessão especial,24,19,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/1974/ata/ata_24a_se_outubro_rosa_e_dia_do_idoso_20.10.2026.pdf,https://sapl.joaopessoa.pb.leg.br/sessao/1974
 1973,2026-10-20,Sessão ordinária,55,19,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/1973/ata/minuta_da_ata_da_55a_so_20.10.26.pdf,https://sapl.joaopessoa.pb.leg.br/sessao/1973
 1972,2026-10-20,Reunião da CCJRLP,24,19,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/1972/pauta/pauta_ccj_20_10_2026.pdf,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/1972/ata/ata_ccj_20_10_2026.pdf,https://sapl.joaopessoa.pb.leg.br/sessao/1972
 1971,2026-10-15,Sessão ordinária,54,19,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/1971/ata/ata_54a_so_15.10.2026.pdf,https://sapl.joaopessoa.pb.leg.br/sessao/1971
