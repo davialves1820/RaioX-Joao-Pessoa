@@ -1,4 +1,5 @@
 id_sessao,data,tipo,numero,legislatura,cadeiras,listados,conferida,motivo,link_ata
+2008,2026-12-01,Sessão ordinária,69,19,29,29,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2008/ata/minuta_da_ata_da_69a_so_01.12.2026.pdf
 2006,2026-11-26,Sessão ordinária,68,19,29,29,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2006/ata/ata_68a_so_26.11.2026.pdf
 2005,2026-11-24,Sessão ordinária,67,19,29,29,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2005/ata/minuta_da_ata_da_67a_so_24.11.2026.pdf
 2002,2026-11-19,Sessão extraordinária,2,19,29,0,False,bloco de presença não encontrado,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2002/ata/minuta_da_ata_da_2a_ssextraord._eleicao_mesa_19.11.26.pdf
@@ -328,7 +329,7 @@ id_sessao,data,tipo,numero,legislatura,cadeiras,listados,conferida,motivo,link_a
 976,2022-09-15,Sessão ordinária,45,18,27,27,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/976/ata/minuta_-_45a_sessao_ordinaria_15.09.22.pdf
 971,2022-09-13,Sessão ordinária,44,18,27,27,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/971/ata/minuta_ata_44_so_13.09.2022.pdf
 968,2022-08-25,Sessão ordinária,43,18,27,27,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/968/ata/minuta_-_43a_sessao_ordinaria_25.08.22.pdf
-966,2022-08-23,Sessão ordinária,42,18,27,26,False,nome sem ligação: usentes com justificativa: A,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/966/ata/42_so_23.08.2022.pdf
+966,2022-08-23,Sessão ordinária,42,18,27,26,False,lista 26 vereadores para 27 cadeiras,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/966/ata/42_so_23.08.2022.pdf
 962,2022-08-18,Sessão ordinária,41,18,27,27,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/962/ata/minuta_-_41a_so_18.08.22.pdf
 958,2022-08-16,Sessão ordinária,40,18,27,27,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/958/ata/minuta_-_40a_soh_16.08.2022.pdf
 956,2022-08-11,Sessão ordinária,39,18,27,25,False,lista 25 vereadores para 27 cadeiras,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/956/ata/minuta_-_39a_soh_11.08.22.pdf
@@ -399,7 +400,7 @@ id_sessao,data,tipo,numero,legislatura,cadeiras,listados,conferida,motivo,link_a
 748,2021-09-21,Sessão ordinária,43,18,27,27,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/748/ata/minuta_-_43a_sessao_ordinaria_21.09.21.pdf
 745,2021-09-16,Sessão ordinária,42,18,27,27,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/745/ata/minuta_ata_42_so_16.09.2021.pdf
 742,2021-09-14,Sessão ordinária,41,18,27,27,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/742/ata/minuta_-_41a_sessao_ordinaria_14.09.2021.pdf
-729,2021-09-09,Sessão ordinária,40,18,27,27,False,nome sem ligação: ista de vereadores,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/729/ata/40_so_09.09.21.pdf
+729,2021-09-09,Sessão ordinária,40,18,27,27,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/729/ata/40_so_09.09.21.pdf
 726,2021-09-02,Sessão ordinária,39,18,27,27,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/726/ata/minuta_-_39a_sessao_ordinaria_02.09.21.pdf
 724,2021-08-31,Sessão ordinária,38,18,27,27,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/724/ata/minuta_ata_38_so_31.08.21.pdf
 721,2021-08-26,Sessão ordinária,37,18,27,27,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/721/ata/minuta_-_37a_sessao_ordinaria_26.08.21.pdf

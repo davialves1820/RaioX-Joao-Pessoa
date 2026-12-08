@@ -35,11 +35,11 @@ id_parlamentar,ano,grupo,materias
 17,2025,"Votos de aplauso, pesar e similares",24
 17,2026,Emendas e substitutivos,5
 17,2026,Outros requerimentos,18
-17,2026,Projetos de decreto legislativo,11
+17,2026,Projetos de decreto legislativo,12
 17,2026,Projetos de lei,12
 17,2026,Projetos de resolução,2
 17,2026,Requerimentos de obras e serviços,2
-17,2026,"Votos de aplauso, pesar e similares",15
+17,2026,"Votos de aplauso, pesar e similares",16
 345,2021,Indicações,226
 345,2021,Outros requerimentos,23
 345,2021,Projetos de decreto legislativo,3
@@ -72,7 +72,7 @@ id_parlamentar,ano,grupo,materias
 345,2026,Projetos de lei,85
 345,2026,Projetos de resolução,1
 345,2026,Propostas de emenda à Lei Orgânica,1
-345,2026,Requerimentos de obras e serviços,910
+345,2026,Requerimentos de obras e serviços,913
 345,2026,"Votos de aplauso, pesar e similares",8
 347,2025,Emendas impositivas ao orçamento,8
 347,2025,Outros requerimentos,8
@@ -201,7 +201,7 @@ id_parlamentar,ano,grupo,materias
 382,2026,Outros,1
 382,2026,Outros requerimentos,8
 382,2026,Projetos de decreto legislativo,2
-382,2026,Projetos de lei,23
+382,2026,Projetos de lei,26
 382,2026,Projetos de resolução,2
 382,2026,Propostas de emenda à Lei Orgânica,3
 382,2026,Requerimentos de obras e serviços,201
@@ -285,8 +285,8 @@ id_parlamentar,ano,grupo,materias
 401,2024,Requerimentos de obras e serviços,591
 401,2024,"Votos de aplauso, pesar e similares",6
 401,2026,Outros requerimentos,5
-401,2026,Projetos de decreto legislativo,1
-401,2026,Projetos de lei,25
+401,2026,Projetos de decreto legislativo,2
+401,2026,Projetos de lei,26
 401,2026,Requerimentos de obras e serviços,687
 401,2026,"Votos de aplauso, pesar e similares",2
 404,2025,Emendas e substitutivos,4
@@ -497,10 +497,10 @@ id_parlamentar,ano,grupo,materias
 459,2025,"Votos de aplauso, pesar e similares",13
 459,2026,Emendas e substitutivos,5
 459,2026,Indicações,15
-459,2026,Outros requerimentos,16
+459,2026,Outros requerimentos,17
 459,2026,Projetos de decreto legislativo,4
 459,2026,Projetos de lei,42
-459,2026,Requerimentos de obras e serviços,403
+459,2026,Requerimentos de obras e serviços,407
 459,2026,"Votos de aplauso, pesar e similares",4
 460,2021,Indicações,14
 460,2021,Outros,2
@@ -554,11 +554,11 @@ id_parlamentar,ano,grupo,materias
 461,2025,"Votos de aplauso, pesar e similares",87
 461,2026,Emendas e substitutivos,1
 461,2026,Indicações,1
-461,2026,Outros requerimentos,24
+461,2026,Outros requerimentos,27
 461,2026,Projetos de decreto legislativo,6
-461,2026,Projetos de lei,22
-461,2026,Requerimentos de obras e serviços,189
-461,2026,"Votos de aplauso, pesar e similares",30
+461,2026,Projetos de lei,25
+461,2026,Requerimentos de obras e serviços,190
+461,2026,"Votos de aplauso, pesar e similares",34
 462,2021,Indicações,6
 462,2021,Outros requerimentos,3
 462,2021,Projetos de lei,6
@@ -743,8 +743,8 @@ id_parlamentar,ano,grupo,materias
 478,2026,Indicações,47
 478,2026,Outros requerimentos,42
 478,2026,Projetos de decreto legislativo,2
-478,2026,Projetos de lei,50
-478,2026,Requerimentos de obras e serviços,1675
+478,2026,Projetos de lei,54
+478,2026,Requerimentos de obras e serviços,1677
 478,2026,"Votos de aplauso, pesar e similares",6
 479,2021,Emendas e substitutivos,13
 479,2021,Indicações,9
@@ -805,7 +805,7 @@ id_parlamentar,ano,grupo,materias
 480,2026,Indicações,2
 480,2026,Outros requerimentos,1
 480,2026,Projetos de lei,3
-480,2026,Requerimentos de obras e serviços,191
+480,2026,Requerimentos de obras e serviços,197
 480,2026,"Votos de aplauso, pesar e similares",17
 481,2021,Indicações,11
 481,2021,Outros,1
@@ -986,7 +986,7 @@ id_parlamentar,ano,grupo,materias
 485,2026,Indicações,11
 485,2026,Outros requerimentos,3
 485,2026,Projetos de decreto legislativo,2
-485,2026,Requerimentos de obras e serviços,559
+485,2026,Requerimentos de obras e serviços,579
 485,2026,"Votos de aplauso, pesar e similares",1
 486,2022,Indicações,18
 486,2022,Outros,1
@@ -1093,7 +1093,7 @@ id_parlamentar,ano,grupo,materias
 507,2026,Indicações,19
 507,2026,Outros,2
 507,2026,Outros requerimentos,25
-507,2026,Projetos de decreto legislativo,2
+507,2026,Projetos de decreto legislativo,3
 507,2026,Projetos de lei,40
 507,2026,Requerimentos de obras e serviços,262
 507,2026,"Votos de aplauso, pesar e similares",13
@@ -1121,7 +1121,7 @@ id_parlamentar,ano,grupo,materias
 509,2025,Requerimentos de obras e serviços,248
 509,2025,"Votos de aplauso, pesar e similares",8
 509,2026,Indicações,17
-509,2026,Outros,2
+509,2026,Outros,3
 509,2026,Outros requerimentos,7
 509,2026,Projetos de decreto legislativo,1
 509,2026,Projetos de lei,49
@@ -1139,7 +1139,7 @@ id_parlamentar,ano,grupo,materias
 510,2026,Emendas e substitutivos,31
 510,2026,Outros requerimentos,43
 510,2026,Projetos de lei,26
-510,2026,Requerimentos de obras e serviços,162
+510,2026,Requerimentos de obras e serviços,163
 510,2026,"Votos de aplauso, pesar e similares",4
 511,2025,Emendas e substitutivos,5
 511,2025,Emendas impositivas ao orçamento,14
@@ -1166,8 +1166,8 @@ id_parlamentar,ano,grupo,materias
 512,2026,Emendas e substitutivos,5
 512,2026,Indicações,6
 512,2026,Outros,1
-512,2026,Outros requerimentos,31
-512,2026,Projetos de decreto legislativo,5
+512,2026,Outros requerimentos,32
+512,2026,Projetos de decreto legislativo,6
 512,2026,Projetos de lei,85
 512,2026,Requerimentos de obras e serviços,70
 512,2026,"Votos de aplauso, pesar e similares",16
@@ -1183,7 +1183,7 @@ id_parlamentar,ano,grupo,materias
 513,2026,Outros,1
 513,2026,Outros requerimentos,11
 513,2026,Projetos de decreto legislativo,1
-513,2026,Projetos de lei,56
+513,2026,Projetos de lei,58
 513,2026,Requerimentos de obras e serviços,118
 513,2026,"Votos de aplauso, pesar e similares",7
 514,2026,Indicações,2
