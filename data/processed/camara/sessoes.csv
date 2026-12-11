@@ -1,7 +1,11 @@
 id_sessao,data,tipo,numero,legislatura,link_pauta,link_ata,link_sapl
+2020,2026-12-10,Reunião CFOOAP,9,19,,,https://sapl.joaopessoa.pb.leg.br/sessao/2020
+2018,2026-12-10,Sessão ordinária,71,19,,,https://sapl.joaopessoa.pb.leg.br/sessao/2018
+2021,2026-12-09,Sessão solene,40,19,,,https://sapl.joaopessoa.pb.leg.br/sessao/2021
+2019,2026-12-09,Audiência pública,12,19,,,https://sapl.joaopessoa.pb.leg.br/sessao/2019
 2017,2026-12-04,Sessão especial,31,19,,,https://sapl.joaopessoa.pb.leg.br/sessao/2017
-2016,2026-12-03,Sessão solene,39,19,,,https://sapl.joaopessoa.pb.leg.br/sessao/2016
-2014,2026-12-03,Sessão ordinária,70,19,,,https://sapl.joaopessoa.pb.leg.br/sessao/2014
+2016,2026-12-03,Sessão solene,39,19,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2016/ata/minuta_da_ata_da_39a_ss_hilton_carneiro_motta_08.12.26.pdf,https://sapl.joaopessoa.pb.leg.br/sessao/2016
+2014,2026-12-03,Sessão ordinária,70,19,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2014/ata/ata_70a_so_03.12.2026.pdf,https://sapl.joaopessoa.pb.leg.br/sessao/2014
 2015,2026-12-02,Audiência pública,11,19,,,https://sapl.joaopessoa.pb.leg.br/sessao/2015
 2013,2026-12-01,Audiência pública,10,19,,,https://sapl.joaopessoa.pb.leg.br/sessao/2013
 2010,2026-12-01,Reunião da CCJRLP,29,19,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2010/pauta/pauta_ccj_01_12_2026.pdf,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2010/ata/ata_ccj_01_12_2026.pdf,https://sapl.joaopessoa.pb.leg.br/sessao/2010
