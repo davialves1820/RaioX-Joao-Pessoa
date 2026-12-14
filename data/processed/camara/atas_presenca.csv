@@ -1,4 +1,5 @@
 id_sessao,data,tipo,numero,legislatura,cadeiras,listados,conferida,motivo,link_ata
+2014,2026-12-03,Sessão ordinária,70,19,29,29,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2014/ata/ata_70a_so_03.12.2026.pdf
 2008,2026-12-01,Sessão ordinária,69,19,29,29,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2008/ata/minuta_da_ata_da_69a_so_01.12.2026.pdf
 2006,2026-11-26,Sessão ordinária,68,19,29,29,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2006/ata/ata_68a_so_26.11.2026.pdf
 2005,2026-11-24,Sessão ordinária,67,19,29,29,True,,https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2005/ata/minuta_da_ata_da_67a_so_24.11.2026.pdf

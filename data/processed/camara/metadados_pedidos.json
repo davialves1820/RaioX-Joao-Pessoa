@@ -1,11 +1,11 @@
 {
-  "gerado_em": "2026-12-07T23:31:21Z",
-  "requerimentos": 84488,
-  "com_um_bairro": 69542,
-  "com_mais_de_um_bairro": 1312,
-  "sem_bairro": 13634,
-  "com_tema": 76276,
-  "com_orgao": 54741,
+  "gerado_em": "2026-12-11T01:32:48Z",
+  "requerimentos": 84556,
+  "com_um_bairro": 69604,
+  "com_mais_de_um_bairro": 1313,
+  "sem_bairro": 13639,
+  "com_tema": 76341,
+  "com_orgao": 54759,
   "regras": {
     "bairro": "nomes oficiais do IBGE 2022 e variações do próprio nome; nomes ambíguos só com contexto de endereço; comunidades e loteamentos não são ligados a bairro",
     "tema": "palavras-chave; um pedido pode ter mais de um tema",
