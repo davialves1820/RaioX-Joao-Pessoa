@@ -18,6 +18,7 @@ Saídas (data/processed/camara/):
 - folha_cargos.csv   folha da Câmara por mês, vínculo e cargo: pessoas e total, sem nomes
 - despesas_por_elemento.csv, diarias.csv  despesas da Câmara (TCE-PB); diárias só em totais mensais
 - rgf.csv            despesa com pessoal da Câmara e limites da LRF (RGF do SICONFI)
+- licitacoes.parquet licitações da Câmara (TCE-PB), uma linha por proposta vencedora
 - metadados.json
 
 Uso: python -m src.process.camara [--so-sapl]
@@ -38,7 +39,7 @@ import pandas as pd
 
 from src.collect.download import load_manifest
 from src.config import ANO_INICIAL_CAMARA, DATA_INTERIM, DATA_PROCESSED, DATA_RAW, LEGISLATURAS_CAMARA
-from src.process.despesas_regras import centavos, normalizar
+from src.process.despesas_regras import centavos, formatar_cnpj, mascarar_cpf, mascarar_cpf_no_texto, normalizar
 
 RAW = DATA_RAW / "camara_sapl"
 RAW_TCE = DATA_RAW / "tce_pb"
@@ -47,6 +48,35 @@ SAPL = "https://sapl.joaopessoa.pb.leg.br"
 UG_CAMARA = "Câmara Municipal de João Pessoa"
 # Unidades gestoras da Câmara nos empenhos do TCE-PB: a Câmara e o fundo da Câmara (FEJP)
 UGS_CAMARA = ("101095", "614095")
+
+# Temas dos projetos de lei pela ementa (o SAPL não classifica: a indexação vem vazia ou só com o número da
+# mensagem). Só as categorias claras; o resto fica em "Demais". A primeira que casar vale. Numa amostra
+# aleatória de 60 projetos conferida à mão (issue #47), 59 estavam certos; o erro foi uma ementa com palavra
+# repetida ("INSTITUI A A SEMANA..."), que ficou em "Demais".
+_INICIO_EMENTA = r"^(?:EMENTA:\s*)?"
+TEMAS_PROJETOS = [
+    ("Datas comemorativas", re.compile(
+        r"13\.?768|DATAS? COMEMORATIVA|CALENDARIO OFICIAL|\bINSTITUI(?:R)?(?:,? NO [A-Z ]+,)? (?:O|A) [\"“]?"
+        r"(?:DIA|SEMANA|MES|QUINZENA)\b")),
+    ("Denominações", re.compile(
+        r"13\.?679|ARTERIAS? PUBLICAS?|" + _INICIO_EMENTA + r"(?:DENOMINA\b|DA (?:O )?NOME\b|DA DENOMINACAO|"
+        r"ATRIBUI (?:O )?NOME|DISPOE SOBRE A DENOMINACAO|ALTERA A DENOMINACAO)")),
+    ("Utilidade pública", re.compile(r"UTILIDADE PUBLICA")),
+    ("Patrimônio cultural", re.compile(
+        r"\b(?:RECONHECE|DECLARA|CONSIDERA|TORNA|ELEVA)\b.{0,200}\bPATRIMONIO (?:CULTURAL|IMATERIAL|HISTORICO)")),
+    ("Orçamento", re.compile(
+        r"CREDITO (?:ADICIONAL|ESPECIAL|SUPLEMENTAR)|REALOCACAO DE (?:DOTAC|ACOES DE GOVERNO)|REMANEJAMENTO|"
+        r"DIRETRIZES ORCAMENTARIAS|ORCAMENTO ANUAL|PLANO PLURIANUAL|ESTIMA A RECEITA")),
+]
+TEMAS = [n for n, _ in TEMAS_PROJETOS] + ["Demais"]
+
+
+def tema_do_projeto(ementa: str) -> str:
+    e = normalizar(ementa or "")
+    for nome, regra in TEMAS_PROJETOS:
+        if regra.search(e):
+            return nome
+    return "Demais"
 
 # Siglas dos tipos de matéria do SAPL -> grupo exibido. Siglas fora daqui vão para "Outros".
 GRUPOS = {
@@ -272,6 +302,9 @@ def projetos(mat: pd.DataFrame, autores: pd.DataFrame, c: dict, anos: list[int])
     out["origem"] = a["origem"].fillna("Sem autor registrado").values
     out["autores"] = a["autores"].fillna("").values
     out["autores_ids"] = a["autores_ids"].values
+    out["tema"] = out["ementa"].map(tema_do_projeto)
+    # dias entre a apresentação e a norma (só os que viraram lei)
+    out["dias_ate_lei"] = (pd.to_datetime(out["data_norma"]) - pd.to_datetime(out["data_apresentacao"])).dt.days
     return out.sort_values(["data_apresentacao", "id_materia"], ascending=False).reset_index(drop=True)
 
 
@@ -335,6 +368,60 @@ def despesas_camara() -> tuple[pd.DataFrame, pd.DataFrame]:
         t["empenhado"] /= 100
         t["pago"] /= 100
     return por_elemento, diarias
+
+
+# --- Licitações da Câmara (TCE-PB)
+
+
+def licitacoes_camara(anos: list[int]) -> pd.DataFrame:
+    """Uma linha por proposta vencedora nas licitações da Câmara (o arquivo do TCE-PB só traz as vencedoras).
+
+    O número da licitação se repete entre processos diferentes ("00002/2023" é a obra da nova sede e também
+    uma compra de material de limpeza), então a licitação é identificada por unidade gestora, número,
+    modalidade e protocolo no TCE-PB. Vencedor pessoa física (CPF): sem nome e com o CPF mascarado.
+    """
+    partes = []
+    for ano in anos:
+        caminho = RAW_TCE / f"licitacoes-{ano}.zip"
+        if not caminho.exists():
+            continue
+        with zipfile.ZipFile(caminho) as z, z.open(z.namelist()[0]) as f:
+            df = pd.read_csv(f, sep=";", dtype=str, encoding="utf-8-sig")
+        partes.append(df[df["codigo_unidade_gestora"].isin(UGS_CAMARA)])
+    if not partes:
+        return pd.DataFrame()
+    df = pd.concat(partes, ignore_index=True)
+    doc = df["cpf_cnpj_proponente"].fillna("").str.replace(r"\D", "", regex=True)
+    pf = doc.str.len() == 11
+    chave = df[["codigo_unidade_gestora", "numero_licitacao", "modalidade", "numero_protocolo_tce"]].agg(" | ".join, axis=1)
+    modalidade = df["modalidade"].str.extract(r"^(.*?)\s*\((Lei .*)\)\s*$")
+    out = pd.DataFrame({
+        "id_licitacao": pd.factorize(chave)[0] + 1,
+        "chave": chave,
+        "ano": df["ano_licitacao"].astype(int),
+        "numero": df["numero_licitacao"].str.strip(),
+        "protocolo_tce": df["numero_protocolo_tce"].str.strip(),
+        "modalidade": modalidade[0].fillna(df["modalidade"]).str.strip(),
+        "lei": modalidade[1],
+        "objeto": df["objeto_licitacao"].fillna("").map(lambda t: " ".join(t.split())),
+        "data_homologacao": pd.to_datetime(df["data_homologacao"], format="%d/%m/%Y", errors="coerce").dt.strftime("%Y-%m-%d"),
+        "pessoa_fisica": pf,
+        # nome de MEI traz o CPF do dono ("FULANO 07794079462"), mesmo com CNPJ: o CPF é mascarado
+        "vencedor": df["nome_proponente"].fillna("").map(mascarar_cpf_no_texto).where(~pf, "Pessoa física").str.strip(),
+        "documento": [mascarar_cpf(d) if p_ else (formatar_cnpj(d) if len(d) == 14 else d) for d, p_ in zip(doc, pf)],
+        "valor_ofertado": df["valor_ofertado"].map(lambda v: centavos(v) / 100),
+    })
+    return out.sort_values(["data_homologacao", "id_licitacao"], ascending=False, na_position="last").reset_index(drop=True)
+
+
+def _resumo_licitacoes() -> dict:
+    caminho = SAIDA / "licitacoes.parquet"
+    if not caminho.exists():
+        return {}
+    li = pd.read_parquet(caminho)
+    return {"licitacoes": int(li["id_licitacao"].nunique()), "propostas_vencedoras": int(len(li)),
+            "vencedores_pessoa_fisica": int(li["pessoa_fisica"].sum()),
+            "anos": sorted(int(a) for a in li["ano"].unique())}
 
 
 # --- Prestação de contas (RGF do Legislativo, SICONFI)
@@ -488,6 +575,7 @@ def main(so_sapl: bool = False) -> None:
         por_elemento.to_csv(SAIDA / "despesas_por_elemento.csv", index=False)
         diarias.to_csv(SAIDA / "diarias.csv", index=False)
         contas.to_csv(SAIDA / "rgf.csv", index=False)
+        licitacoes_camara(anos).to_parquet(SAIDA / "licitacoes.parquet", index=False)
 
     manifest = load_manifest()
     meta = {
@@ -498,6 +586,8 @@ def main(so_sapl: bool = False) -> None:
         "folha_despesas_rgf_gerados_em": anterior.get("folha_despesas_rgf_gerados_em", anterior.get("gerado_em"))
         if so_sapl else datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "checagens": resumo,
+        "temas_projetos": proj["tema"].value_counts().reindex(TEMAS, fill_value=0).to_dict(),
+        "licitacoes": _resumo_licitacoes(),
         "eletivos_sem_correspondencia_no_sapl": sem_par,
         "subsidio_fora_do_periodo_no_sapl": fora_do_periodo(sub, ver),
         "regras": {
@@ -508,6 +598,10 @@ def main(so_sapl: bool = False) -> None:
             "folha": "pessoas distintas (matrícula) e total bruto por mês, vínculo e cargo; sem nomes",
             "despesas": ("empenhos da Câmara e do fundo da Câmara (FEJP) no TCE-PB, por ano e elemento de despesa; "
                          "diárias só em totais mensais, porque quem recebe são pessoas físicas"),
+            "temas": ("pela ementa, só categorias claras (datas comemorativas, denominações, utilidade pública, "
+                      "patrimônio cultural e orçamento); o resto em 'Demais'. Amostra aleatória de 60 conferida à mão: 59 certos"),
+            "licitacoes": ("TCE-PB, licitacoes-AAAA.zip: só as propostas vencedoras; licitação identificada por unidade "
+                           "gestora, número, modalidade e protocolo no TCE-PB; vencedor pessoa física sem nome e com CPF mascarado"),
             "rgf": ("RGF Anexo 01 do Poder Legislativo no SICONFI: despesa total com pessoal sobre a Receita "
                     "Corrente Líquida ajustada, nos últimos 12 meses, e os limites da LRF (art. 20 e 22)"),
             "subsidio_legal": {
@@ -522,7 +616,7 @@ def main(so_sapl: bool = False) -> None:
             # atas e emendas (subpastas) ficam nos metadados de camara_sessoes e camara_emendas
             **{k: v for k, v in manifest.items()
                if (k.startswith("camara_sapl/") and k.count("/") == 1)
-               or (not so_sapl and k.startswith(("tce_pb/servidores-", "siconfi/rgf-legislativo-")))},
+               or (not so_sapl and k.startswith(("tce_pb/servidores-", "tce_pb/licitacoes-", "siconfi/rgf-legislativo-")))},
         },
     }
     (SAIDA / "metadados.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

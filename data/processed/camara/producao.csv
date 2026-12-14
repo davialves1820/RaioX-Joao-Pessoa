@@ -69,7 +69,7 @@ id_parlamentar,ano,grupo,materias
 345,2026,Indicações,6
 345,2026,Outros requerimentos,19
 345,2026,Projetos de decreto legislativo,5
-345,2026,Projetos de lei,86
+345,2026,Projetos de lei,88
 345,2026,Projetos de resolução,1
 345,2026,Propostas de emenda à Lei Orgânica,1
 345,2026,Requerimentos de obras e serviços,923
@@ -409,6 +409,7 @@ id_parlamentar,ano,grupo,materias
 425,2025,Projetos de lei,11
 425,2025,Requerimentos de obras e serviços,30
 425,2025,"Votos de aplauso, pesar e similares",7
+425,2026,Projetos de decreto legislativo,2
 426,2024,Indicações,24
 426,2024,Outros requerimentos,8
 426,2024,Projetos de decreto legislativo,5
@@ -743,7 +744,7 @@ id_parlamentar,ano,grupo,materias
 478,2026,Indicações,49
 478,2026,Outros requerimentos,43
 478,2026,Projetos de decreto legislativo,2
-478,2026,Projetos de lei,60
+478,2026,Projetos de lei,63
 478,2026,Requerimentos de obras e serviços,1679
 478,2026,"Votos de aplauso, pesar e similares",6
 479,2021,Emendas e substitutivos,13
@@ -1093,7 +1094,7 @@ id_parlamentar,ano,grupo,materias
 507,2026,Indicações,19
 507,2026,Outros,2
 507,2026,Outros requerimentos,27
-507,2026,Projetos de decreto legislativo,3
+507,2026,Projetos de decreto legislativo,4
 507,2026,Projetos de lei,40
 507,2026,Requerimentos de obras e serviços,262
 507,2026,"Votos de aplauso, pesar e similares",13
@@ -1123,7 +1124,7 @@ id_parlamentar,ano,grupo,materias
 509,2026,Indicações,17
 509,2026,Outros,3
 509,2026,Outros requerimentos,7
-509,2026,Projetos de decreto legislativo,1
+509,2026,Projetos de decreto legislativo,2
 509,2026,Projetos de lei,49
 509,2026,Requerimentos de obras e serviços,153
 509,2026,"Votos de aplauso, pesar e similares",8
@@ -1182,7 +1183,7 @@ id_parlamentar,ano,grupo,materias
 513,2026,Indicações,1
 513,2026,Outros,1
 513,2026,Outros requerimentos,11
-513,2026,Projetos de decreto legislativo,1
+513,2026,Projetos de decreto legislativo,2
 513,2026,Projetos de lei,58
 513,2026,Requerimentos de obras e serviços,118
 513,2026,"Votos de aplauso, pesar e similares",8

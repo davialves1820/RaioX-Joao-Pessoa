@@ -167,3 +167,56 @@ def test_diarias_batem_com_o_elemento():
     el = pd.read_csv(P / "despesas_por_elemento.csv")
     tot = el[el["elemento_despesa"].str.startswith("Diárias")].groupby("ano")["empenhado"].sum()
     assert d.groupby("ano")["empenhado"].sum().round(2).equals(tot.round(2))
+
+
+# Ementas reais da amostra conferida à mão (issue #47)
+TEMAS_CONFERIDOS = [
+    ("INCLUI NO ANEXO ÚNICO DA LEI ORDINÁRIA Nº 13.768/2019, QUE CONSOLIDA A LEGISLAÇÃO MUNICIPAL REFERENTE A "
+     "DATAS COMEMORATIVAS, EVENTOS E FERIADOS", "Datas comemorativas"),
+    ("INCLUI EM CALENDÁRIO OFICIAL O FESTIVAL DE CULTURA JAPONESA OKINAWA NO MUNICÍPIO DE JOÃO PESSOA",
+     "Datas comemorativas"),
+    ("ALTERA E ACRESCENTA DISPOSITIVOS À LEI ORDINÁRIA Nº 13.706, PARA INSTITUIR A \"SEMANA MUNICIPAL\"",
+     "Datas comemorativas"),
+    ("INCLUI NO ANEXO I DA LEI Nº 13.679/2018, QUE CONSOLIDA AS LEIS MUNICIPAIS QUE DÃO NOMES ÀS ARTÉRIAS PÚBLICAS",
+     "Denominações"),
+    ("DENOMINA DE RONALDO MIGUEL BESERRA A UNIDADE DE SAÚDE DA FAMÍLIA USF, AINDA SEM DENOMINAÇÃO OFICIAL",
+     "Denominações"),
+    ("RECONHECE DE UTILIDADE PÚBLICA A ASSOCIAÇÃO PARAIBANA DOS ENGENHEIROS AMBIENTAIS (APEAMB)", "Utilidade pública"),
+    ("DECLARA O CIRCO COMO PATRIMÔNIO CULTURAL DE NATUREZA IMATERIAL DA CIDADE DE JOÃO PESSOA.", "Patrimônio cultural"),
+    ("AUTORIZA ABERTURA DE CRÉDITO ESPECIAL NA SECOM NO VIGENTE ORÇAMENTO. (R$ 502 MIL)", "Orçamento"),
+    ("AUTORIZA A REALOCAÇÃO DE AÇÕES DE GOVERNO ATRAVÉS DO INSTRUMENTO DO REMANEJAMENTO DO GAVIPRE PARA A SEGGOV",
+     "Orçamento"),
+    # "denominada" no meio da ementa não é denominação de logradouro; criar instituto de patrimônio não é reconhecer
+    ("INSTITUI A POLÍTICA MUNICIPAL DE RECONHECIMENTO DOS TUTORES SOLIDÁRIOS, DENOMINADA TUTOR SOLIDÁRIO", "Demais"),
+    ("CRIA O INSTITUTO DO PATRIMÔNIO HISTÓRICO, ARTÍSTICO E CULTURAL DE JOÃO PESSOA IPHAC JP", "Demais"),
+    ("DISPÕE SOBRE A CRIAÇÃO DO SISTEMA CICLOVIÁRIO NO MUNICÍPIO DE JOÃO PESSOA", "Demais"),
+]
+
+
+@pytest.mark.parametrize("ementa,esperado", TEMAS_CONFERIDOS)
+def test_tema_do_projeto(ementa, esperado):
+    assert camara.tema_do_projeto(ementa) == esperado
+
+
+def test_temas_e_tempo_ate_lei(proj, meta):
+    assert proj["tema"].isin(camara.TEMAS).all()
+    assert proj["tema"].value_counts().reindex(camara.TEMAS, fill_value=0).to_dict() == meta["temas_projetos"]
+    lei = proj["situacao"] == "Virou lei"
+    assert proj.loc[lei, "dias_ate_lei"].ge(0).all() and proj.loc[~lei, "dias_ate_lei"].isna().all()
+
+
+def test_licitacoes_sem_dados_pessoais(meta):
+    li = pd.read_parquet(P / "licitacoes.parquet")
+    assert len(li) == meta["licitacoes"]["propostas_vencedoras"]
+    assert li["id_licitacao"].nunique() == meta["licitacoes"]["licitacoes"]
+    pf = li[li["pessoa_fisica"]]
+    assert (pf["vencedor"] == "Pessoa física").all()
+    assert pf["documento"].str.fullmatch(r"\*\*\*\.\d{3}\.\d{3}-\*\*").all()
+    # nenhum CPF inteiro em lugar nenhum, nem colado ao nome
+    for col in ("vencedor", "documento", "objeto"):
+        assert not li[col].str.contains(r"(?<!\d)\d{11}(?!\d)|\d{3}\.\d{3}\.\d{3}-\d{2}").any(), col
+    pj = li[~li["pessoa_fisica"]]
+    assert pj["documento"].str.fullmatch(r"\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}").all()
+    # a mesma licitação tem um só objeto, modalidade e data
+    assert (li.groupby("id_licitacao")[["objeto", "modalidade", "data_homologacao"]].nunique() == 1).all().all()
+    assert (li["valor_ofertado"] > 0).all()
