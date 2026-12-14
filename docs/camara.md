@@ -98,6 +98,10 @@ da nova sede e uma compra de material de limpeza), por isso a licitação é ide
 número, modalidade e protocolo no TCE-PB. Vencedor pessoa física aparece como "Pessoa física", com o CPF
 mascarado. O valor é o ofertado pelo vencedor, não o contratado nem o pago.
 
+**No painel:** *Produção legislativa → Visão geral* (origem dos projetos, quanto vira lei e em quanto tempo,
+temas, com a taxa de acerto da amostra, e matérias por tipo e ano) e *Gestão e contas → Licitações* (cada
+licitação com modalidade, objeto, data, vencedores e valor ofertado; busca, filtro de ano e de modalidade).
+
 ## Pedidos de obras por bairro
 
 `python -m src.process.camara_pedidos` (depois de `src.process.camara`) gera
