@@ -2270,16 +2270,23 @@
   "camara_sapl/atas/2008.pdf": {
     "url": "https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2008/ata/minuta_da_ata_da_69a_so_01.12.2026.pdf",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-12-07T23:30:31Z",
+    "baixado_em": "2026-12-14T12:34:46Z",
     "bytes": 464449,
     "sha256": "08531d4c211f5f941811361beb89f463c570f5ae6b87e8b44a871bc53fe88a6e"
   },
   "camara_sapl/atas/2014.pdf": {
     "url": "https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2014/ata/ata_70a_so_03.12.2026.pdf",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-12-11T01:31:52Z",
+    "baixado_em": "2026-12-14T12:34:47Z",
     "bytes": 581902,
     "sha256": "b4aa04499e39aa0dc669919b6d157a551f4a5551807ad08c53da86749c92bc34"
+  },
+  "camara_sapl/atas/2018.pdf": {
+    "url": "https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2018/ata/minuta_da_ata_da_71a_so_11.12.2026.pdf",
+    "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
+    "baixado_em": "2026-12-14T12:34:49Z",
+    "bytes": 685020,
+    "sha256": "be26c9589850ffaef5b806504f182f22f9d513778f9b894f2f7cbb2caf60e3c0"
   },
   "camara_sapl/atas/639.pdf": {
     "url": "https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/639/ata/ata_da_1a_sessao_extraordinaria_de_eleicao_e_posse_mesa_diretora_2021-2022.pdf",
@@ -3166,7 +3173,7 @@
   "camara_sapl/comissoes.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/comissoes/comissao/?o=id",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-12-11T01:31:34Z",
+    "baixado_em": "2026-12-14T12:34:44Z",
     "bytes": 12086,
     "sha256": "11ce29e3e5e26ec0e81323896e702a896cc52c34ba75833cf840c2cb66ec586b"
   },
@@ -6092,9 +6099,9 @@
   "camara_sapl/ordemdia.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/sessao/ordemdia/?o=id",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-12-11T01:16:07Z",
-    "bytes": 9560388,
-    "sha256": "03444e12f98445516c434d7f77ce2b0bd63355b8d2c67cbe04276d6c688161f7"
+    "baixado_em": "2026-12-14T12:31:29Z",
+    "bytes": 9561334,
+    "sha256": "625f5e78c6136fd295de45bc30d458b176a181b1ea3b32c2be832aca1c1fa771"
   },
   "camara_sapl/parlamentares.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/parlamentares/parlamentar/",
@@ -6204,7 +6211,7 @@
   "camara_sapl/votoparlamentar.json": {
     "url": "https://sapl.joaopessoa.pb.leg.br/api/sessao/votoparlamentar/?o=id",
     "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-    "baixado_em": "2026-12-11T01:31:33Z",
+    "baixado_em": "2026-12-14T12:34:43Z",
     "bytes": 6658041,
     "sha256": "897eb8b6b4d617a556065cbfdf516453b224fb40effa6f97887626196f0eedba"
   },
@@ -6792,9 +6799,9 @@
   "tce_pb/despesas-2026.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2026.zip",
     "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-    "baixado_em": "2026-12-11T01:31:59Z",
-    "bytes": 3731630,
-    "sha256": "63ec989736bbd8319d6f372a398da6146afcb8a8729e9345dbd69c3852d52f51"
+    "baixado_em": "2026-12-14T12:34:58Z",
+    "bytes": 3750297,
+    "sha256": "81798e20a5200c817a659f8e8d82ed6fabd55e4a2de4877ba585237a06d930c5"
   },
   "tce_pb/licitacoes-2021.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2021.zip",
@@ -6834,16 +6841,16 @@
   "tce_pb/licitacoes-2026.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2026.zip",
     "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
-    "baixado_em": "2026-12-14T12:18:54Z",
+    "baixado_em": "2026-12-14T12:35:00Z",
     "bytes": 161390,
     "sha256": "876cdab505a064b5cd44a2b7161d5fce298878ad81e20bca0c4c717a43aae281"
   },
   "tce_pb/listagem.xml": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/?prefix=dados-por-municipio/095/",
     "fonte": "TCE-PB - listagem do repositório de dados abertos (datas de geração)",
-    "baixado_em": "2026-12-11T01:31:53Z",
+    "baixado_em": "2026-12-14T12:34:51Z",
     "bytes": 27469,
-    "sha256": "550213b3f727e19bc6e65fd81553f65cd3a956fa4d6500461eebb2b70e9ef5f9"
+    "sha256": "82c3f19895b99305969367eb8b796e52681fb646b50d29f3287fe0828fc0f9f1"
   },
   "tce_pb/servidores-2021.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2021.zip",
@@ -6883,8 +6890,8 @@
   "tce_pb/servidores-2026.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2026.zip",
     "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
-    "baixado_em": "2026-12-11T01:32:07Z",
-    "bytes": 12014060,
-    "sha256": "183c800d6dca7a52cf9e4e84d5ec281a1a778f40f91f67a63e86e5bc2c0cd297"
+    "baixado_em": "2026-12-14T12:35:08Z",
+    "bytes": 11503673,
+    "sha256": "f53bfcf94ff321d168c9d1fa87283ab686e6e72c39483d1f64cfd645ffc7b074"
   }
 }

@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-11T01:33:21Z",
-  "atas_lidas": 446,
+  "gerado_em": "2026-12-14T12:37:21Z",
+  "atas_lidas": 447,
   "atas_conferidas": 408,
   "atas_nao_conferidas": [
     {
@@ -146,7 +146,7 @@
     {
       "id_sessao": 966,
       "data": "2022-08-23",
-      "motivo": "lista 26 vereadores para 27 cadeiras"
+      "motivo": "nome sem ligação: usentes com justificativa: A"
     },
     {
       "id_sessao": 956,
@@ -174,6 +174,11 @@
       "motivo": "lista 25 vereadores para 27 cadeiras"
     },
     {
+      "id_sessao": 729,
+      "data": "2021-09-09",
+      "motivo": "nome sem ligação: ista de vereadores"
+    },
+    {
       "id_sessao": 675,
       "data": "2021-04-27",
       "motivo": "vereador em mais de uma situação"
@@ -199,9 +204,9 @@
     "19": 29
   },
   "presencas": {
-    "Presente": 8011,
-    "Presente (virtual)": 1324,
-    "Ausente com justificativa": 861,
+    "Presente": 8012,
+    "Presente (virtual)": 1322,
+    "Ausente com justificativa": 864,
     "Ausente": 1068
   },
   "votos_comissoes": 13480,
@@ -217,7 +222,7 @@
   "cadastro_duplicado": {
     "45": 382
   },
-  "sessoes_com_video": 200,
+  "sessoes_com_video": 202,
   "regras": {
     "presenca": "lista de presentes e ausentes da ata, na abertura dos trabalhos; só atas em que cada vereador aparece uma vez, todos os nomes foram ligados ao SAPL e o total é igual ao número de cadeiras",
     "cadeiras": "titulares cujo mandato começa no primeiro dia da legislatura (SAPL)",
@@ -2460,16 +2465,23 @@
     "camara_sapl/atas/2008.pdf": {
       "url": "https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2008/ata/minuta_da_ata_da_69a_so_01.12.2026.pdf",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-07T23:30:31Z",
+      "baixado_em": "2026-12-14T12:34:46Z",
       "bytes": 464449,
       "sha256": "08531d4c211f5f941811361beb89f463c570f5ae6b87e8b44a871bc53fe88a6e"
     },
     "camara_sapl/atas/2014.pdf": {
       "url": "https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2014/ata/ata_70a_so_03.12.2026.pdf",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-11T01:31:52Z",
+      "baixado_em": "2026-12-14T12:34:47Z",
       "bytes": 581902,
       "sha256": "b4aa04499e39aa0dc669919b6d157a551f4a5551807ad08c53da86749c92bc34"
+    },
+    "camara_sapl/atas/2018.pdf": {
+      "url": "https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/2018/ata/minuta_da_ata_da_71a_so_11.12.2026.pdf",
+      "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
+      "baixado_em": "2026-12-14T12:34:49Z",
+      "bytes": 685020,
+      "sha256": "be26c9589850ffaef5b806504f182f22f9d513778f9b894f2f7cbb2caf60e3c0"
     },
     "camara_sapl/atas/639.pdf": {
       "url": "https://sapl.joaopessoa.pb.leg.br/media/sapl/public/sessaoplenaria/639/ata/ata_da_1a_sessao_extraordinaria_de_eleicao_e_posse_mesa_diretora_2021-2022.pdf",
@@ -3349,28 +3361,28 @@
     "camara_sapl/comissoes.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/comissoes/comissao/?o=id",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-11T01:31:34Z",
+      "baixado_em": "2026-12-14T12:34:44Z",
       "bytes": 12086,
       "sha256": "11ce29e3e5e26ec0e81323896e702a896cc52c34ba75833cf840c2cb66ec586b"
     },
     "camara_sapl/ordemdia.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/sessao/ordemdia/?o=id",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-11T01:16:07Z",
-      "bytes": 9560388,
-      "sha256": "03444e12f98445516c434d7f77ce2b0bd63355b8d2c67cbe04276d6c688161f7"
+      "baixado_em": "2026-12-14T12:31:29Z",
+      "bytes": 9561334,
+      "sha256": "625f5e78c6136fd295de45bc30d458b176a181b1ea3b32c2be832aca1c1fa771"
     },
     "camara_sapl/sessoes.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/sessao/sessaoplenaria/?o=id",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-11T00:55:56Z",
-      "bytes": 1482007,
-      "sha256": "dafc352d717530e7216f923d67b3e5f0c838e607042ed3613b944e4a47e21050"
+      "baixado_em": "2026-12-14T12:28:25Z",
+      "bytes": 1482879,
+      "sha256": "6e5d06386cfa5edeb8518cf2a341c8b58e5872f6a3606755bf383b0d8077b791"
     },
     "camara_sapl/votoparlamentar.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/sessao/votoparlamentar/?o=id",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-11T01:31:33Z",
+      "baixado_em": "2026-12-14T12:34:43Z",
       "bytes": 6658041,
       "sha256": "897eb8b6b4d617a556065cbfdf516453b224fb40effa6f97887626196f0eedba"
     }

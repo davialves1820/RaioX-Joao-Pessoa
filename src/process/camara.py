@@ -39,7 +39,7 @@ import pandas as pd
 
 from src.collect.download import load_manifest
 from src.config import ANO_INICIAL_CAMARA, DATA_INTERIM, DATA_PROCESSED, DATA_RAW, LEGISLATURAS_CAMARA
-from src.process.despesas_regras import centavos, formatar_cnpj, mascarar_cpf, normalizar
+from src.process.despesas_regras import centavos, formatar_cnpj, mascarar_cpf, mascarar_cpf_no_texto, normalizar
 
 RAW = DATA_RAW / "camara_sapl"
 RAW_TCE = DATA_RAW / "tce_pb"
@@ -56,7 +56,7 @@ UGS_CAMARA = ("101095", "614095")
 _INICIO_EMENTA = r"^(?:EMENTA:\s*)?"
 TEMAS_PROJETOS = [
     ("Datas comemorativas", re.compile(
-        r"13\.?768|DATAS? COMEMORATIVA|CALENDARIO OFICIAL|\bINSTITUI(?:R)?(?:,? NO [A-Z ]+,)? (?:O|A) "
+        r"13\.?768|DATAS? COMEMORATIVA|CALENDARIO OFICIAL|\bINSTITUI(?:R)?(?:,? NO [A-Z ]+,)? (?:O|A) [\"“]?"
         r"(?:DIA|SEMANA|MES|QUINZENA)\b")),
     ("Denominações", re.compile(
         r"13\.?679|ARTERIAS? PUBLICAS?|" + _INICIO_EMENTA + r"(?:DENOMINA\b|DA (?:O )?NOME\b|DA DENOMINACAO|"
@@ -406,7 +406,8 @@ def licitacoes_camara(anos: list[int]) -> pd.DataFrame:
         "objeto": df["objeto_licitacao"].fillna("").map(lambda t: " ".join(t.split())),
         "data_homologacao": pd.to_datetime(df["data_homologacao"], format="%d/%m/%Y", errors="coerce").dt.strftime("%Y-%m-%d"),
         "pessoa_fisica": pf,
-        "vencedor": df["nome_proponente"].where(~pf, "Pessoa física").str.strip(),
+        # nome de MEI traz o CPF do dono ("FULANO 07794079462"), mesmo com CNPJ: o CPF é mascarado
+        "vencedor": df["nome_proponente"].fillna("").map(mascarar_cpf_no_texto).where(~pf, "Pessoa física").str.strip(),
         "documento": [mascarar_cpf(d) if p_ else (formatar_cnpj(d) if len(d) == 14 else d) for d, p_ in zip(doc, pf)],
         "valor_ofertado": df["valor_ofertado"].map(lambda v: centavos(v) / 100),
     })
