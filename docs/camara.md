@@ -14,6 +14,7 @@ sem Streamlit, estão em `src/app/dados_camara.py`.
 | [SAPL da Câmara](https://sapl.joaopessoa.pb.leg.br/api/) (API aberta) | matérias, autoria, normas jurídicas, tramitações, parlamentares, mandatos, filiações, sessões e presença | `python -m src.collect.camara_sapl` |
 | SAPL: atas, ordem do dia, votos nominais e comissões | atas das sessões ordinárias e extraordinárias (PDF), lista de presentes e ausentes, votos nas comissões | `python -m src.collect.camara_sessoes` |
 | TCE-PB, dados abertos do SAGRES (`servidores-AAAA.zip`) | folha de pessoal mensal: cargo, vínculo e valor bruto; o CPF já vem mascarado | `python -m src.collect.tce_pb` |
+| TCE-PB, licitações (`licitacoes-AAAA.zip`) | licitações homologadas, só com as propostas vencedoras: objeto, modalidade, data, vencedor e valor ofertado | `python -m src.collect.tce_pb` |
 | TCE-PB, empenhos (`data/interim/empenhos.parquet`) | despesas e diárias da Câmara, por elemento de despesa | `python -m src.process.despesas` (antes do processamento da Câmara) |
 | Tesouro Nacional, SICONFI (RGF Anexo 01, Poder Legislativo) | despesa com pessoal da Câmara e limites da LRF, por quadrimestre | `python -m src.collect.siconfi` |
 | [Lei 14.702/2022](https://sapl.joaopessoa.pb.leg.br/media/sapl/public/normajuridica/2022/19248/lei_no_14702-2022.pdf) | subsídio da legislatura 2025–2028: R$ 26.000 por vereador e R$ 32.000 para o presidente, mais 13º | referência para os testes |
@@ -42,6 +43,7 @@ antes de 2019).
 | `despesas_por_elemento.csv` | despesas da Câmara e do fundo da Câmara (FEJP) por ano e elemento de despesa |
 | `diarias.csv` | diárias por mês, só totais (quem recebe são pessoas físicas) |
 | `rgf.csv` | despesa com pessoal da Câmara frente à Receita Corrente Líquida e aos limites da LRF, por quadrimestre |
+| `licitacoes.parquet` | licitações da Câmara (TCE-PB), uma linha por proposta vencedora, sem dados pessoais |
 | `metadados.json` | regras, checagens e arquivos brutos usados (URL, data e SHA-256) |
 
 ## Regras
@@ -79,6 +81,22 @@ depois da saída, ou exercício que o SAPL não registra (Marcelo da Torre receb
 cargo saem do nome do cargo: gabinetes dos vereadores, Mesa Diretora e Presidência, comissões,
 lideranças, comunicação e cerimonial, administração e apoio, e cedidos por outros órgãos. A Câmara
 tem cerca de 470 cargos de gabinete por mês.
+
+**Temas dos projetos de lei.** O SAPL não classifica as matérias por tema: a indexação vem vazia (ou só
+com o número da mensagem do Executivo) em quase todas. O tema sai da ementa, só para as categorias claras:
+*datas comemorativas* (inclusões no calendário oficial, Lei 13.768/2019), *denominações* (nomes de ruas,
+praças, escolas e outros equipamentos, Lei 13.679/2018), *utilidade pública*, *patrimônio cultural* e
+*orçamento* (créditos adicionais e remanejamentos). O resto fica em *demais* (as regras estão em
+`TEMAS_PROJETOS`, em `src/process/camara.py`). Numa amostra aleatória de 60 projetos conferida à mão, 59
+estavam certos; o erro foi uma ementa com palavra repetida ("INSTITUI A A SEMANA..."), que ficou em *demais*.
+
+**Tempo até virar lei.** Dias entre a apresentação do projeto e a data da norma (`dias_ate_lei`).
+
+**Licitações.** O arquivo do TCE-PB traz só as propostas vencedoras, não todos os participantes, então não dá
+para medir a concorrência. O número da licitação se repete entre processos diferentes ("00002/2023" é a obra
+da nova sede e uma compra de material de limpeza), por isso a licitação é identificada por unidade gestora,
+número, modalidade e protocolo no TCE-PB. Vencedor pessoa física aparece como "Pessoa física", com o CPF
+mascarado. O valor é o ofertado pelo vencedor, não o contratado nem o pago.
 
 ## Pedidos de obras por bairro
 

@@ -6,7 +6,8 @@ fundos, autarquias e Câmara). João Pessoa é o código 095.
 
 Baixa também a listagem do repositório de arquivos (formato S3), que traz a data
 em que o TCE-PB gerou cada arquivo, e a folha de pessoal (servidores-AAAA.zip, mensal,
-com nome, cargo e valor; o CPF já vem mascarado pelo TCE-PB), usada no módulo da Câmara.
+com nome, cargo e valor; o CPF já vem mascarado pelo TCE-PB), usada no módulo da Câmara, e as licitações
+(licitacoes-AAAA.zip: uma linha por proposta vencedora, com objeto, modalidade e CPF/CNPJ do vencedor).
 
 Uso: python -m src.collect.tce_pb [--force] [--atualizar] [--so-ano-corrente]
   --force            rebaixa todos os arquivos
@@ -26,6 +27,7 @@ from src.config import ANO_INICIAL_CAMARA, ANO_INICIAL_DESPESAS, COD_MUNICIPIO_T
 
 BASE = "https://download.tce.pb.gov.br/dados-abertos"
 FONTE = "TCE-PB - Dados Abertos do SAGRES - Despesas por município"
+FONTE_LICITACOES = "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)"
 FONTE_SERVIDORES = "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município"
 # O servidor do TCE-PB derruba conexões com frequência; insistimos mais.
 TENTATIVAS = 8
@@ -51,6 +53,15 @@ def main(force: bool = False, atualizar: bool = False, so_ano_corrente: bool = F
             url_despesas(ano),
             Path(f"tce_pb/despesas-{ano}.zip"),
             fonte=FONTE,
+            force=force or (atualizar and ano == ano_corrente),
+            tentativas=TENTATIVAS,
+        )
+    # Licitações homologadas (só as propostas vencedoras), usadas na Câmara (issue #50); de ANO_INICIAL_CAMARA
+    for ano in range(inicio_servidores, ano_corrente + 1):
+        download(
+            f"{BASE}/dados-por-municipio/{COD_MUNICIPIO_TCE}/licitacoes/licitacoes-{ano}.zip",
+            Path(f"tce_pb/licitacoes-{ano}.zip"),
+            fonte=FONTE_LICITACOES,
             force=force or (atualizar and ano == ano_corrente),
             tentativas=TENTATIVAS,
         )
