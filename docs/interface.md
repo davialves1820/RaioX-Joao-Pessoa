@@ -27,7 +27,7 @@ logo abaixo, em vez de uma página longa:
   compartilhado. Listas em vez de gráficos agregados. Em *Vereadores*, busca por nome ou partido e cards
   em ordem alfabética, em fileiras de três (no celular, um embaixo do outro, na mesma ordem), com os
   números numa grade de três colunas também no celular; e o perfil de cada vereador ("Ver perfil", com
-  link direto `?vereador=ID`). As listas (projetos, indicações, requerimentos, votos, leis, resoluções, decretos
+  link direto `?vereador=ID`). Em *Produção legislativa*, a *Visão geral* mostra os projetos de lei por origem (quantos viraram lei e a mediana de dias até a lei), os temas dos projetos e as matérias por tipo e ano, em tabelas. Em *Gestão e contas*, *Licitações* lista cada licitação da Câmara com modalidade, objeto, data e vencedores, com busca e filtros. As listas (projetos, indicações, requerimentos, votos, leis, resoluções, decretos
   legislativos) têm busca sem acento, filtro de ano e de vereador, 20 itens por página e os mais recentes primeiro. *Pedidos por
   bairro* mostra no mapa os requerimentos de obras por bairro, e *Emendas impositivas*, o valor de cada
   emenda e os empenhos que a citam. *Pautas e atas* traz a ata, o vídeo (quando cadastrado) e a presença

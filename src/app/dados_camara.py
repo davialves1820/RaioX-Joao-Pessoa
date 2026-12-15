@@ -53,11 +53,18 @@ def carregar(pasta: Path = PASTA) -> dict:
         "votos": pd.read_parquet(pasta / "votos_comissoes.parquet"),
         "video": pd.read_csv(pasta / "sessoes_video.csv"),
         "meta_sessoes": json.loads((pasta / "metadados_sessoes.json").read_text(encoding="utf-8")),
+        "licitacoes": _licitacoes(pasta),
         "meta_pedidos": json.loads((pasta / "metadados_pedidos.json").read_text(encoding="utf-8")),
         "meta": json.loads((pasta / "metadados.json").read_text(encoding="utf-8")),
     }
     dados["votacoes"] = votacoes(dados["votos"], dados["vereadores"])
     return dados
+
+
+def _licitacoes(pasta: Path) -> pd.DataFrame:
+    li = pd.read_parquet(pasta / "licitacoes.parquet")
+    li["busca"] = li[["objeto", "vencedor", "numero", "modalidade"]].fillna("").agg(" ".join, axis=1).map(normalizar)
+    return li
 
 
 def _emendas(pasta: Path) -> pd.DataFrame:
@@ -362,6 +369,71 @@ def votos_do_vereador(votos: pd.DataFrame, id_parlamentar: int, leg: int) -> pd.
     ini, fim = LEGISLATURAS[leg]
     v = votos[(votos["id_parlamentar"] == id_parlamentar) & votos["data"].str[:4].astype(int).between(ini, fim)]
     return v.sort_values("data", ascending=False, ignore_index=True)
+
+
+# --- Visão geral da produção legislativa
+
+ORIGENS = ["Parlamentar", "Executivo", "Mesa Diretora"]
+
+
+def volume_por_ano(mat: pd.DataFrame, proj: pd.DataFrame) -> pd.DataFrame:
+    """Matérias por grupo de tipo (linhas) e ano (colunas), com os projetos de lei incluídos."""
+    todas = pd.concat([mat[["ano", "grupo"]], proj[["ano"]].assign(grupo="Projetos de lei")], ignore_index=True)
+    t = todas.pivot_table(index="grupo", columns="ano", aggfunc="size", fill_value=0)
+    t["Total"] = t.sum(axis=1)
+    return t.sort_values("Total", ascending=False)
+
+
+def projetos_por_origem(proj: pd.DataFrame) -> pd.DataFrame:
+    """Por origem: projetos, quantos viraram lei (e %), em tramitação, e a mediana de dias até a lei."""
+    linhas = []
+    for o in ORIGENS + sorted(set(proj["origem"]) - set(ORIGENS)):
+        p = proj[proj["origem"] == o]
+        if p.empty:
+            continue
+        lei = p[p["situacao"] == "Virou lei"]
+        linhas.append({"origem": o, "projetos": len(p), "viraram_lei": len(lei), "pct_lei": 100 * len(lei) / len(p),
+                       "em_tramitacao": int((p["situacao"] == "Em tramitação").sum()),
+                       "mediana_dias": lei["dias_ate_lei"].median() if len(lei) else None})
+    return pd.DataFrame(linhas)
+
+
+def projetos_por_tema(proj: pd.DataFrame, temas: list[str]) -> pd.DataFrame:
+    """Por tema: projetos, % do total, quantos viraram lei, e quantos de vereadores."""
+    linhas = []
+    for t in temas:
+        p = proj[proj["tema"] == t]
+        linhas.append({"tema": t, "projetos": len(p), "pct": 100 * len(p) / max(len(proj), 1),
+                       "viraram_lei": int((p["situacao"] == "Virou lei").sum()),
+                       "de_vereadores": int((p["origem"] == "Parlamentar").sum())})
+    return pd.DataFrame(linhas)
+
+
+# --- Licitações da Câmara
+
+
+def filtrar_licitacoes(li: pd.DataFrame, texto: str = "", ano: int | None = None,
+                       modalidade: str | None = None) -> pd.DataFrame:
+    out = li
+    if ano:
+        out = out[out["ano"] == ano]
+    if modalidade:
+        out = out[out["modalidade"] == modalidade]
+    for p in normalizar(texto).split():
+        out = out[out["busca"].str.contains(p, regex=False)]
+    return out
+
+
+def licitacoes_agrupadas(li: pd.DataFrame) -> pd.DataFrame:
+    """Uma linha por licitação, com os vencedores e a soma dos valores ofertados, da mais recente à mais antiga."""
+    g = li.groupby("id_licitacao", sort=False)
+    out = g.first()[["ano", "numero", "modalidade", "lei", "objeto", "data_homologacao", "protocolo_tce"]]
+    out["valor"] = g["valor_ofertado"].sum()
+    out["propostas"] = g.size()
+    out["vencedores"] = g.apply(lambda x: x[["vencedor", "documento", "valor_ofertado"]].to_dict("records"),
+                                include_groups=False)
+    return out.reset_index().sort_values(["data_homologacao", "id_licitacao"], ascending=False,
+                                         na_position="last", ignore_index=True)
 
 
 # --- Formatos

@@ -17,17 +17,18 @@ from src.app import dados as dados_bairros
 from src.app import dados_camara as d
 from src.app import dados_despesas as dd
 from src.app import tema
+from src.process.camara import TEMAS as TEMAS_PROJETOS
 from src.process.camara_pedidos import TEMAS as TEMAS_PEDIDOS
 
 # Seções em grupos: no topo, os grupos; dentro de cada grupo com mais de uma seção, as seções.
 # 18 botões de uma vez ocupavam meia tela no celular antes de qualquer conteúdo.
 GRUPOS = {
     "Vereadores": ["Vereadores"],
-    "Produção legislativa": ["Projetos de lei", "Indicações", "Requerimentos", "Votos e moções", "Leis",
+    "Produção legislativa": ["Visão geral", "Projetos de lei", "Indicações", "Requerimentos", "Votos e moções", "Leis",
                              "Resoluções", "Decretos legislativos"],
     "Plenário e comissões": ["Pautas e atas", "Presença", "Votações nas comissões"],
     "Bairros e emendas": ["Pedidos por bairro", "Emendas impositivas"],
-    "Gestão e contas": ["Servidores", "Despesas", "Diárias", "Prestação de contas"],
+    "Gestão e contas": ["Servidores", "Despesas", "Diárias", "Licitações", "Prestação de contas"],
     "Sobre os dados": ["Sobre os dados"],
 }
 SECOES = [s for secoes in GRUPOS.values() for s in secoes]
@@ -742,6 +743,104 @@ def secao_despesas(dados: dict, credores: pd.DataFrame) -> None:
                "nome; pessoas físicas não. Mais detalhes na página *Para onde vai o dinheiro*.")
 
 
+def secao_visao_geral(dados: dict) -> None:
+    proj, mat, meta = dados["projetos"], dados["materias"], dados["meta"]
+    st.caption(f"A produção da Câmara como um todo, de {meta['anos'][0]} a {meta['anos'][-1]} (o ano corrente está em "
+               "andamento). Quantidade não mede trabalho: um requerimento de obra costuma ser um pedido curto e "
+               "padronizado; um projeto de lei passa por comissões e plenário.")
+    orig = d.projetos_por_origem(proj)
+    por = orig.set_index("origem")
+    k = st.columns(3)
+    for col, o in zip(k, d.ORIGENS):
+        if o in por.index:
+            r = por.loc[o]
+            with col:
+                _cartao(f"Projetos de lei · {o.lower()}", _int(r["projetos"]),
+                        f"{_int(r['viraram_lei'])} viraram lei ({dd.fmt_pct(r['pct_lei'])}); mediana de "
+                        f"{_int(r['mediana_dias'])} dias até a lei")
+
+    st.markdown("#### Projetos de lei por origem")
+    _tabela(orig, {"origem": "Origem", "projetos": "Projetos", "viraram_lei": "Viraram lei", "pct_lei": "% que virou lei",
+                   "em_tramitacao": "Em tramitação", "mediana_dias": "Mediana de dias até a lei"},
+            inteiros=["projetos", "viraram_lei", "em_tramitacao", "mediana_dias"], pct={"pct_lei": 0})
+    st.caption("Dias até a lei: da apresentação do projeto à data da norma, só dos que viraram lei. A origem é o "
+               "autor registrado no SAPL; o ano corrente ainda tem projetos em tramitação.")
+
+    st.markdown("#### Temas dos projetos de lei")
+    tem = d.projetos_por_tema(proj, TEMAS_PROJETOS)
+    _tabela(tem, {"tema": "Tema", "projetos": "Projetos", "pct": "% dos projetos", "viraram_lei": "Viraram lei",
+                  "de_vereadores": "De vereadores"},
+            inteiros=["projetos", "viraram_lei", "de_vereadores"], pct={"pct": 1})
+    leis_ver = proj[(proj["origem"] == "Parlamentar") & (proj["situacao"] == "Virou lei")]
+    simbolicas = leis_ver["tema"].isin(["Datas comemorativas", "Denominações", "Utilidade pública",
+                                        "Patrimônio cultural"])
+    if len(leis_ver):
+        st.caption(
+            f"Das {_int(len(leis_ver))} leis de autoria de vereadores, {_int(simbolicas.sum())} "
+            f"({dd.fmt_pct(100 * simbolicas.mean())}) são datas comemorativas, denominações, utilidade pública ou "
+            "patrimônio cultural. O tema sai da ementa, só para essas categorias claras e para orçamento; o resto fica "
+            "em *Demais*. O SAPL não classifica as matérias por tema. Numa amostra de 60 projetos conferida à mão, 59 "
+            "estavam com o tema certo.")
+
+    st.markdown("#### Matérias por tipo e ano")
+    vol = d.volume_por_ano(mat, proj)
+    cols = {"grupo": "Tipo"} | {c: str(c) for c in vol.columns}
+    _tabela(vol.reset_index().rename(columns=lambda c: c), cols, inteiros=list(vol.columns))
+    st.caption("Cada matéria conta uma vez, pelo ano de apresentação. Os requerimentos de obras e serviços são a "
+               "maior parte: em geral, pedidos curtos e padronizados à Prefeitura.")
+
+
+def secao_licitacoes(dados: dict) -> None:
+    li = dados["licitacoes"]
+    st.caption("Licitações da Câmara (inclusive dispensas e inexigibilidades) declaradas ao TCE-PB, com os "
+               "vencedores e o valor que ofereceram. O arquivo do TCE-PB traz só as propostas vencedoras, não todos "
+               "os participantes, então não dá para ver quantas empresas concorreram. O valor ofertado não é o "
+               "valor contratado nem o pago.")
+    f = st.columns([3, 1, 2])
+    texto = f[0].text_input("Buscar", key="lc_texto", placeholder="Buscar por objeto, empresa ou número",
+                            label_visibility="collapsed")
+    anos = sorted(li["ano"].unique(), reverse=True)
+    ano = f[1].selectbox("Ano", [None] + anos, key="lc_ano", label_visibility="collapsed",
+                         format_func=lambda a: "Todos os anos" if a is None else str(a))
+    mods = list(li["modalidade"].value_counts().index)
+    mod = f[2].selectbox("Modalidade", [None] + mods, key="lc_mod", label_visibility="collapsed",
+                         format_func=lambda m: "Todas as modalidades" if m is None else m)
+    sel = d.licitacoes_agrupadas(d.filtrar_licitacoes(li, texto, ano, mod))
+    k = st.columns(3)
+    with k[0]:
+        _cartao("Licitações", _int(len(sel)), "no filtro")
+    with k[1]:
+        _cartao("Valor ofertado pelos vencedores", _reais(sel["valor"].sum()), "soma das propostas vencedoras")
+    with k[2]:
+        dispensas = sel["modalidade"].isin(["Dispensa", "Inexigibilidade"])
+        _cartao("Dispensas e inexigibilidades", _int(dispensas.sum()),
+                f"{dd.fmt_pct(100 * dispensas.mean()) if len(sel) else '0%'} das licitações no filtro")
+    pagina_atual = st.session_state.get("lc_pagina", 1)
+    pagina, paginas = d.paginar(sel, pagina_atual)
+    st.caption(f"{_int(len(sel))} licitação(ões)" + (f" · página {min(pagina_atual, paginas)} de {paginas}"
+                                                     if paginas > 1 else ""))
+    for _, r in pagina.iterrows():
+        with st.container(border=True):
+            topo = st.columns([5, 2])
+            lei = f" ({r['lei']})" if isinstance(r["lei"], str) else ""
+            topo[0].markdown(f"**{r['modalidade']} nº {r['numero']}**  \n"
+                             f"<span style='opacity:.7;font-size:.85rem'>{html.escape(lei.strip(' ()'))}</span>",
+                             unsafe_allow_html=True)
+            topo[1].markdown(f"<div style='text-align:right'><b>{_reais(r['valor'])}</b><br><span style='opacity:.7'>"
+                             f"{d.fmt_data(r['data_homologacao']) if isinstance(r['data_homologacao'], str) else ''}"
+                             "</span></div>", unsafe_allow_html=True)
+            st.markdown(_md(r["objeto"]))
+            venc = "  \n".join(f"{_md(v['vencedor'])} · {v['documento']} · {_reais(v['valor_ofertado'])}"
+                               for v in r["vencedores"])
+            st.caption(("Vencedor: " if len(r["vencedores"]) == 1 else "Vencedores:  \n") + venc
+                       + f"  \nProtocolo no TCE-PB: {r['protocolo_tce']}")
+    if paginas > 1:
+        st.number_input("Página", 1, paginas, key="lc_pagina", step=1)
+    st.caption("Vencedor pessoa física aparece sem nome e com o CPF mascarado; o CPF que vem no nome de MEI também é "
+               "mascarado. A análise de empresas e grupos econômicos que vencem licitações da Câmara e da Prefeitura "
+               "está prevista no repositório (issue #57).")
+
+
 def secao_diarias(dados: dict) -> None:
     di = dados["diarias"]
     st.caption("Diárias pagas pela Câmara para viagens a serviço. Como quem recebe são pessoas físicas "
@@ -849,8 +948,12 @@ def secao_sobre(dados: dict) -> None:
         "- **Presença nas atas não conferidas.** Atas que listam um vereador a mais ou a menos que o número de "
         "cadeiras ficam fora da contagem.\n"
         "- **Custo do gabinete por vereador.** A folha não diz de qual gabinete é cada assessor.\n"
-        "- **Licitações, contratos e orçamento da Câmara.** Dependem de fontes que ainda não foram integradas "
-        "(issues #57 e #59 no repositório)."
+        "- **Todos os participantes das licitações.** O TCE-PB publica só as propostas vencedoras.\n"
+        "- **Contratos e orçamento da Câmara.** Dependem de fontes que ainda não foram integradas "
+        "(issues #57 e #59 no repositório).\n"
+        "- **Tema das matérias além das categorias claras.** O SAPL não classifica as matérias por tema; só as "
+        "categorias que a ementa deixa claras (datas comemorativas, denominações, utilidade pública, patrimônio "
+        "cultural e orçamento) são separadas."
     )
     st.caption(f"Dados de {meta['anos'][0]} a {meta['anos'][-1]}; folha até {d.fmt_mes(meta['ultimo_mes_folha'])}. "
                f"Gerado em {meta['gerado_em'][:10]}. Detalhes em docs/camara.md no repositório.")
@@ -887,6 +990,8 @@ def main() -> None:
     st.divider()
     if secao == "Vereadores":
         secao_vereadores(dados)
+    elif secao == "Visão geral":
+        secao_visao_geral(dados)
     elif secao == "Projetos de lei":
         st.caption("Projetos de lei ordinária e complementar apresentados de 2021 em diante, de vereadores, do "
                    "Executivo e da Mesa, com a situação de cada um.")
@@ -928,6 +1033,8 @@ def main() -> None:
         secao_despesas(dados, credores)
     elif secao == "Diárias":
         secao_diarias(dados)
+    elif secao == "Licitações":
+        secao_licitacoes(dados)
     elif secao == "Prestação de contas":
         secao_contas(dados)
     else:

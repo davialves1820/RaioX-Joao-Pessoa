@@ -156,3 +156,22 @@ def test_listas_do_mais_recente_para_o_mais_antigo(dados):
     assert d.filtrar(dados["projetos"], ano=2025)["data_apresentacao"].is_monotonic_decreasing
     em = d.filtrar_emendas(dados["emendas"])
     assert em["data_apresentacao"].is_monotonic_decreasing
+
+
+def test_visao_geral_e_licitacoes(dados):
+    from src.process.camara import TEMAS
+    proj, mat = dados["projetos"], dados["materias"]
+    vol = d.volume_por_ano(mat, proj)
+    assert vol["Total"].sum() == len(mat) + len(proj)
+    assert vol.loc["Projetos de lei", "Total"] == len(proj)
+    orig = d.projetos_por_origem(proj)
+    assert orig["projetos"].sum() == len(proj) and orig["pct_lei"].between(0, 100).all()
+    tem = d.projetos_por_tema(proj, TEMAS)
+    assert tem["projetos"].sum() == len(proj) and abs(tem["pct"].sum() - 100) < 1e-6
+    li = dados["licitacoes"]
+    ag = d.licitacoes_agrupadas(li)
+    assert len(ag) == li["id_licitacao"].nunique() and ag["propostas"].sum() == len(li)
+    assert abs(ag["valor"].sum() - li["valor_ofertado"].sum()) < 0.01
+    ano = int(li["ano"].max())
+    assert (d.filtrar_licitacoes(li, ano=ano)["ano"] == ano).all()
+    assert d.filtrar_licitacoes(li, "sede")["busca"].str.contains("SEDE").all()
