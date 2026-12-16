@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-15T04:37:35Z",
+  "gerado_em": "2026-12-16T04:28:17Z",
   "anos": [
     2021,
     2022,
@@ -13,13 +13,13 @@
     19
   ],
   "ultimo_mes_folha": "202610",
-  "folha_despesas_rgf_gerados_em": "2026-12-14T12:38:51Z",
+  "folha_despesas_rgf_gerados_em": "2026-12-16T04:28:17Z",
   "checagens": {
-    "materias": 96589,
+    "materias": 96617,
     "materias_sem_autor": 191,
     "projetos_por_situacao": {
       "Virou lei": 1964,
-      "Em tramitação": 1131,
+      "Em tramitação": 1132,
       "Arquivado": 779,
       "Retirado pelo autor": 87,
       "Sem conclusão registrada": 87,
@@ -33,7 +33,7 @@
     "Utilidade pública": 74,
     "Patrimônio cultural": 84,
     "Orçamento": 337,
-    "Demais": 2970
+    "Demais": 2971
   },
   "licitacoes": {
     "licitacoes": 148,
@@ -104,248 +104,45 @@
     }
   },
   "arquivos_brutos": {
-    "siconfi/rgf-legislativo-2021-q1.json": {
-      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2021&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
-      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-      "baixado_em": "2026-12-01T16:23:18Z",
-      "bytes": 27163,
-      "sha256": "878b38e5fc2ca971042ff20687e05434aaed749ebd04522d59212b1824532a30"
-    },
-    "siconfi/rgf-legislativo-2021-q2.json": {
-      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2021&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
-      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-      "baixado_em": "2026-12-01T16:23:21Z",
-      "bytes": 27170,
-      "sha256": "aaa3f1298b91c997e666e6ce0e72100bb04aa582092d02da232d372deb2d326f"
-    },
-    "siconfi/rgf-legislativo-2021-q3.json": {
-      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2021&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
-      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-      "baixado_em": "2026-12-01T16:23:24Z",
-      "bytes": 27168,
-      "sha256": "f47ad3b82296427d1d0afc2e3054282d8f371d66ce56a9d927abee42e700967f"
-    },
-    "siconfi/rgf-legislativo-2022-q1.json": {
-      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2022&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
-      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-      "baixado_em": "2026-12-01T16:23:28Z",
-      "bytes": 27173,
-      "sha256": "9a6b9f376695104b918116bad12869f856296623a5cb2801675228dfb74da5aa"
-    },
-    "siconfi/rgf-legislativo-2022-q2.json": {
-      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2022&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
-      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-      "baixado_em": "2026-12-01T16:23:31Z",
-      "bytes": 27173,
-      "sha256": "0bada5530d177fbda711f3b9681d36bc56327356ff6cde671e27367aba69fc12"
-    },
-    "siconfi/rgf-legislativo-2022-q3.json": {
-      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2022&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
-      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-      "baixado_em": "2026-12-01T16:23:34Z",
-      "bytes": 27172,
-      "sha256": "fa6e85f3e05fe3f2178023dde80ed94d1cb7b7b599c263f2bf937be6e5a3c812"
-    },
-    "siconfi/rgf-legislativo-2023-q1.json": {
-      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2023&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
-      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-      "baixado_em": "2026-12-01T16:23:37Z",
-      "bytes": 27501,
-      "sha256": "ba994fe9c74aa62ad19c8ebc0d43dd7c1dd5f56b673bfaa34cd5ac3890538b50"
-    },
-    "siconfi/rgf-legislativo-2023-q2.json": {
-      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2023&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
-      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-      "baixado_em": "2026-12-01T16:23:40Z",
-      "bytes": 27172,
-      "sha256": "9ed9edacab831d7c958ce0b908d188b4bba715ddf519b86c9f2651285f3d32c7"
-    },
-    "siconfi/rgf-legislativo-2023-q3.json": {
-      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2023&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
-      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-      "baixado_em": "2026-12-01T16:23:43Z",
-      "bytes": 28188,
-      "sha256": "ca905331fe22d0bfbdaff91ce890f55d008a388be14eaa0afa5143b3c607fe90"
-    },
-    "siconfi/rgf-legislativo-2024-q1.json": {
-      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2024&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
-      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-      "baixado_em": "2026-12-01T16:23:45Z",
-      "bytes": 31319,
-      "sha256": "17e732d97bb4a4052b5be50638a4d01857859b018f83a3e63a98a33e3e257500"
-    },
-    "siconfi/rgf-legislativo-2024-q2.json": {
-      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2024&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
-      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-      "baixado_em": "2026-12-01T16:23:47Z",
-      "bytes": 32902,
-      "sha256": "440af4fe013634daa734e39163ecd6ba86f703713ca99a3cb38715570c0bb30c"
-    },
-    "siconfi/rgf-legislativo-2024-q3.json": {
-      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2024&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
-      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-      "baixado_em": "2026-12-01T16:23:50Z",
-      "bytes": 35258,
-      "sha256": "ee640b3f3cecec435eed693e073474fd87b7e6600a45891393c11a3d7b415dbf"
-    },
-    "siconfi/rgf-legislativo-2025-q1.json": {
-      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
-      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-      "baixado_em": "2026-12-01T16:23:53Z",
-      "bytes": 37946,
-      "sha256": "a77b76463ec9962c3131b54be5997a03b2d72f9e37e4599116bd6c4ec0ab142e"
-    },
-    "siconfi/rgf-legislativo-2025-q2.json": {
-      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
-      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-      "baixado_em": "2026-12-01T16:23:55Z",
-      "bytes": 39524,
-      "sha256": "cf39dcc8f645bf7696959de6130cabaeaed811150a9ef3a29afb84105cd35a47"
-    },
-    "siconfi/rgf-legislativo-2025-q3.json": {
-      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
-      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-      "baixado_em": "2026-12-01T16:23:57Z",
-      "bytes": 40331,
-      "sha256": "31dc86633e9a1061ece971d60788816c760bdec169027aa32080c7168a49ade8"
-    },
-    "siconfi/rgf-legislativo-2026-q1.json": {
-      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
-      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-      "baixado_em": "2026-12-01T16:23:58Z",
-      "bytes": 41400,
-      "sha256": "89b497f0e9fbdaccc3f6ac955caed4f82c7ea97f62a1a4eb55e7077f982745fd"
-    },
-    "siconfi/rgf-legislativo-2026-q2.json": {
-      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
-      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-      "baixado_em": "2026-12-01T16:23:59Z",
-      "bytes": 39044,
-      "sha256": "4b020e96f4d14bf4a8e1514cf8d7246d422f85235c35860eba0df57d88aa948b"
-    },
-    "tce_pb/licitacoes-2021.zip": {
-      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2021.zip",
-      "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
-      "baixado_em": "2026-12-14T12:18:44Z",
-      "bytes": 108506,
-      "sha256": "84aa12c888fe770944f27edadfb278c930ecdb27ca014392c8442f52b3756e91"
-    },
-    "tce_pb/licitacoes-2022.zip": {
-      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2022.zip",
-      "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
-      "baixado_em": "2026-12-14T12:18:45Z",
-      "bytes": 151774,
-      "sha256": "dc6969f6cc3af80a69a4c80c9e20ebe4211f1b15ebb59d4cd72c4d74186a7dd6"
-    },
-    "tce_pb/licitacoes-2023.zip": {
-      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2023.zip",
-      "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
-      "baixado_em": "2026-12-14T12:18:47Z",
-      "bytes": 166603,
-      "sha256": "dcd32712893f062023e7fa0c37deef2f2dbfe02a6dbd233175bda74b98f4bcb4"
-    },
-    "tce_pb/licitacoes-2024.zip": {
-      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2024.zip",
-      "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
-      "baixado_em": "2026-12-14T12:18:48Z",
-      "bytes": 190388,
-      "sha256": "ef71799bff8c1f97e630a077546d99d3346550e413e5581d80b7cd80c6cc204b"
-    },
-    "tce_pb/licitacoes-2025.zip": {
-      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2025.zip",
-      "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
-      "baixado_em": "2026-12-14T12:18:51Z",
-      "bytes": 162163,
-      "sha256": "5e99b540984c688166d017c634129820cf8aea23ea31adbad49817c422ef4379"
-    },
-    "tce_pb/licitacoes-2026.zip": {
-      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2026.zip",
-      "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
-      "baixado_em": "2026-12-14T12:35:00Z",
-      "bytes": 161390,
-      "sha256": "876cdab505a064b5cd44a2b7161d5fce298878ad81e20bca0c4c717a43aae281"
-    },
-    "tce_pb/servidores-2021.zip": {
-      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2021.zip",
-      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
-      "baixado_em": "2026-12-01T16:21:51Z",
-      "bytes": 15158623,
-      "sha256": "2c779dbd7907d9272085876c21533310d183369e59e9a254df14c15bc9ed7f29"
-    },
-    "tce_pb/servidores-2022.zip": {
-      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2022.zip",
-      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
-      "baixado_em": "2026-12-01T16:21:59Z",
-      "bytes": 14729493,
-      "sha256": "0b3155a5e271d823f7eb2fb023462cabd10e67a8a383092c648f79be6ed55e86"
-    },
-    "tce_pb/servidores-2023.zip": {
-      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2023.zip",
-      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
-      "baixado_em": "2026-12-01T16:22:07Z",
-      "bytes": 14725466,
-      "sha256": "05acc67cead615cda7cab967a5f9eb11693013496c60b4fc419282dd38cd0cc4"
-    },
-    "tce_pb/servidores-2024.zip": {
-      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2024.zip",
-      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
-      "baixado_em": "2026-12-01T16:28:28Z",
-      "bytes": 13959366,
-      "sha256": "c64eada55fd21fefd33de129ce072f3824d3743a941525789f7f33369a7b704d"
-    },
-    "tce_pb/servidores-2025.zip": {
-      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2025.zip",
-      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
-      "baixado_em": "2026-12-01T16:22:48Z",
-      "bytes": 12276875,
-      "sha256": "9851df8b84a0fe06f94d3a01b4a36afdc527a94bc6d7caf3a0922ad568a6af31"
-    },
-    "tce_pb/servidores-2026.zip": {
-      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2026.zip",
-      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
-      "baixado_em": "2026-12-14T12:35:08Z",
-      "bytes": 11503673,
-      "sha256": "f53bfcf94ff321d168c9d1fa87283ab686e6e72c39483d1f64cfd645ffc7b074"
-    },
     "camara_sapl/autores.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/base/autor/",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T02:17:06Z",
+      "baixado_em": "2026-12-16T01:38:04Z",
       "bytes": 57611,
       "sha256": "4266e90ef8f2f8f8739a1a2cf5693e636089d896de282933dd86d85605c5bacd"
     },
     "camara_sapl/comissoes.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/comissoes/comissao/?o=id",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T04:37:08Z",
+      "baixado_em": "2026-12-16T03:58:44Z",
       "bytes": 12086,
       "sha256": "11ce29e3e5e26ec0e81323896e702a896cc52c34ba75833cf840c2cb66ec586b"
     },
     "camara_sapl/emendas.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/materialegislativa/?tipo=65|66&ano=AAAA",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T03:59:02Z",
+      "baixado_em": "2026-12-16T03:20:19Z",
       "bytes": 448003,
       "sha256": "84d90479e451e3e5eccd37acdb63940acc5e861cab7c527600fdfd1024fe0e0d"
     },
     "camara_sapl/filiacoes.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/parlamentares/filiacao/",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T02:17:03Z",
+      "baixado_em": "2026-12-16T01:38:01Z",
       "bytes": 93358,
       "sha256": "7a0553c4e2a920449ef5e0bb05ddfff967275eb2fc07bdb2fc31bec21c382efa"
     },
     "camara_sapl/legislaturas.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/parlamentares/legislatura/",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T02:16:51Z",
+      "baixado_em": "2026-12-16T01:37:50Z",
       "bytes": 4550,
       "sha256": "e0476f661834f676e47134eacf91928ca6d06a13e7f9f3a5358c6a16eba005cb"
     },
     "camara_sapl/mandatos.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/parlamentares/mandato/",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T02:16:58Z",
+      "baixado_em": "2026-12-16T01:37:56Z",
       "bytes": 209680,
       "sha256": "889a969858b0bd595c32d2558de2a742508fd7ad95ec02f12f564dde2bc894f6"
     },
@@ -387,9 +184,9 @@
     "camara_sapl/materias-2026.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/materialegislativa/?ano=2026",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T02:41:51Z",
-      "bytes": 16045060,
-      "sha256": "ba669e1aa71d6ce6791bf90254ea5166ea0b9ec9649bbc19d0728a2932fc8c80"
+      "baixado_em": "2026-12-16T02:02:46Z",
+      "bytes": 16080360,
+      "sha256": "8c8a072c413dd8d9efe29ebde4c2897f4aacd2915762e41d591de6d22886fb34"
     },
     "camara_sapl/normas-2021.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/norma/normajuridica/?ano=2021",
@@ -429,77 +226,77 @@
     "camara_sapl/normas-2026.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/norma/normajuridica/?ano=2026",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T02:42:16Z",
-      "bytes": 492762,
-      "sha256": "f5b79687e5247851d5a4e008875e74519f2ae60405d56e31449fb4defd3ca84d"
+      "baixado_em": "2026-12-16T02:03:27Z",
+      "bytes": 497132,
+      "sha256": "11685a56b31d5c96ea7531191ace13e0c50f00dede205147b7f630bac5c0a974"
     },
     "camara_sapl/ordemdia.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/sessao/ordemdia/?o=id",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T04:21:28Z",
-      "bytes": 9614871,
-      "sha256": "0026ae1102c9a8b7319f6bbd6bb52d909e24639b7324666533d91198eada99d0"
+      "baixado_em": "2026-12-16T03:42:48Z",
+      "bytes": 9642854,
+      "sha256": "08c1beab56a101fa986cf12b287a570f9fc244799b5c4ef28bbd173f87fbef25"
     },
     "camara_sapl/parlamentares.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/parlamentares/parlamentar/",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T02:16:50Z",
+      "baixado_em": "2026-12-16T01:37:49Z",
       "bytes": 251367,
       "sha256": "59400912c5b1b74cf0ecc6bf5b9180e3dc892d50ce4bd2974016355f96b3e04f"
     },
     "camara_sapl/partidos.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/parlamentares/partido/",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T02:17:04Z",
+      "baixado_em": "2026-12-16T01:38:02Z",
       "bytes": 16633,
       "sha256": "84b259aaba7c99b4aa803ecf0c1da0ed217d6df28ac09ca6d096103209057862"
     },
     "camara_sapl/presencas.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/sessao/sessaoplenariapresenca/",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T02:29:14Z",
-      "bytes": 2263765,
-      "sha256": "cea290b3244115d91e1064b5477870d357c67e50e58cb55bb6c3a96cd3862084"
+      "baixado_em": "2026-12-16T01:50:06Z",
+      "bytes": 2269104,
+      "sha256": "2382590bc875616c801b758a251d9ff22a69c7f7b565e38344115cc0e01f3e66"
     },
     "camara_sapl/sessoes.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/sessao/sessaoplenaria/?o=id",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T04:01:08Z",
-      "bytes": 1484232,
-      "sha256": "3dbc49845fa56b5fa0ded157255e283dc7fae50f91438d1d5ebe54f950f36cce"
+      "baixado_em": "2026-12-16T03:22:28Z",
+      "bytes": 1487662,
+      "sha256": "bde2133b577318ca8a57e4e197d4623293cfa0db441ca82ecf71c398b3a2e3e0"
     },
     "camara_sapl/status_tramitacao.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/statustramitacao/",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T02:17:09Z",
+      "baixado_em": "2026-12-16T01:38:06Z",
       "bytes": 19007,
       "sha256": "f33a5a535d9918ac41024b4d508474200453a96330dcff398d092189ed724bcc"
     },
     "camara_sapl/tipos_autor.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/base/tipoautor/",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T02:17:07Z",
+      "baixado_em": "2026-12-16T01:38:04Z",
       "bytes": 1693,
       "sha256": "1fe0a8ac9d3b6efff3450bd85ed8fcf5a99bbad772e1565f2adf5dcdc6310aa6"
     },
     "camara_sapl/tipos_materia.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/tipomaterialegislativa/",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T02:17:08Z",
+      "baixado_em": "2026-12-16T01:38:05Z",
       "bytes": 19110,
       "sha256": "c4862c1794146769726b0fb970a27007f4d567215fe4e654ef1fce1de8d70065"
     },
     "camara_sapl/tipos_norma.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/norma/tiponormajuridica/",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T02:17:10Z",
+      "baixado_em": "2026-12-16T01:38:06Z",
       "bytes": 1916,
       "sha256": "603aa04818ba8b0931d74ef58b15bc3fc36a12c15eee5229ddaaef443f13b199"
     },
     "camara_sapl/tipos_sessao.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/sessao/tiposessaoplenaria/",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T02:17:11Z",
+      "baixado_em": "2026-12-16T01:38:07Z",
       "bytes": 2090,
       "sha256": "f0e88d3008c7058c475de11624c01eec85e204b153add22327a27b8d79df4582"
     },
@@ -541,16 +338,219 @@
     "camara_sapl/tramitacoes_projetos-2026.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/tramitacao/?materia=<id> (projetos de lei de 2026)",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T03:57:43Z",
-      "bytes": 4721111,
-      "sha256": "1374f29e60558cbee456325f613416725f53455f85519d85c0626d1d73d4a9f8"
+      "baixado_em": "2026-12-16T03:18:46Z",
+      "bytes": 4785370,
+      "sha256": "5b692de3b40e3094177272fe1f98e41a74a22324ad1a463c5314c6a48c0a5d89"
     },
     "camara_sapl/votoparlamentar.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/sessao/votoparlamentar/?o=id",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T04:37:07Z",
-      "bytes": 6658041,
-      "sha256": "897eb8b6b4d617a556065cbfdf516453b224fb40effa6f97887626196f0eedba"
+      "baixado_em": "2026-12-16T03:58:27Z",
+      "bytes": 6829195,
+      "sha256": "d2f160e06ffeabbee99d6d31ed09e8b891a8df96440434ec1d296853a943eff2"
+    },
+    "siconfi/rgf-legislativo-2021-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2021&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-16T04:26:58Z",
+      "bytes": 27163,
+      "sha256": "878b38e5fc2ca971042ff20687e05434aaed749ebd04522d59212b1824532a30"
+    },
+    "siconfi/rgf-legislativo-2021-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2021&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-16T04:27:01Z",
+      "bytes": 27170,
+      "sha256": "aaa3f1298b91c997e666e6ce0e72100bb04aa582092d02da232d372deb2d326f"
+    },
+    "siconfi/rgf-legislativo-2021-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2021&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-16T04:27:05Z",
+      "bytes": 27168,
+      "sha256": "f47ad3b82296427d1d0afc2e3054282d8f371d66ce56a9d927abee42e700967f"
+    },
+    "siconfi/rgf-legislativo-2022-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2022&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-16T04:27:08Z",
+      "bytes": 27173,
+      "sha256": "9a6b9f376695104b918116bad12869f856296623a5cb2801675228dfb74da5aa"
+    },
+    "siconfi/rgf-legislativo-2022-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2022&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-16T04:27:11Z",
+      "bytes": 27173,
+      "sha256": "0bada5530d177fbda711f3b9681d36bc56327356ff6cde671e27367aba69fc12"
+    },
+    "siconfi/rgf-legislativo-2022-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2022&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-16T04:27:14Z",
+      "bytes": 27172,
+      "sha256": "fa6e85f3e05fe3f2178023dde80ed94d1cb7b7b599c263f2bf937be6e5a3c812"
+    },
+    "siconfi/rgf-legislativo-2023-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2023&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-16T04:27:17Z",
+      "bytes": 27501,
+      "sha256": "ba994fe9c74aa62ad19c8ebc0d43dd7c1dd5f56b673bfaa34cd5ac3890538b50"
+    },
+    "siconfi/rgf-legislativo-2023-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2023&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-16T04:27:20Z",
+      "bytes": 27172,
+      "sha256": "9ed9edacab831d7c958ce0b908d188b4bba715ddf519b86c9f2651285f3d32c7"
+    },
+    "siconfi/rgf-legislativo-2023-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2023&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-16T04:27:23Z",
+      "bytes": 28188,
+      "sha256": "ca905331fe22d0bfbdaff91ce890f55d008a388be14eaa0afa5143b3c607fe90"
+    },
+    "siconfi/rgf-legislativo-2024-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2024&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-16T04:27:26Z",
+      "bytes": 31319,
+      "sha256": "17e732d97bb4a4052b5be50638a4d01857859b018f83a3e63a98a33e3e257500"
+    },
+    "siconfi/rgf-legislativo-2024-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2024&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-16T04:27:29Z",
+      "bytes": 32902,
+      "sha256": "440af4fe013634daa734e39163ecd6ba86f703713ca99a3cb38715570c0bb30c"
+    },
+    "siconfi/rgf-legislativo-2024-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2024&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-16T04:27:31Z",
+      "bytes": 35258,
+      "sha256": "ee640b3f3cecec435eed693e073474fd87b7e6600a45891393c11a3d7b415dbf"
+    },
+    "siconfi/rgf-legislativo-2025-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-16T04:27:34Z",
+      "bytes": 37946,
+      "sha256": "a77b76463ec9962c3131b54be5997a03b2d72f9e37e4599116bd6c4ec0ab142e"
+    },
+    "siconfi/rgf-legislativo-2025-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-16T04:27:36Z",
+      "bytes": 39524,
+      "sha256": "cf39dcc8f645bf7696959de6130cabaeaed811150a9ef3a29afb84105cd35a47"
+    },
+    "siconfi/rgf-legislativo-2025-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-16T04:27:37Z",
+      "bytes": 40331,
+      "sha256": "31dc86633e9a1061ece971d60788816c760bdec169027aa32080c7168a49ade8"
+    },
+    "siconfi/rgf-legislativo-2026-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-16T04:27:38Z",
+      "bytes": 41400,
+      "sha256": "89b497f0e9fbdaccc3f6ac955caed4f82c7ea97f62a1a4eb55e7077f982745fd"
+    },
+    "siconfi/rgf-legislativo-2026-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
+      "baixado_em": "2026-12-16T04:27:39Z",
+      "bytes": 39044,
+      "sha256": "4b020e96f4d14bf4a8e1514cf8d7246d422f85235c35860eba0df57d88aa948b"
+    },
+    "tce_pb/licitacoes-2021.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2021.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
+      "baixado_em": "2026-12-16T04:11:48Z",
+      "bytes": 108506,
+      "sha256": "84aa12c888fe770944f27edadfb278c930ecdb27ca014392c8442f52b3756e91"
+    },
+    "tce_pb/licitacoes-2022.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2022.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
+      "baixado_em": "2026-12-16T04:14:04Z",
+      "bytes": 151774,
+      "sha256": "dc6969f6cc3af80a69a4c80c9e20ebe4211f1b15ebb59d4cd72c4d74186a7dd6"
+    },
+    "tce_pb/licitacoes-2023.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2023.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
+      "baixado_em": "2026-12-16T04:16:24Z",
+      "bytes": 166603,
+      "sha256": "dcd32712893f062023e7fa0c37deef2f2dbfe02a6dbd233175bda74b98f4bcb4"
+    },
+    "tce_pb/licitacoes-2024.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2024.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
+      "baixado_em": "2026-12-16T04:16:27Z",
+      "bytes": 190388,
+      "sha256": "ef71799bff8c1f97e630a077546d99d3346550e413e5581d80b7cd80c6cc204b"
+    },
+    "tce_pb/licitacoes-2025.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2025.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
+      "baixado_em": "2026-12-16T04:18:43Z",
+      "bytes": 162163,
+      "sha256": "5e99b540984c688166d017c634129820cf8aea23ea31adbad49817c422ef4379"
+    },
+    "tce_pb/licitacoes-2026.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2026.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
+      "baixado_em": "2026-12-16T04:18:46Z",
+      "bytes": 158131,
+      "sha256": "cfdc42c3efc3199b48809a2df9dda6e8aa570afa9b99d84c7019357a2ac2f2e8"
+    },
+    "tce_pb/servidores-2021.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2021.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-16T04:21:08Z",
+      "bytes": 15158623,
+      "sha256": "2c779dbd7907d9272085876c21533310d183369e59e9a254df14c15bc9ed7f29"
+    },
+    "tce_pb/servidores-2022.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2022.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-16T04:23:34Z",
+      "bytes": 14729493,
+      "sha256": "0b3155a5e271d823f7eb2fb023462cabd10e67a8a383092c648f79be6ed55e86"
+    },
+    "tce_pb/servidores-2023.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2023.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-16T04:23:43Z",
+      "bytes": 14725466,
+      "sha256": "05acc67cead615cda7cab967a5f9eb11693013496c60b4fc419282dd38cd0cc4"
+    },
+    "tce_pb/servidores-2024.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2024.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-16T04:26:07Z",
+      "bytes": 13959366,
+      "sha256": "c64eada55fd21fefd33de129ce072f3824d3743a941525789f7f33369a7b704d"
+    },
+    "tce_pb/servidores-2025.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2025.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-16T04:26:15Z",
+      "bytes": 12276875,
+      "sha256": "9851df8b84a0fe06f94d3a01b4a36afdc527a94bc6d7caf3a0922ad568a6af31"
+    },
+    "tce_pb/servidores-2026.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2026.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-16T04:26:40Z",
+      "bytes": 11621070,
+      "sha256": "b2c64030b24dce09006aae60e0d7aa6e6e28e94a14be5d3d09cfe8660a88259c"
     }
   }
 }

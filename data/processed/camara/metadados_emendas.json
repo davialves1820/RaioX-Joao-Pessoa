@@ -1,17 +1,17 @@
 {
-  "gerado_em": "2026-12-15T04:38:32Z",
+  "gerado_em": "2026-12-16T04:28:51Z",
   "emendas": 401,
   "com_texto_lido": 401,
   "com_valor": 383,
   "valor_mal_digitado": 2,
   "com_cnpj": 161,
-  "com_empenho": 160,
-  "empenhado": 18860940.73,
+  "com_empenho": 164,
+  "empenhado": 18991852.48,
   "pago": 13260390.61,
   "conferencia": {
-    "CNPJ confere": 68,
-    "Nome confere": 61,
-    "A conferir": 35,
+    "CNPJ confere": 69,
+    "Nome confere": 63,
+    "A conferir": 36,
     "CNPJ diferente": 11,
     "Mesma entidade (matriz/filial)": 4
   },
@@ -19,7 +19,7 @@
     2026,
     2027
   ],
-  "ultima_data_de_empenho": "2026-12-10",
+  "ultima_data_de_empenho": "2026-12-11",
   "regras": {
     "valor": "campo 'Valor acrescido' do formulário original; vazio se não encontrado",
     "ligacao": "número e ano da emenda citados no histórico do empenho (todas as citações)",
@@ -36,7 +36,7 @@
     "camara_sapl/emendas.json": {
       "url": "https://sapl.joaopessoa.pb.leg.br/api/materia/materialegislativa/?tipo=65|66&ano=AAAA",
       "fonte": "Câmara Municipal de João Pessoa - SAPL (API de dados abertos)",
-      "baixado_em": "2026-12-15T03:59:02Z",
+      "baixado_em": "2026-12-16T03:20:19Z",
       "bytes": 448003,
       "sha256": "84d90479e451e3e5eccd37acdb63940acc5e861cab7c527600fdfd1024fe0e0d"
     },
@@ -2850,9 +2850,9 @@
     "tce_pb/despesas-2026.zip": {
       "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2026.zip",
       "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-      "baixado_em": "2026-12-15T04:37:16Z",
-      "bytes": 3750297,
-      "sha256": "81798e20a5200c817a659f8e8d82ed6fabd55e4a2de4877ba585237a06d930c5"
+      "baixado_em": "2026-12-16T04:11:46Z",
+      "bytes": 3770392,
+      "sha256": "8b232a89f3b0c179c6ac1bd40184306aba8544a056ab802ae526b790564613fb"
     }
   }
 }
