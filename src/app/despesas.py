@@ -108,7 +108,7 @@ def _pct_curto(p: float) -> str:
     return "menos de 1%" if 0 < p < 0.5 else d.fmt_pct(p)
 
 
-def _barras(rotulos: list[str], valores, pcts, hover: list[str] | None = None) -> go.Figure:
+def _barras(rotulos: list[str], valores, pcts, hover: list[str] | None = None, resto_claro: bool = True) -> go.Figure:
     """Barras horizontais, da maior para a menor, com valor e % escritos ao lado. A barra do resto somado
     ("Outros…", "Outras…") fica num tom mais claro. Rótulos longos quebram em linhas (mais curtas no
     celular, onde o rótulo espremia as barras)."""
@@ -119,7 +119,8 @@ def _barras(rotulos: list[str], valores, pcts, hover: list[str] | None = None) -
     linhas = max(r.count("<br>") + 1 for r in rotulos) if rotulos else 1
     fig = go.Figure(go.Bar(
         x=[v / 1e6 for v in valores], y=rotulos, orientation="h",
-        marker=dict(color=[T["azul_claro"] if r.startswith(("Outros ", "Outras ")) else T["azul"] for r in rotulos],
+        marker=dict(color=[T["azul_claro"] if resto_claro and r.startswith(("Outros ", "Outras ")) else T["azul"]
+                           for r in rotulos],
                     cornerradius=4),
         text=[f"{d.fmt_reais(v)} · {_pct_curto(p)}" for v, p in zip(valores, pcts)], textposition="outside",
         textfont=dict(color=T["tinta"], size=11 if celular else 12), cliponaxis=False,
@@ -609,6 +610,139 @@ def aba_mapa(dados, geo, corrigido, meta):
     )
 
 
+def _nota_receitas(ano: int, rmeta: dict) -> str:
+    s = d.status_ano(ano, rmeta)
+    if s == "incompleto":
+        return f"⚠️ {ano}: {rmeta['anos_incompletos'][str(ano)]}."
+    if s == "parcial":
+        a, m = rmeta["ultimo_mes"].split("-")
+        return f"⏳ {ano} está em andamento: receitas até {m}/{a}."
+    return ""
+
+
+def aba_receitas(dados, corrigido, meta, sem_intra):
+    T = tema.atual()
+    _pergunta(
+        "De onde vem o dinheiro?",
+        "Receitas arrecadadas pela Prefeitura e pelos demais órgãos municipais: impostos do próprio município, "
+        "transferências da União e do Estado, empréstimos e outras receitas.",
+    )
+    if "receitas" not in dados:
+        st.info("As receitas ainda não foram processadas (python -m src.process.receitas).")
+        return
+    rmeta = dados["receitas_meta"]
+    col = "valor_corrigido" if corrigido else "valor"
+    rec = d.receitas_filtradas(dados["receitas"], sem_intra)
+    st.caption(
+        "Valem aqui as opções de inflação e de repasses internos (com ela ligada, ficam de fora as receitas "
+        "intraorçamentárias, como a contribuição patronal da Prefeitura ao IPM). As opções de valor mostrado "
+        "e de poder são só das despesas: aqui entram todos os órgãos."
+    )
+    serie = d.receitas_por_ano(rec, col).set_index("ano")
+    anos = list(serie.index)
+    ano = st.columns([1, 4])[0].selectbox("Ano", anos[::-1], index=1 if len(anos) > 1 else 0, key="dr_ano")
+    if nota := _nota_receitas(ano, rmeta):
+        st.warning(nota)
+    linha = serie.loc[ano]
+    per_cap = d.por_habitante(serie["liquida"], dados["populacao"])
+    frase = (f"Em {ano}, a receita líquida dos órgãos municipais foi de **{d.fmt_reais(linha['liquida'])}**")
+    if pd.notna(per_cap[ano]):
+        frase += f" ({d.fmt_reais_inteiro(round(per_cap[ano])).replace(',00', '')} por habitante)"
+    frase += (f". Sem contar os empréstimos, **{d.fmt_pct(linha['pct_transferencias'])}** vieram de transferências "
+              f"da União e do Estado e **{d.fmt_pct(linha['pct_proprios'])}** de impostos e taxas do próprio município.")
+    st.info(_md(frase + f" Valores {_rotulo_valor(corrigido, meta)}."), icon="💡")
+    k1, k2, k3 = st.columns(3)
+    k1.metric(f"Receita líquida em {ano}", d.fmt_reais(linha["liquida"]),
+              help="Receitas menos as deduções (sobretudo a parte que vai para o FUNDEB). É o número que o "
+                   "município declara ao Tesouro.")
+    k2.metric("Deduções", d.fmt_reais(linha["deducoes"]),
+              help="Parte da receita que não fica com o município: a contribuição ao FUNDEB, que volta como "
+                   "transferência do fundo, e outras deduções.")
+    k3.metric("Empréstimos (operações de crédito)", d.fmt_reais(linha["Operações de crédito"]),
+              help="Dinheiro de empréstimos e financiamentos. Entra no caixa, mas não é arrecadação: "
+                   "será pago depois, com juros.")
+
+    c1, c2 = st.columns(2, gap="large")
+    with c1:
+        st.subheader("Por grupo")
+        st.caption(_md(f"Receita de {ano} antes das deduções. Valores {_rotulo_valor(corrigido, meta)}."))
+        g = pd.DataFrame({"rotulo": d.GRUPOS_RECEITA, "valor": [linha[x] for x in d.GRUPOS_RECEITA]})
+        g = g[g["valor"] > 0]
+        g["pct"] = 100 * g["valor"] / g["valor"].sum()
+        st.plotly_chart(_barras(list(g["rotulo"]), g["valor"], g["pct"], resto_claro=False), config={"displayModeBar": False},
+                        key="dr_grupos")
+    with c2:
+        st.subheader("Principais fontes")
+        st.caption(_md(f"Receita de {ano} antes das deduções, por item."))
+        itens = d.receitas_do_ano(rec, ano, col)
+        itens["rotulo"] = itens["item"]
+        itens["hover"] = itens["item"] + " (" + itens["grupo"] + ")"
+        itens = _primeiros(itens, 10, "Outras {n} fontes")
+        st.plotly_chart(_barras(list(itens["rotulo"]), itens["valor"], itens["pct"], list(itens["hover"])),
+                        config={"displayModeBar": False}, key="dr_itens")
+
+    st.subheader("Dependência de transferências, ano a ano")
+    st.caption("Parte da receita (sem empréstimos e antes das deduções) que vem de transferências e de impostos "
+               "e taxas próprios. Só anos completos; 2016 fica de fora (dados incompletos).")
+    # anos fora (2016, ano em andamento) ficam vazios, para a linha não ligar 2015 a 2017
+    comp = serie.where(pd.Series([d.status_ano(a, rmeta) is None for a in serie.index], index=serie.index), axis=0)
+    comp = comp[comp.index != rmeta["ano_parcial"]]
+    fig = go.Figure()
+    for coluna_, nome, cor in [("pct_transferencias", "Transferências", T["azul"]),
+                               ("pct_proprios", "Impostos e taxas próprios", T["verde"])]:
+        fig.add_trace(go.Scatter(
+            x=list(comp.index), y=comp[coluna_], mode="lines+markers", name=nome, connectgaps=False,
+            line=dict(color=cor, width=2), marker=dict(size=7, color=cor),
+            hovertext=[f"<b>{a}</b><br>{nome}: {d.fmt_pct(v, 1)}" if pd.notna(v) else "" for a, v in comp[coluna_].items()],
+            hovertemplate="%{hovertext}<extra></extra>",
+        ))
+    fig = _layout(fig, eixo_y="% da receita")
+    fig.update_layout(showlegend=True, legend=dict(orientation="h", y=1.12, x=0, font=dict(color=T["tinta"])),
+                      yaxis=dict(range=[0, 100]))
+    st.plotly_chart(fig, config={"displayModeBar": False}, key="dr_dependencia")
+
+    with st.expander("Tabela por ano"):
+        t = serie.reset_index()
+        st.dataframe(
+            pd.DataFrame({
+                "Ano": t["ano"].astype(str),
+                "Impostos e taxas próprios": t["Impostos e taxas próprios"],
+                "Transferências": t["Transferências"],
+                "Outras receitas": t["Outras receitas"],
+                "Empréstimos": t["Operações de crédito"],
+                "Deduções": t["deducoes"],
+                "Receita líquida": t["liquida"],
+                "Situação": [d.status_ano(a, rmeta) or "" for a in t["ano"]],
+            }).iloc[::-1].pipe(dados_bairros.tabela_br, reais=["Impostos e taxas próprios", "Transferências",
+                                                                "Outras receitas", "Empréstimos", "Deduções",
+                                                                "Receita líquida"]),
+            hide_index=True, width="stretch",
+        )
+    with st.expander("Conferência com o Tesouro e arquivos de origem"):
+        st.markdown(
+            "Receita líquida anual do TCE-PB frente à declarada ao Tesouro (SICONFI, DCA Anexo I-C), com todos os "
+            "órgãos e as receitas intraorçamentárias. O Tesouro tem essa declaração de 2014 em diante."
+        )
+        v = dados["receitas_validacao"].dropna(subset=["siconfi_liquida"]).copy()
+        exc = {int(k): x for k, x in rmeta["excecoes_siconfi"].items()}
+        tol = d.fmt_pct(rmeta["tolerancia_siconfi_pct"], 1)
+        st.dataframe(
+            pd.DataFrame({
+                "Ano": v["ano"].astype(str).values,
+                "TCE-PB": v["tce_liquida"].values,
+                "SICONFI": v["siconfi_liquida"].values,
+                "Diferença": v["diferenca_pct"].values,
+                "Situação": [exc.get(a, f"dentro da tolerância de {tol}") for a in v["ano"]],
+            }).pipe(dados_bairros.tabela_br, reais=["TCE-PB", "SICONFI"], pct_sinal={"Diferença": 2}),
+            hide_index=True, width="stretch",
+        )
+        st.dataframe(pd.DataFrame([{"arquivo": k, "baixado em (UTC)": x["baixado_em"], "url": x["url"]}
+                                   for k, x in rmeta["arquivos_brutos"].items()]),
+                     hide_index=True, width="stretch")
+        st.caption(f"Receitas processadas em {rmeta['gerado_em']} (UTC). Regras e limitações em "
+                   f"[docs/receitas.md]({tema.REPOSITORIO}/blob/main/docs/receitas.md).")
+
+
 def aba_sobre(dados, meta):
     st.markdown(
         f"""
@@ -685,7 +819,7 @@ def main() -> None:
     df = d.filtrar(dados["cubo"], poder, sem_intra)
 
     abas = st.tabs(["Visão geral", "Por área", "Por órgão", "Fornecedores", "Licitação", "Mapa (experimental)",
-                    "Sobre os dados"])
+                    "De onde vem o dinheiro", "Sobre os dados"])
     with abas[0]:
         aba_visao_geral(df, dados, col, corrigido, meta, metrica)
     with abas[1]:
@@ -699,4 +833,6 @@ def main() -> None:
     with abas[5]:
         aba_mapa(dados, geo, corrigido, meta)
     with abas[6]:
+        aba_receitas(dados, corrigido, meta, sem_intra)
+    with abas[7]:
         aba_sobre(dados, meta)
