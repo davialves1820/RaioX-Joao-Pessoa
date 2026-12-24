@@ -6439,6 +6439,125 @@
     "bytes": 12085134,
     "sha256": "27c5c772e0a160e5bca23614ffda51f85485f01781b3fb2e540b629529c54646"
   },
+  "siconfi/dca-anexo-I-C-2009.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2009&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)",
+    "baixado_em": "2026-12-23T21:07:07Z",
+    "bytes": 539,
+    "sha256": "356c97fb50369222f463a735368b5b5448299ee86afdf47313179504546d1528"
+  },
+  "siconfi/dca-anexo-I-C-2010.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2010&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)",
+    "baixado_em": "2026-12-23T21:07:08Z",
+    "bytes": 539,
+    "sha256": "30159d595a1f4793ae5f2a4a8cd48a6f1771cc011aa9fdfcaabdff49f368f814"
+  },
+  "siconfi/dca-anexo-I-C-2011.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2011&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)",
+    "baixado_em": "2026-12-23T21:07:08Z",
+    "bytes": 539,
+    "sha256": "280f26a78885ff382c90b79fea4e4cf26e80ad65d0a00d50445459a8dbc3aa49"
+  },
+  "siconfi/dca-anexo-I-C-2012.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2012&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)",
+    "baixado_em": "2026-12-23T21:07:09Z",
+    "bytes": 539,
+    "sha256": "b3dbe6781e7f8f0ea8ed4d27342346907e7ddde266c2b393ba922f9cf4bf22a8"
+  },
+  "siconfi/dca-anexo-I-C-2013.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2013&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)",
+    "baixado_em": "2026-12-23T21:07:09Z",
+    "bytes": 539,
+    "sha256": "471275403dd49ef1812616645be20fbced4b9ce6d7f6a5e848e904bbb2fcf476"
+  },
+  "siconfi/dca-anexo-I-C-2014.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2014&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)",
+    "baixado_em": "2026-12-23T21:07:10Z",
+    "bytes": 33996,
+    "sha256": "f946f1b2b030356b98c9fed6266fab26cb554eda0ac9a30969255a9cb291f037"
+  },
+  "siconfi/dca-anexo-I-C-2015.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2015&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)",
+    "baixado_em": "2026-12-23T21:07:11Z",
+    "bytes": 44245,
+    "sha256": "b1cc9ac6434b4d8d543f6cc1c4b2f01b87b1721652f2185974062eacfbc28c35"
+  },
+  "siconfi/dca-anexo-I-C-2016.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2016&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)",
+    "baixado_em": "2026-12-23T21:07:13Z",
+    "bytes": 43077,
+    "sha256": "6de435f1f52f5a234810996bf67da040f0163ffea1ad67a72d6a62f4192e1833"
+  },
+  "siconfi/dca-anexo-I-C-2017.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2017&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)",
+    "baixado_em": "2026-12-23T21:07:14Z",
+    "bytes": 43799,
+    "sha256": "5acb5c7de1a1a6ece96bc5b5ffae5544e8a753e8e40973d07171f3f337803136"
+  },
+  "siconfi/dca-anexo-I-C-2018.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2018&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)",
+    "baixado_em": "2026-12-23T21:07:15Z",
+    "bytes": 47941,
+    "sha256": "acd8ef158b6ed11a393f4124b01588a5dcf7850bfcce5b706e2d6c854372ffef"
+  },
+  "siconfi/dca-anexo-I-C-2019.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2019&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)",
+    "baixado_em": "2026-12-23T21:07:16Z",
+    "bytes": 55879,
+    "sha256": "2632136e739cf987ac55c937854dc8ad23e67c695f9913b133c67b41c4b9787f"
+  },
+  "siconfi/dca-anexo-I-C-2020.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2020&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)",
+    "baixado_em": "2026-12-23T21:07:17Z",
+    "bytes": 50123,
+    "sha256": "96ecda3cd84cad057949d094c2a2c2188f2a3b2003df646c2033d86b44b4b38a"
+  },
+  "siconfi/dca-anexo-I-C-2021.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2021&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)",
+    "baixado_em": "2026-12-23T21:07:18Z",
+    "bytes": 52456,
+    "sha256": "fb091dd761ade1d44d7860bc92cbfd7e9d1419757a1c1f0f61baec5811a25cff"
+  },
+  "siconfi/dca-anexo-I-C-2022.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2022&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)",
+    "baixado_em": "2026-12-23T21:07:20Z",
+    "bytes": 58263,
+    "sha256": "d31339f4e8c6cdc835a4987e4acbd2535bd724afb134ed6bf30a52fd555ec8b2"
+  },
+  "siconfi/dca-anexo-I-C-2023.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2023&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)",
+    "baixado_em": "2026-12-23T21:07:21Z",
+    "bytes": 64984,
+    "sha256": "0b87132d88507cd447d6fee6728db47e6d4145a40d776d308f364ab62a29e287"
+  },
+  "siconfi/dca-anexo-I-C-2024.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2024&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)",
+    "baixado_em": "2026-12-23T21:07:22Z",
+    "bytes": 67787,
+    "sha256": "fed6409fdd5f8fc375a7d63733948a9074c4a4a53d6bc2f13f6be98dad55fac4"
+  },
+  "siconfi/dca-anexo-I-C-2025.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2025&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)",
+    "baixado_em": "2026-12-23T21:07:23Z",
+    "bytes": 65141,
+    "sha256": "5a44ad3f85d64be82c85a86d30c05e57ae0af257a9401732ecd13cfa38a6062c"
+  },
   "siconfi/dca-anexo-I-D-2009.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2009&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
@@ -6851,6 +6970,132 @@
     "baixado_em": "2026-12-16T03:58:47Z",
     "bytes": 27469,
     "sha256": "174e4cbbf0ab95e42581639a8fbc1f9a8a296112747670bef38826d30b41ce42"
+  },
+  "tce_pb/receitas-2009.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/receitas/receitas-2009.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Receitas por município",
+    "baixado_em": "2026-12-23T21:06:50Z",
+    "bytes": 12764,
+    "sha256": "52480bd4d1fb0c4845feab1c0906a861703a067577e513d1b3aca57202176a86"
+  },
+  "tce_pb/receitas-2010.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/receitas/receitas-2010.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Receitas por município",
+    "baixado_em": "2026-12-23T21:06:52Z",
+    "bytes": 12499,
+    "sha256": "ac87ffbaee41019d5028018506b92e33e7c31d628740a8d6dbf0ff9fda1c0120"
+  },
+  "tce_pb/receitas-2011.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/receitas/receitas-2011.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Receitas por município",
+    "baixado_em": "2026-12-23T21:06:53Z",
+    "bytes": 12971,
+    "sha256": "ffabcaa24ec2efbdc563f8bada331c986c57b2ae728a4c37625f560e6cd98294"
+  },
+  "tce_pb/receitas-2012.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/receitas/receitas-2012.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Receitas por município",
+    "baixado_em": "2026-12-23T21:06:54Z",
+    "bytes": 12987,
+    "sha256": "ac197b9621d8534525ffdbb38e9ca82988c53067e5e25d0be2c0cdf49b08eb58"
+  },
+  "tce_pb/receitas-2013.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/receitas/receitas-2013.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Receitas por município",
+    "baixado_em": "2026-12-23T21:06:56Z",
+    "bytes": 13369,
+    "sha256": "1c87272e90bb6f2d65032996cb89aac5cfe0a915739ad2300c4d966e89b1dfce"
+  },
+  "tce_pb/receitas-2014.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/receitas/receitas-2014.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Receitas por município",
+    "baixado_em": "2026-12-23T21:06:57Z",
+    "bytes": 13243,
+    "sha256": "673b900c261c1b1c76df748ec44e1fb7a9e99aa9ea6f8276490d22bbb6c52e18"
+  },
+  "tce_pb/receitas-2015.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/receitas/receitas-2015.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Receitas por município",
+    "baixado_em": "2026-12-23T21:06:58Z",
+    "bytes": 13920,
+    "sha256": "4cff5d03de6bbfc9199b316e10a037dce4316f4d6c3f7e383d8bf7b40c8a394c"
+  },
+  "tce_pb/receitas-2016.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/receitas/receitas-2016.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Receitas por município",
+    "baixado_em": "2026-12-23T21:06:58Z",
+    "bytes": 6581,
+    "sha256": "df7e621fe463eae242fa4f6399e9b2de179897acbeab2f22695d79e953e437b9"
+  },
+  "tce_pb/receitas-2017.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/receitas/receitas-2017.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Receitas por município",
+    "baixado_em": "2026-12-23T21:06:59Z",
+    "bytes": 14650,
+    "sha256": "6d668524ca8ac7b4b88904bad4889b8bb4f7faffff74026ba22737861060df85"
+  },
+  "tce_pb/receitas-2018.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/receitas/receitas-2018.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Receitas por município",
+    "baixado_em": "2026-12-23T21:07:00Z",
+    "bytes": 14984,
+    "sha256": "24d0c74402d724ffa331c35e91d595564953311efcc565f21b8c93529eb9b10a"
+  },
+  "tce_pb/receitas-2019.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/receitas/receitas-2019.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Receitas por município",
+    "baixado_em": "2026-12-23T21:07:01Z",
+    "bytes": 14908,
+    "sha256": "d9ae1ea924d9c21bf2e77d76576a0826956c22f43eae18478ac5563a52af78ab"
+  },
+  "tce_pb/receitas-2020.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/receitas/receitas-2020.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Receitas por município",
+    "baixado_em": "2026-12-23T21:07:02Z",
+    "bytes": 14699,
+    "sha256": "ce26414c1e37c9f3cb57b7665a5614310cff2dbc00b9b4375e1497e73991595d"
+  },
+  "tce_pb/receitas-2021.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/receitas/receitas-2021.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Receitas por município",
+    "baixado_em": "2026-12-23T21:07:03Z",
+    "bytes": 18224,
+    "sha256": "d637008591c3931851f7691a28bd0491ace5d950d4767cd6af2a9070a2b00476"
+  },
+  "tce_pb/receitas-2022.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/receitas/receitas-2022.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Receitas por município",
+    "baixado_em": "2026-12-23T21:07:03Z",
+    "bytes": 20399,
+    "sha256": "c1eafaf589b849e89c639d03c82e6e134929078eea46edb15a4af720180ae88e"
+  },
+  "tce_pb/receitas-2023.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/receitas/receitas-2023.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Receitas por município",
+    "baixado_em": "2026-12-23T21:07:04Z",
+    "bytes": 23163,
+    "sha256": "be43bfadf14ef9eca2f81a79d000ac281b8e71c60705fba6393ae542ede5869a"
+  },
+  "tce_pb/receitas-2024.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/receitas/receitas-2024.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Receitas por município",
+    "baixado_em": "2026-12-23T21:07:05Z",
+    "bytes": 23881,
+    "sha256": "9c3b8353653102bbe81c57e580c7aae58d28d46758fd1a0980f3f7b256ec395e"
+  },
+  "tce_pb/receitas-2025.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/receitas/receitas-2025.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Receitas por município",
+    "baixado_em": "2026-12-23T21:07:06Z",
+    "bytes": 28508,
+    "sha256": "18a286ccf5f24ee3fcf7a5b6dd746943c418602cbe6779428734dec1ae609d15"
+  },
+  "tce_pb/receitas-2026.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/receitas/receitas-2026.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Receitas por município",
+    "baixado_em": "2026-12-23T21:07:06Z",
+    "bytes": 29367,
+    "sha256": "2cd6a97d0cbc3707284f8b4939d6a0df28bfe18f85e47ed95406fd71f1876cae"
   },
   "tce_pb/servidores-2021.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2021.zip",

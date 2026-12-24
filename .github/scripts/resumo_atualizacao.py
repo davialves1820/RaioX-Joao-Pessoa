@@ -71,6 +71,8 @@ def main(modo: str = "camara") -> None:
         a, d = _meta("metadados.json", DESPESAS)
         print(f"Despesas (página \"Para onde vai o dinheiro\"): empenhos até {a.get('ultima_data_de_empenho', '?')} → "
               f"até {d.get('ultima_data_de_empenho')}; IPCA até {d.get('ipca', {}).get('mes_referencia')}.")
+        a, d = _meta("metadados.json", Path("data/processed/receitas"))
+        print(f"Receitas (página \"De onde vem o dinheiro\"): até {a.get('ultimo_mes', '?')} → até {d.get('ultimo_mes')}.")
     else:
         print(f"Folha, despesas por órgão e RGF não são atualizados nesta rodada (folha até "
               f"{d.get('ultimo_mes_folha')}); a rodada mensal (dia 15) atualiza.")

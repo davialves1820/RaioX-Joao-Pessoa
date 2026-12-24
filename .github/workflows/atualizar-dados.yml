@@ -149,7 +149,9 @@ jobs:
 
       - name: Processar (despesas)
         if: env.MODO == 'completo' && steps.coleta.outputs.completa == 'sim'
-        run: python -m src.process.despesas
+        run: |
+          python -m src.process.despesas
+          python -m src.process.receitas
       - name: Processar (Câmara)
         if: steps.coleta.outputs.completa == 'sim'
         run: |

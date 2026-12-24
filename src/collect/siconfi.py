@@ -2,6 +2,8 @@
 
 - DCA Anexo I-D (despesa por natureza): o total de despesa que o município declara ao Tesouro na
   Declaração de Contas Anuais. Usado só para conferir os totais anuais calculados a partir do TCE-PB.
+- DCA Anexo I-C (receita por natureza): o mesmo para as receitas (conferência da página "De onde vem
+  o dinheiro"). O Tesouro tem essa declaração de 2014 em diante.
 - RGF Anexo 01 do Poder Legislativo (Câmara Municipal): despesa com pessoal frente à Receita
   Corrente Líquida e aos limites da Lei de Responsabilidade Fiscal, por quadrimestre, de
   ANO_INICIAL_CAMARA em diante. Só quadrimestres encerrados há mais de 30 dias (prazo de publicação).
@@ -20,6 +22,7 @@ from src.config import ANO_INICIAL_CAMARA, ANO_INICIAL_DESPESAS, COD_MUNICIPIO
 
 API = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca"
 FONTE = "Tesouro Nacional - SICONFI - DCA Anexo I-D"
+FONTE_RECEITAS = "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)"
 API_RGF = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf"
 FONTE_RGF = "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo"
 # Último mês de cada quadrimestre
@@ -38,6 +41,12 @@ def main(force: bool = False) -> None:
             f"{API}?an_exercicio={ano}&no_anexo=DCA-Anexo%20I-D&id_ente={COD_MUNICIPIO}",
             Path(f"siconfi/dca-anexo-I-D-{ano}.json"),
             fonte=FONTE,
+            force=force,
+        )
+        download(
+            f"{API}?an_exercicio={ano}&no_anexo=DCA-Anexo%20I-C&id_ente={COD_MUNICIPIO}",
+            Path(f"siconfi/dca-anexo-I-C-{ano}.json"),
+            fonte=FONTE_RECEITAS,
             force=force,
         )
     hoje = date.today()
