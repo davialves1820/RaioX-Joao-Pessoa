@@ -152,6 +152,7 @@ jobs:
         run: |
           python -m src.process.despesas
           python -m src.process.receitas
+          python -m src.process.contas
       - name: Processar (Câmara)
         if: steps.coleta.outputs.completa == 'sim'
         run: |
