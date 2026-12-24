@@ -5,6 +5,19 @@
 Índices da Lei de Responsabilidade Fiscal do Poder Executivo de João Pessoa, como o município os declara ao Tesouro
 Nacional. A investigação das fontes está na [issue #56](https://github.com/davialves1820/RaioX-Joao-Pessoa/issues/56).
 
+## No painel
+
+Aba **"Prestação de contas"** da página "Para onde vai o dinheiro":
+
+- despesa com pessoal do ano escolhido, com a situação frente aos limites de alerta, prudencial e máximo;
+- mínimos de saúde, educação e FUNDEB (no ano em andamento, sem situação: o mínimo vale para o ano inteiro);
+- dívida consolidada líquida e resultado primário (com a meta da LDO, de 2023 em diante);
+- despesa com pessoal quadrimestre a quadrimestre, com as linhas dos limites;
+- tabela por ano, limitações, base legal e arquivos de origem.
+
+A situação ("Dentro do limite", "Acima do mínimo"...) compara o valor declarado com o número da lei. Não é juízo
+de regularidade: quem analisa as contas é o TCE-PB.
+
 ## Fontes
 
 API do SICONFI (`apidatalake.tesouro.gov.br/ords/siconfi/tt`), de 2015 em diante (a API não tem RREO nem RGF de

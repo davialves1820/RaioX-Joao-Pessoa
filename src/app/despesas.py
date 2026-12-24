@@ -743,6 +743,197 @@ def aba_receitas(dados, corrigido, meta, sem_intra):
                    f"[docs/receitas.md]({tema.REPOSITORIO}/blob/main/docs/receitas.md).")
 
 
+def _barra_limite(pct: float, alerta: float, prudencial: float, maximo: float, T: dict) -> str:
+    """Barra do % de pessoal até o limite máximo, com as marcas de alerta e prudencial."""
+    escala = max(maximo, pct) * 1.05
+
+    def pos(x):
+        return 100 * x / escala
+
+    cor = T["verde"] if pct <= alerta else T["vermelho"]
+    marcas = "".join(
+        f"<div style='position:absolute;left:{pos(v):.1f}%;top:-3px;width:2px;height:16px;background:{c}'></div>"
+        for v, c in ((alerta, T["cat"][1]), (prudencial, T["cat"][1]), (maximo, T["tinta"]))
+    )
+    rotulos = (
+        f"<div style='position:relative;height:1.2rem;font-size:.8rem;opacity:.8'>"
+        f"<span style='position:absolute;left:0'>0%</span>"
+        f"<span style='position:absolute;left:{pos(alerta):.1f}%;transform:translateX(-100%);color:{T['cat'][1]}'>"
+        f"Alerta {d.fmt_pct(alerta, 1)}</span>"
+        f"<span style='position:absolute;left:{pos(maximo):.1f}%;transform:translateX(-50%)'>Máx. {d.fmt_pct(maximo)}</span>"
+        f"</div>"
+    )
+    return (f"<div style='position:relative;background:{T['grade']};border-radius:6px;height:10px;margin:.6rem 0 .3rem'>"
+            f"<div style='width:{pos(pct):.1f}%;background:{cor};height:10px;border-radius:6px'></div>"
+            f"{marcas}</div>{rotulos}")
+
+
+def _situacao(texto: str, ok: bool, T: dict) -> str:
+    cor = T["verde"] if ok else T["vermelho"]
+    return (f"<p style='opacity:.7;margin-bottom:.2rem'>Situação</p>"
+            f"<p style='color:{cor};font-weight:600;font-size:1.1rem'>{texto}</p>")
+
+
+def aba_contas(dados):
+    T = tema.atual()
+    _pergunta(
+        "A Prefeitura cumpre os limites e mínimos da lei?",
+        "Índices que o Poder Executivo declara ao Tesouro Nacional (SICONFI) nos relatórios fiscais exigidos pela "
+        "Lei de Responsabilidade Fiscal: o RGF, a cada quadrimestre, e o RREO, a cada bimestre.",
+    )
+    if "contas" not in dados:
+        st.info("A prestação de contas ainda não foi processada (python -m src.process.contas).")
+        return
+    cmeta = dados["contas_meta"]
+    st.caption("Valores **declarados** pelo município, na versão mais recente de cada relatório. Comparar com o "
+               "limite da lei não é juízo de regularidade: o TCE-PB analisa as contas e pode calcular de outra forma. "
+               "As opções do topo da página não se aplicam a esta aba.")
+    with st.expander("O que significa cada índice?"):
+        st.markdown(
+            "- **Receita Corrente Líquida (RCL):** a receita do ano (últimos 12 meses), descontadas as "
+            "transferências obrigatórias. É a base dos limites.\n"
+            "- **Despesa com pessoal:** salários, encargos e aposentadorias do Executivo nos últimos 12 meses, em % "
+            "da RCL. Limite máximo de **54%** (LRF, art. 20, III, b). Acima de 90% do limite (**48,6%**), o Tribunal "
+            "de Contas emite alerta; acima de 95% (**51,3%**, limite prudencial), ficam proibidos novos cargos e "
+            "aumentos (art. 22).\n"
+            "- **Dívida consolidada líquida:** dívidas de longo prazo menos o dinheiro em caixa. Negativa quando o "
+            "caixa é maior que a dívida. Limite de **120% da RCL** (Resolução do Senado 40/2001).\n"
+            "- **Saúde:** parte da receita de impostos aplicada em ações e serviços públicos de saúde. Mínimo de "
+            "**15%** (Lei Complementar 141/2012, art. 7º).\n"
+            "- **Educação:** parte da receita de impostos aplicada na manutenção e no desenvolvimento do ensino. "
+            "Mínimo de **25%** (Constituição, art. 212).\n"
+            "- **FUNDEB na remuneração:** parte do FUNDEB paga aos profissionais da educação. Mínimo de **60%** até "
+            "2020 e **70%** desde 2021 (Lei 14.113/2020, art. 26).\n"
+            "- **Resultado primário:** receitas menos despesas, sem juros da dívida, comparado à meta da Lei de "
+            "Diretrizes Orçamentárias (LDO)."
+        )
+    anual = d.contas_por_ano(dados["contas"]).set_index("ano")
+    anos = list(anual.index)
+    ano = st.columns([1, 4])[0].selectbox("Ano", anos[::-1], index=1 if len(anos) > 1 else 0, key="dc_ano")
+    r = anual.loc[ano]
+    parcial = r["rreo_periodo"] != "6º bimestre" or r["rgf_periodo"] != "3º quadrimestre"
+    if parcial:
+        st.warning(f"⏳ {ano} está em andamento: RGF do {r['rgf_periodo']} e RREO do {r['rreo_periodo']}. Os mínimos "
+                   "de saúde, educação e FUNDEB valem para o ano inteiro; o percentual ainda não é o final.")
+
+    with st.container(border=True):
+        st.markdown(f"**Despesa com pessoal do Executivo** · RGF do {r['rgf_periodo']} de {ano}")
+        sit = d.situacao_pessoal(r["rgf_pessoal_pct"], r["rgf_limite_alerta_pct"], r["rgf_limite_prudencial_pct"],
+                                 r["rgf_limite_maximo_pct"])
+        k = st.columns(3)
+        k[0].metric("Gasto com pessoal (12 meses)", d.fmt_reais(r["rgf_pessoal_valor"]))
+        k[1].metric("% da Receita Corrente Líquida", d.fmt_pct(r["rgf_pessoal_pct"], 2),
+                    help="Até 2016, sobre a RCL; desde 2017, sobre a RCL ajustada, como o próprio relatório.")
+        k[2].markdown(_situacao(sit, sit == "Dentro do limite", T), unsafe_allow_html=True)
+        st.markdown(_barra_limite(r["rgf_pessoal_pct"], r["rgf_limite_alerta_pct"], r["rgf_limite_prudencial_pct"],
+                                  r["rgf_limite_maximo_pct"], T), unsafe_allow_html=True)
+        st.caption(_md(f"Marcas: alerta ({d.fmt_pct(r['rgf_limite_alerta_pct'], 1)}), prudencial "
+                       f"({d.fmt_pct(r['rgf_limite_prudencial_pct'], 1)}) e máximo "
+                       f"({d.fmt_pct(r['rgf_limite_maximo_pct'])}). RCL usada no cálculo: {d.fmt_reais(r['rgf_pessoal_base'])}."))
+
+    st.markdown(f"**Mínimos constitucionais e legais** · RREO do {r['rreo_periodo']} de {ano}")
+    cols = st.columns(3)
+    minimos = [("Saúde", r["rreo_saude_pct"], 15.0), ("Educação", r["rreo_educacao_pct"], 25.0),
+               ("FUNDEB na remuneração", r["rreo_fundeb_pct"], r["rreo_fundeb_minimo_pct"] if pd.notna(
+                   r["rreo_fundeb_minimo_pct"]) else (60.0 if ano <= 2020 else 70.0))]
+    for c, (nome, pct, minimo) in zip(cols, minimos):
+        with c.container(border=True):
+            st.metric(nome, "—" if pd.isna(pct) else d.fmt_pct(pct, 2), help=f"Mínimo: {d.fmt_pct(minimo)}.")
+            sit = d.situacao_minimo(pct, minimo)
+            if parcial and pd.notna(pct):
+                st.caption(f"Mínimo de {d.fmt_pct(minimo)} no ano; ano em andamento.")
+            elif pd.isna(pct):
+                st.caption(f"Mínimo de {d.fmt_pct(minimo)}. Não informado no relatório deste ano.")
+            else:
+                st.markdown(_situacao(f"{sit} de {d.fmt_pct(minimo)}", sit == "Acima do mínimo", T),
+                            unsafe_allow_html=True)
+
+    c1, c2 = st.columns(2)
+    with c1.container(border=True):
+        st.markdown(f"**Dívida consolidada líquida** · RGF do {r['rgf_periodo']}")
+        k = st.columns(2)
+        k[0].metric("Valor", "—" if pd.isna(r["rgf_divida_valor"]) else d.fmt_reais(r["rgf_divida_valor"]))
+        k[1].metric("% da RCL", "—" if pd.isna(r["rgf_divida_pct"]) else d.fmt_pct(r["rgf_divida_pct"], 2).replace("-", "−"),
+                    help="Limite de 120% da RCL (Resolução do Senado 40/2001).")
+        if bool(r["rgf_divida_inconsistente"]):
+            st.warning("Neste relatório, o % publicado não corresponde ao valor dividido pela RCL. O painel mostra "
+                       "os dois como declarados.")
+        elif pd.isna(r["rgf_divida_pct"]):
+            st.caption("O relatório deste ano não traz o % da dívida sobre a RCL.")
+        else:
+            st.caption("Negativa: o dinheiro em caixa é maior que a dívida." if r["rgf_divida_pct"] < 0
+                       else "Limite de 120% da RCL.")
+    with c2.container(border=True):
+        st.markdown(f"**Resultado primário (sem RPPS)** · RREO do {r['rreo_periodo']}")
+        if pd.isna(r["rreo_primario_valor"]):
+            st.caption("Só de 2023 em diante: antes, a metodologia era outra e a série não é comparável.")
+        else:
+            k = st.columns(2)
+            k[0].metric("Apurado", d.fmt_reais(r["rreo_primario_valor"]))
+            k[1].metric("Meta da LDO", "—" if pd.isna(r["rreo_primario_meta"]) else d.fmt_reais(r["rreo_primario_meta"]))
+            if pd.isna(r["rreo_primario_meta"]):
+                st.caption("O relatório deste ano não traz a meta.")
+            elif r["rreo_primario_valor"] < 0:
+                st.caption("Negativo: as despesas primárias (sem juros da dívida) foram maiores que as receitas primárias.")
+            else:
+                st.caption("Positivo: as receitas primárias foram maiores que as despesas primárias (sem juros da dívida).")
+
+    st.subheader("Despesa com pessoal, quadrimestre a quadrimestre")
+    st.caption("% da RCL nos últimos 12 meses, com os limites da LRF.")
+    rgf = dados["contas"][dados["contas"]["relatorio"] == "RGF"].dropna(subset=["pessoal_pct"])
+    rotulo = rgf["ano"].astype(str) + " " + rgf["periodo"].str[0] + "º q."
+    fig = go.Figure(go.Scatter(
+        x=rotulo, y=rgf["pessoal_pct"], mode="lines+markers", line=dict(color=T["azul"], width=2),
+        marker=dict(size=6, color=T["azul"]),
+        hovertext=[f"<b>{a}</b><br>{d.fmt_pct(v, 2)} da RCL" for a, v in zip(rotulo, rgf["pessoal_pct"])],
+        hovertemplate="%{hovertext}<extra></extra>",
+    ))
+    for v, nome, cor in ((54, "máximo 54%", T["vermelho"]), (51.3, "prudencial 51,3%", T["cat"][1]),
+                         (48.6, "alerta 48,6%", T["cat"][1])):
+        fig.add_hline(y=v, line=dict(color=cor, width=1, dash="dot"), annotation_text=nome,
+                      annotation_position="top left", annotation_font=dict(color=cor, size=11))
+    fig = _layout(fig, eixo_y="% da RCL")
+    fig.update_xaxes(tickangle=-45, nticks=12)
+    fig.update_yaxes(range=[40, 62])
+    st.plotly_chart(fig, config={"displayModeBar": False}, key="dc_pessoal")
+
+    with st.expander("Tabela por ano"):
+        t = anual.reset_index()
+        st.dataframe(
+            pd.DataFrame({
+                "Ano": t["ano"].astype(str),
+                "Pessoal (% RCL)": t["rgf_pessoal_pct"],
+                "Dívida (% RCL)": t["rgf_divida_pct"],
+                "Saúde": t["rreo_saude_pct"],
+                "Educação": t["rreo_educacao_pct"],
+                "FUNDEB": t["rreo_fundeb_pct"],
+                "Relatórios": "RGF " + t["rgf_periodo"].str[0] + "º q. · RREO " + t["rreo_periodo"].str[0] + "º bim.",
+            }).iloc[::-1].pipe(dados_bairros.tabela_br, pct={"Pessoal (% RCL)": 2, "Dívida (% RCL)": 2, "Saúde": 2,
+                                                             "Educação": 2, "FUNDEB": 2}),
+            hide_index=True, width="stretch",
+        )
+    with st.expander("Limitações, base legal e arquivos de origem"):
+        obs = cmeta["observacoes"]
+        st.markdown(
+            f"- **Valores:** {obs['valores']}.\n"
+            f"- **Base do % de pessoal:** {obs['pessoal_base']}.\n"
+            f"- **Dívida:** {obs['divida_2017_2018']}. Em alguns relatórios o % publicado não corresponde ao valor "
+            "dividido pela RCL (sinal trocado ou % de outra versão); o painel avisa quando o ano escolhido é um deles.\n"
+            f"- **FUNDEB:** {obs['fundeb_2019_2020']}.\n"
+            f"- **Resultado primário:** {obs['primario']}.\n"
+            "- **Prazo de entrega:** o Tesouro guarda só a data da versão atual de cada relatório; não dá para dizer "
+            "se a original saiu no prazo.\n"
+            "- **Parecer prévio do TCE-PB sobre as contas do prefeito:** não está nos dados abertos do Tribunal; a "
+            "consulta é pelo [Tramita](https://tramita.tce.pb.gov.br/tramita/)."
+        )
+        st.dataframe(pd.DataFrame([{"índice": k, "limite ou mínimo": v["limite"], "base legal": v["base_legal"]}
+                                   for k, v in cmeta["limites"].items()]), hide_index=True, width="stretch")
+        st.dataframe(pd.DataFrame([{"arquivo": k, "baixado em (UTC)": x["baixado_em"], "url": x["url"]}
+                                   for k, x in cmeta["arquivos_brutos"].items()]), hide_index=True, width="stretch")
+        st.caption(f"Processado em {cmeta['gerado_em']} (UTC). Regras completas em "
+                   f"[docs/contas.md]({tema.REPOSITORIO}/blob/main/docs/contas.md).")
+
+
 def aba_sobre(dados, meta):
     st.markdown(
         f"""
@@ -819,7 +1010,7 @@ def main() -> None:
     df = d.filtrar(dados["cubo"], poder, sem_intra)
 
     abas = st.tabs(["Visão geral", "Por área", "Por órgão", "Fornecedores", "Licitação", "Mapa (experimental)",
-                    "De onde vem o dinheiro", "Sobre os dados"])
+                    "De onde vem o dinheiro", "Prestação de contas", "Sobre os dados"])
     with abas[0]:
         aba_visao_geral(df, dados, col, corrigido, meta, metrica)
     with abas[1]:
@@ -835,4 +1026,6 @@ def main() -> None:
     with abas[6]:
         aba_receitas(dados, corrigido, meta, sem_intra)
     with abas[7]:
+        aba_contas(dados)
+    with abas[8]:
         aba_sobre(dados, meta)
