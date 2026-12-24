@@ -82,6 +82,8 @@ próprio painel, ao lado dos números.
 - **De onde vem o dinheiro:** receitas por grupo (impostos próprios, transferências, empréstimos) e
   principais fontes, dependência de transferências ano a ano e conferência com o Tesouro
   ([regras e limitações](docs/receitas.md)).
+- **Prestação de contas:** despesa com pessoal, dívida, saúde, educação e FUNDEB do Executivo, como
+  declarados ao Tesouro, frente aos limites da lei ([regras e limitações](docs/contas.md)).
 
 [Metodologia, fontes e limitações →](docs/despesas.md)
 

@@ -168,3 +168,20 @@ def test_receitas_por_ano_e_do_ano(dados):
     assert itens["valor"].is_monotonic_decreasing
     com_intra = d.receitas_por_ano(dados["receitas"], "valor").set_index("ano")
     assert com_intra.loc[2025, "liquida"] > serie.loc[2025, "liquida"]
+
+
+def test_contas_por_ano(dados):
+    c = d.contas_por_ano(dados["contas"]).set_index("ano")
+    assert c.loc[2025, "rgf_periodo"] == "3º quadrimestre" and c.loc[2025, "rreo_periodo"] == "6º bimestre"
+    assert c.loc[2025, "rgf_pessoal_pct"] == 47.47 and c.loc[2025, "rreo_saude_pct"] == 19.11
+    assert c.index.is_unique and c.index.min() == 2015
+
+
+def test_situacoes():
+    assert d.situacao_pessoal(47.47, 48.6, 51.3, 54) == "Dentro do limite"
+    assert d.situacao_pessoal(49.0, 48.6, 51.3, 54) == "Acima do limite de alerta"
+    assert d.situacao_pessoal(52.0, 48.6, 51.3, 54) == "Acima do limite prudencial"
+    assert d.situacao_pessoal(58.94, 48.6, 51.3, 54) == "Acima do limite máximo"
+    assert d.situacao_minimo(25.43, 25) == "Acima do mínimo"
+    assert d.situacao_minimo(24.9, 25) == "Abaixo do mínimo"
+    assert d.situacao_minimo(float("nan"), 70) == "não informado no relatório"

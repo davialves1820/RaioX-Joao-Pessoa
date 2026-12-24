@@ -35,6 +35,17 @@ def carregar(pasta: Path = PASTA) -> dict:
         "validacao": pd.read_csv(pasta / "validacao_siconfi.csv"),
         "meta": json.loads((pasta / "metadados.json").read_text(encoding="utf-8")),
         **_receitas(pasta.parent / "receitas"),
+        **_contas(pasta.parent / "contas"),
+    }
+
+
+def _contas(pasta: Path) -> dict:
+    """Prestação de contas do Executivo (src/process/contas.py); vazio se ainda não foi processada."""
+    if not (pasta / "indicadores.csv").exists():
+        return {}
+    return {
+        "contas": pd.read_csv(pasta / "indicadores.csv"),
+        "contas_meta": json.loads((pasta / "metadados.json").read_text(encoding="utf-8")),
     }
 
 
@@ -47,6 +58,40 @@ def _receitas(pasta: Path) -> dict:
         "receitas_validacao": pd.read_csv(pasta / "validacao_siconfi.csv"),
         "receitas_meta": json.loads((pasta / "metadados.json").read_text(encoding="utf-8")),
     }
+
+
+# --- Prestação de contas do Executivo (RGF e RREO)
+
+def contas_por_ano(ind: pd.DataFrame) -> pd.DataFrame:
+    """Uma linha por ano: o último RGF publicado (3º quadrimestre, ou o mais recente do ano corrente) e o RREO do
+    ano (6º bimestre, ou o último publicado)."""
+    def ultimo(rel: str) -> pd.DataFrame:
+        r = ind[ind["relatorio"] == rel].copy()
+        r["_n"] = r["periodo"].str.extract(r"(\d)").astype(int)
+        r = r.sort_values(["ano", "_n"]).groupby("ano").tail(1).set_index("ano")
+        return r.drop(columns=["_n", "relatorio"])
+    rgf = ultimo("RGF")[["periodo", "pessoal_pct", "pessoal_valor", "pessoal_base", "limite_maximo_pct",
+                         "limite_prudencial_pct", "limite_alerta_pct", "divida_pct", "divida_valor",
+                         "divida_inconsistente", "rcl", "arquivo"]].add_prefix("rgf_")
+    rreo = ultimo("RREO")[["periodo", "saude_pct", "educacao_pct", "fundeb_pct", "fundeb_minimo_pct",
+                           "primario_valor", "primario_meta", "arquivo"]].add_prefix("rreo_")
+    return rgf.join(rreo, how="outer").reset_index()
+
+
+def situacao_pessoal(pct: float, alerta: float, prudencial: float, maximo: float) -> str:
+    if pct > maximo:
+        return "Acima do limite máximo"
+    if pct > prudencial:
+        return "Acima do limite prudencial"
+    if pct > alerta:
+        return "Acima do limite de alerta"
+    return "Dentro do limite"
+
+
+def situacao_minimo(pct: float, minimo: float) -> str:
+    if pd.isna(pct):
+        return "não informado no relatório"
+    return "Acima do mínimo" if pct >= minimo else "Abaixo do mínimo"
 
 
 # --- Receitas ("De onde vem o dinheiro")
