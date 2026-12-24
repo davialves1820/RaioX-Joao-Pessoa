@@ -34,7 +34,55 @@ def carregar(pasta: Path = PASTA) -> dict:
         "populacao": pd.read_csv(pasta / "populacao.csv"),
         "validacao": pd.read_csv(pasta / "validacao_siconfi.csv"),
         "meta": json.loads((pasta / "metadados.json").read_text(encoding="utf-8")),
+        **_receitas(pasta.parent / "receitas"),
     }
+
+
+def _receitas(pasta: Path) -> dict:
+    """Receitas (src/process/receitas.py); vazio se ainda não foram processadas."""
+    if not (pasta / "receitas_cubo.parquet").exists():
+        return {}
+    return {
+        "receitas": pd.read_parquet(pasta / "receitas_cubo.parquet"),
+        "receitas_validacao": pd.read_csv(pasta / "validacao_siconfi.csv"),
+        "receitas_meta": json.loads((pasta / "metadados.json").read_text(encoding="utf-8")),
+    }
+
+
+# --- Receitas ("De onde vem o dinheiro")
+
+GRUPOS_RECEITA = ["Impostos e taxas próprios", "Transferências", "Operações de crédito", "Outras receitas"]
+
+
+def receitas_filtradas(rec: pd.DataFrame, sem_intra: bool) -> pd.DataFrame:
+    """Sem as receitas intraorçamentárias (repasses entre órgãos municipais) quando sem_intra."""
+    return rec[~rec["intra"]] if sem_intra else rec
+
+
+def receitas_do_ano(rec: pd.DataFrame, ano: int, col: str) -> pd.DataFrame:
+    """Itens de receita do ano, do maior para o menor, sem as deduções (que vêm à parte)."""
+    a = rec[(rec["ano"] == ano) & ~rec["deducao"]]
+    t = a.groupby(["grupo", "item"], as_index=False)[col].sum().rename(columns={col: "valor"})
+    t = t[t["valor"] > 0].sort_values("valor", ascending=False, ignore_index=True)
+    t["pct"] = 100 * t["valor"] / t["valor"].sum()
+    return t
+
+
+def receitas_por_ano(rec: pd.DataFrame, col: str) -> pd.DataFrame:
+    """Por ano: receita (sem deduções), deduções, líquida, e quanto é de cada grupo; a parte de transferências
+    é sobre a receita sem empréstimos."""
+    r = rec[~rec["deducao"]].pivot_table(index="ano", columns="grupo", values=col, aggfunc="sum", fill_value=0)
+    r = r.reindex(columns=GRUPOS_RECEITA, fill_value=0)
+    out = pd.DataFrame(index=r.index)
+    out["receita"] = r.sum(axis=1)
+    out["deducoes"] = -rec[rec["deducao"]].groupby("ano")[col].sum().reindex(r.index, fill_value=0)
+    out["liquida"] = out["receita"] - out["deducoes"]
+    for g in GRUPOS_RECEITA:
+        out[g] = r[g]
+    sem_credito = out["receita"] - out["Operações de crédito"]
+    out["pct_transferencias"] = 100 * out["Transferências"] / sem_credito
+    out["pct_proprios"] = 100 * out["Impostos e taxas próprios"] / sem_credito
+    return out.reset_index()
 
 
 def coluna(metrica: str, corrigido: bool) -> str:

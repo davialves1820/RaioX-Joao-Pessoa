@@ -79,6 +79,9 @@ próprio painel, ao lado dos números.
 - Gasto por ano e por habitante, por área de governo, **por órgão** (com os nomes oficiais da LOA e
   das leis de criação), por fornecedor (só empresas) e por modalidade de licitação.
 - Totais anuais conferidos com o que o município declara ao Tesouro Nacional (SICONFI).
+- **De onde vem o dinheiro:** receitas por grupo (impostos próprios, transferências, empréstimos) e
+  principais fontes, dependência de transferências ano a ano e conferência com o Tesouro
+  ([regras e limitações](docs/receitas.md)).
 
 [Metodologia, fontes e limitações →](docs/despesas.md)
 

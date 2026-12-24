@@ -6,6 +6,19 @@ Receitas arrecadadas pela Prefeitura e pelos demais órgãos municipais (fundos,
 previdência e o fundo da Câmara), declaradas ao TCE-PB. A investigação das fontes está na
 [issue #55](https://github.com/davialves1820/RaioX-Joao-Pessoa/issues/55).
 
+## No painel
+
+Aba **"De onde vem o dinheiro"** da página "Para onde vai o dinheiro":
+
+- receita líquida, deduções e empréstimos do ano escolhido, e a receita líquida por habitante;
+- receita por grupo e as principais fontes (FPM, SUS, ISS, FUNDEB, ICMS...);
+- dependência de transferências, ano a ano: parte da receita (sem empréstimos, antes das deduções) que vem
+  de transferências e de impostos e taxas próprios, só nos anos completos;
+- tabela por ano e a conferência com o Tesouro, com os arquivos de origem.
+
+Valem as opções de inflação e de repasses internos do topo da página (com ela ligada, as receitas
+intraorçamentárias ficam de fora). As opções de valor mostrado e de poder são só das despesas.
+
 ## Fontes
 
 | Fonte | O que traz | Coleta |

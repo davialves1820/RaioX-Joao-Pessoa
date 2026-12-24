@@ -153,3 +153,18 @@ def test_todo_orgao_dos_dados_tem_nome_oficial_com_fonte():
     assert all(nome and fonte for nome, _, fonte in NOMES_ORGAOS.values())
     assert (o.groupby("cod_orgao").orgao.first() == o.groupby("cod_orgao").cod_orgao.first().map(
         lambda c: NOMES_ORGAOS[c][0])).all()
+
+
+def test_receitas_por_ano_e_do_ano(dados):
+    rec = d.receitas_filtradas(dados["receitas"], sem_intra=True)
+    assert not rec["intra"].any()
+    serie = d.receitas_por_ano(rec, "valor").set_index("ano")
+    # líquida = soma do cubo sem intra; deduções positivas; partes em %
+    assert abs(serie.loc[2025, "liquida"] - rec.loc[rec["ano"] == 2025, "valor"].sum()) < 1
+    assert (serie["deducoes"] >= 0).all()
+    assert (serie["pct_transferencias"] + serie["pct_proprios"] <= 100).all()
+    itens = d.receitas_do_ano(rec, 2025, "valor")
+    assert abs(itens["pct"].sum() - 100) < 1e-6
+    assert itens["valor"].is_monotonic_decreasing
+    com_intra = d.receitas_por_ano(dados["receitas"], "valor").set_index("ano")
+    assert com_intra.loc[2025, "liquida"] > serie.loc[2025, "liquida"]
