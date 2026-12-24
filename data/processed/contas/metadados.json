@@ -1,0 +1,471 @@
+{
+  "gerado_em": "2026-12-24T19:49:45Z",
+  "anos": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "limites": {
+    "pessoal": {
+      "limite": "54% da RCL (máximo); 51,3% (prudencial); 48,6% (alerta)",
+      "base_legal": "LRF (Lei Complementar 101/2000), art. 20, III, b; art. 22, parágrafo único; art. 59, § 1º, II"
+    },
+    "divida": {
+      "limite": "120% da RCL",
+      "base_legal": "Resolução do Senado Federal 40/2001, art. 3º, II"
+    },
+    "saude": {
+      "limite": "mínimo de 15% da receita de impostos",
+      "base_legal": "Lei Complementar 141/2012, art. 7º"
+    },
+    "educacao": {
+      "limite": "mínimo de 25% da receita de impostos",
+      "base_legal": "Constituição Federal, art. 212"
+    },
+    "fundeb": {
+      "limite": "mínimo de 60% (até 2020) ou 70% (desde 2021) do FUNDEB",
+      "base_legal": "Lei 11.494/2007, art. 22 (até 2020); Lei 14.113/2020, art. 26 (desde 2021)"
+    },
+    "primario": {
+      "limite": "meta fixada na LDO",
+      "base_legal": "LRF, art. 4º, § 1º, e art. 9º"
+    }
+  },
+  "observacoes": {
+    "valores": "declarados pelo município ao Tesouro (SICONFI), na versão mais recente de cada relatório",
+    "pessoal_base": "RCL ajustada desde 2017; RCL até 2016 (o relatório não tinha a ajustada)",
+    "divida_2017_2018": "2017: o relatório não traz a DCL; 2018: só o valor, sem o % sobre a RCL",
+    "divida_inconsistente": "relatórios em que o % da DCL publicado não corresponde ao valor dividido pela RCL do mesmo relatório (diferença maior que 1 ponto); o painel mostra os dois e avisa",
+    "fundeb_2019_2020": "o RREO Anexo 14 desses anos não traz o FUNDEB",
+    "primario": "só de 2023 em diante (antes, metodologia diferente)",
+    "rcl_divergente": {
+      "2019": "RCL do RREO R$ 2,96 milhões menor que a do RGF (0,14%)"
+    },
+    "ano_corrente": "o ano corrente usa o último bimestre ou quadrimestre publicado",
+    "parecer_tce": "o parecer prévio do TCE-PB sobre as contas do prefeito não está nos dados abertos; fica no Tramita (tramita.tce.pb.gov.br)"
+  },
+  "arquivos_brutos": {
+    "siconfi/rgf-executivo-2015-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2015&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:27Z",
+      "bytes": 38753,
+      "sha256": "63277cf02171116493dd7c41449551f26c31a3c5b13aa6a5a1e6d15ebbb89687"
+    },
+    "siconfi/rgf-executivo-2015-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2015&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:28Z",
+      "bytes": 49357,
+      "sha256": "30b16c56573225820d4a8b8ab60337fa79986967e932b366704f6eef661e7cef"
+    },
+    "siconfi/rgf-executivo-2015-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2015&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:28Z",
+      "bytes": 62081,
+      "sha256": "d1f807cbfc73478e5bc063cec226ea3de5da87f9e5b21830839ad65e33afe751"
+    },
+    "siconfi/rgf-executivo-2016-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2016&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:30Z",
+      "bytes": 33075,
+      "sha256": "a95d4d917d040ea6ad4be49129e68a16c53ae1f8e54eefd85746299288c02c3f"
+    },
+    "siconfi/rgf-executivo-2016-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2016&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:31Z",
+      "bytes": 38730,
+      "sha256": "292841f8d729dc0754fe9b4891e1a685d2cf82ac50404ce9396bfa9e7621d32f"
+    },
+    "siconfi/rgf-executivo-2016-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2016&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:31Z",
+      "bytes": 65699,
+      "sha256": "51ec62920ed99228b370d0760b819186c7ba9fe1ac911c7954b15c42222909b5"
+    },
+    "siconfi/rgf-executivo-2017-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2017&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:33Z",
+      "bytes": 32946,
+      "sha256": "8b6cdf504777b4a5083b467ba5c0bb6e7a1239c00bf276c9115419e932d8019d"
+    },
+    "siconfi/rgf-executivo-2017-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2017&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:34Z",
+      "bytes": 40592,
+      "sha256": "1e9c4af7ca00984b2ab95c0b6e1a63e915f9905ce4a7c9843fe73997b95b4871"
+    },
+    "siconfi/rgf-executivo-2017-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2017&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:34Z",
+      "bytes": 58902,
+      "sha256": "e4fe7a899df358fa3ea4bb2974c6023377f7c0f4b1d4cc2dfbb3018d715417ff"
+    },
+    "siconfi/rgf-executivo-2018-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2018&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:35Z",
+      "bytes": 78379,
+      "sha256": "ccf727d1a1c40c152357b28b6f057cd506194384e72597e32f86057eaae3f772"
+    },
+    "siconfi/rgf-executivo-2018-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2018&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:36Z",
+      "bytes": 89763,
+      "sha256": "99eb9f6b2d7044ff0b17d9382224dc347b9c22149525834223bc03a8ea372b87"
+    },
+    "siconfi/rgf-executivo-2018-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2018&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:37Z",
+      "bytes": 115373,
+      "sha256": "d16e4ce521d10e9d9daac1c937b1d2fbd99a0b68d872a126564f2c648a49d683"
+    },
+    "siconfi/rgf-executivo-2019-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2019&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:39Z",
+      "bytes": 78400,
+      "sha256": "788a2f1ae217f1042ac645595b5c008abe13a55e3ac284d03bb1f62dfb58d638"
+    },
+    "siconfi/rgf-executivo-2019-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2019&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:40Z",
+      "bytes": 85084,
+      "sha256": "633866505a6304d046e2635c91f49267542ec6c3fd3339069dbf892356fdb2b8"
+    },
+    "siconfi/rgf-executivo-2019-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2019&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:40Z",
+      "bytes": 132837,
+      "sha256": "063a03bbf5950223d334af9fb811e85e5fafc07b8feac3df85a0ffe16741d618"
+    },
+    "siconfi/rgf-executivo-2020-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2020&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:42Z",
+      "bytes": 79786,
+      "sha256": "4fe31bb98d69d46f8b513bbf83c141ce4f2b87506716e5f39edf6a7d31d94338"
+    },
+    "siconfi/rgf-executivo-2020-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2020&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:43Z",
+      "bytes": 85502,
+      "sha256": "57b45aa60a1383f47d1348405652721dc9fa51bd9f14ba4082e933235f6d8105"
+    },
+    "siconfi/rgf-executivo-2020-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2020&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:44Z",
+      "bytes": 150162,
+      "sha256": "cb5a85397ae58944ac0ad17402c0ebae2859fb84ef272437eaefc5967db08829"
+    },
+    "siconfi/rgf-executivo-2021-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2021&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:46Z",
+      "bytes": 90001,
+      "sha256": "0b114da6bae8167bdfc01b943d040400742136f9d096a045396ea14e28338500"
+    },
+    "siconfi/rgf-executivo-2021-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2021&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:47Z",
+      "bytes": 100651,
+      "sha256": "20cd61787d24499e882ffbea87c7c2b39e91244583ea2c91ef627dfd1d8cab11"
+    },
+    "siconfi/rgf-executivo-2021-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2021&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:47Z",
+      "bytes": 166552,
+      "sha256": "c7a2358268b0cd76bc478ad9c5cee158ebabb957e40e889636b1bdcc4b3d89be"
+    },
+    "siconfi/rgf-executivo-2022-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2022&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:49Z",
+      "bytes": 99439,
+      "sha256": "5e4e88947d7b4d1a00cd191bcd9b5258c68afa92aa276ed0bfc12032243d0ba0"
+    },
+    "siconfi/rgf-executivo-2022-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2022&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:50Z",
+      "bytes": 103160,
+      "sha256": "77342f7a3dd5367065bb64a709753aaa29207982fdca2f2a54fb4d278a3ee608"
+    },
+    "siconfi/rgf-executivo-2022-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2022&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:51Z",
+      "bytes": 163866,
+      "sha256": "5282b8bd71c30d63a6fc371895a048584ce48cc4b27f6b1a2b611381445a7f43"
+    },
+    "siconfi/rgf-executivo-2023-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2023&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:53Z",
+      "bytes": 96411,
+      "sha256": "600f9aefa84c6aee01d79629b6e148002f62b1a1bb7d1b2d41d431fde83a0dab"
+    },
+    "siconfi/rgf-executivo-2023-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2023&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:54Z",
+      "bytes": 107949,
+      "sha256": "c91007ea46a2928e409a4456df9de59d225a27ba6cbaaf73e81b323f8daab1dd"
+    },
+    "siconfi/rgf-executivo-2023-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2023&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:54Z",
+      "bytes": 201461,
+      "sha256": "fa99c94e9b24f18fa7164a4d52981a3d00457c6e9dc29e877390de0ab5f3c6ef"
+    },
+    "siconfi/rgf-executivo-2024-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2024&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:56Z",
+      "bytes": 109811,
+      "sha256": "7845a45dea7e0273ced4d1b7f418a9d845ff4c040d65e549ead54237d1593320"
+    },
+    "siconfi/rgf-executivo-2024-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2024&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:57Z",
+      "bytes": 122390,
+      "sha256": "da971a90999f644dead7501deacb1b0b94c890c8d440c2b2095a0d048dd2f18c"
+    },
+    "siconfi/rgf-executivo-2024-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2024&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:57Z",
+      "bytes": 206882,
+      "sha256": "d92e5639eea5d272785be28ab28809da7581b21c2412e284bf2fd1e7ec13efb3"
+    },
+    "siconfi/rgf-executivo-2025-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:47:00Z",
+      "bytes": 117343,
+      "sha256": "0cde48165bdf889c76d3cd8135a44a389b4a9d69d2a4a53eec19878a03b932fd"
+    },
+    "siconfi/rgf-executivo-2025-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:47:00Z",
+      "bytes": 133853,
+      "sha256": "c19680a13409e1ebd0b8712a04e7a3f728fb59a0df4c5ac4b14784ccd56bcb3e"
+    },
+    "siconfi/rgf-executivo-2025-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:47:01Z",
+      "bytes": 222625,
+      "sha256": "a59d85d4e70f41bbfdacbce46064b85edea10fa8e4fcf60ebb4538d8ac1d2afd"
+    },
+    "siconfi/rgf-executivo-2026-q1.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:47:03Z",
+      "bytes": 121338,
+      "sha256": "89b95c6793153f203e9c2060802d0e4a1d595d1b4976dbc94faf913ae261d113"
+    },
+    "siconfi/rgf-executivo-2026-q2.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:47:04Z",
+      "bytes": 133228,
+      "sha256": "51d4e87d18291378edece65d8da93b3435117e2102c368884e1cafe4186f178d"
+    },
+    "siconfi/rreo-anexo-06-2015-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2015&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2006&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:29Z",
+      "bytes": 60293,
+      "sha256": "67f9976842e86e5de8a2fd1f25d31ff1acfcaaea3870bc4b0604860d647bcc24"
+    },
+    "siconfi/rreo-anexo-06-2016-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2016&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2006&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:32Z",
+      "bytes": 62072,
+      "sha256": "5e712f02cf6b9ab1229b8faeadde7201f695996dd54da23904b973655fd0aafa"
+    },
+    "siconfi/rreo-anexo-06-2017-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2017&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2006&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:35Z",
+      "bytes": 61848,
+      "sha256": "ca94633fb6705714e999aca1807acd0c401f1d76ebf61cd91fca79e96e32c6bd"
+    },
+    "siconfi/rreo-anexo-06-2018-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2018&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2006&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:38Z",
+      "bytes": 59614,
+      "sha256": "319e71715e3f50f905dc6a4cb5bba07c3a4bc39f52aa964a2b99af78d02b2bde"
+    },
+    "siconfi/rreo-anexo-06-2019-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2019&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2006&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:41Z",
+      "bytes": 50730,
+      "sha256": "8c41faae52b61d55cc6f84313d5bf17587bacb977fe01683390ad8693f5fb46d"
+    },
+    "siconfi/rreo-anexo-06-2020-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2020&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2006&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:44Z",
+      "bytes": 57072,
+      "sha256": "af8d39b7098e5df0da16b791e9413dd2672279d5f6f2c4e7cb3da565cfed768d"
+    },
+    "siconfi/rreo-anexo-06-2021-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2021&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2006&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:47Z",
+      "bytes": 60351,
+      "sha256": "4a581c5ed5104a85574d64f3a5740d887fda733c939679b29d7e881ed6e313bd"
+    },
+    "siconfi/rreo-anexo-06-2022-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2022&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2006&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:51Z",
+      "bytes": 63394,
+      "sha256": "8dd4d849afd8eb1f71bf30aaff73c0bdc7ae73130314dfb7fedca291c0097258"
+    },
+    "siconfi/rreo-anexo-06-2023-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2023&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2006&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:55Z",
+      "bytes": 71550,
+      "sha256": "77b88370aaa9e9bdcf24c9ed67cc2c90c3b0704a239aaa624a0e9976d1532b9a"
+    },
+    "siconfi/rreo-anexo-06-2024-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2024&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2006&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:58Z",
+      "bytes": 77640,
+      "sha256": "a677180891f907a5962fb7f96a5947f406be1846d0d696270c49f83521d01105"
+    },
+    "siconfi/rreo-anexo-06-2025-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2025&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2006&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:47:01Z",
+      "bytes": 78032,
+      "sha256": "331be2eb49c7fb7e4ad006d857b9e48a4b1d3b9af1167e8113ba0f71e93dd447"
+    },
+    "siconfi/rreo-anexo-06-2026-b5.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2026&nr_periodo=5&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2006&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:47:05Z",
+      "bytes": 76321,
+      "sha256": "94b850216c9d3f246acb8bec636d2ad715b17feba6ee6192ea2d671ac4a7d2e5"
+    },
+    "siconfi/rreo-anexo-14-2015-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2015&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2014&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:29Z",
+      "bytes": 21010,
+      "sha256": "2c5df0e10afc676951fe099796086326c2081d0bb937dffccab9d3b3f9a25577"
+    },
+    "siconfi/rreo-anexo-14-2016-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2016&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2014&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:32Z",
+      "bytes": 18313,
+      "sha256": "33a216a70534bb70f34c0505bd731444bbe51d8d5f2f068a4964447b22aaf604"
+    },
+    "siconfi/rreo-anexo-14-2017-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2017&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2014&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:35Z",
+      "bytes": 26360,
+      "sha256": "8edae0fd9ca42b8c4f98148cc6947178452dcfbc2f136c8c2aaa164fa85a68bc"
+    },
+    "siconfi/rreo-anexo-14-2018-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2018&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2014&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:38Z",
+      "bytes": 31969,
+      "sha256": "fe2635eacaac49e41a4cb46564aafd34c6abc280d98d55f2d3eb3ceb1d732e2e"
+    },
+    "siconfi/rreo-anexo-14-2019-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2019&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2014&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:41Z",
+      "bytes": 31519,
+      "sha256": "28d679e2ca47afbe7b8fa7cdfe55eab9c1ef2eacf35c5c5f0177541c1bf40369"
+    },
+    "siconfi/rreo-anexo-14-2020-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2020&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2014&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:45Z",
+      "bytes": 32865,
+      "sha256": "552bb5a2d142d558c6f459a16253012f8baabce0141834292b02a4c68b8652be"
+    },
+    "siconfi/rreo-anexo-14-2021-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2021&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2014&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:48Z",
+      "bytes": 34206,
+      "sha256": "055da83357a481efa9e34e952f7f9fee0d7629c500895e583884ee72f76859af"
+    },
+    "siconfi/rreo-anexo-14-2022-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2022&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2014&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:52Z",
+      "bytes": 37419,
+      "sha256": "09819ed4516ab4c771e1811f69ddc7ace4d66f518c4ad81b7def871c67e14bc2"
+    },
+    "siconfi/rreo-anexo-14-2023-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2023&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2014&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:55Z",
+      "bytes": 35236,
+      "sha256": "62cb637cad2c931f05484672464c1c3d50e76a78f7387142a759d751d630e860"
+    },
+    "siconfi/rreo-anexo-14-2024-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2024&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2014&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:46:58Z",
+      "bytes": 28735,
+      "sha256": "8847d9f9661b10ed77e1c269bc0522fd3febbbe4f421f9ad0175ba4f0f5b9eb8"
+    },
+    "siconfi/rreo-anexo-14-2025-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2025&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2014&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:47:02Z",
+      "bytes": 29318,
+      "sha256": "4730ba9a0c2786ba87a5b687a8dd1bb231c018cda8aa54c8cb4b1b4dd21da6d2"
+    },
+    "siconfi/rreo-anexo-14-2026-b5.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2026&nr_periodo=5&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2014&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
+      "baixado_em": "2026-12-24T19:47:05Z",
+      "bytes": 26471,
+      "sha256": "0640a5f72be4a1f82e4052ea3fd3f66a6a74965b0f962236f2200afc85506b19"
+    }
+  }
+}
