@@ -127,22 +127,37 @@ def recortar(mes: str, prefixo: str, colunas: list[str], guarda: list[str], filt
     if not arquivos:
         raise RuntimeError(f"nenhum arquivo {prefixo}N.zip em {mes}")
     idx = [colunas.index(c) for c in guarda]
-    n = 0
-    with saida.with_name(saida.name + ".part").open("w", encoding="utf-8", newline="") as out:
-        w = csv.writer(out)
-        w.writerow(guarda)
-        for caminho in arquivos:
-            print(f"[baixando] {caminho}")
-            z = tmp / Path(caminho).name
-            baixar(caminho, z)
+    # um recorte por arquivo da Receita, em tmp/: se a coleta parar, os arquivos já recortados não são rebaixados
+    partes = []
+    for caminho in arquivos:
+        parte = tmp / (Path(caminho).stem + ".csv")
+        partes.append(parte)
+        if parte.exists():
+            print(f"[ok] já recortado: {caminho}")
+            continue
+        print(f"[baixando] {caminho}")
+        z = tmp / Path(caminho).name
+        baixar(caminho, z)
+        with parte.with_name(parte.name + ".part").open("w", encoding="utf-8", newline="") as out:
+            w = csv.writer(out)
             for linha in _linhas(z):
                 if len(linha) == len(colunas) and filtro(linha):
                     w.writerow([linha[i] for i in idx])
-                    n += 1
-            z.unlink()
-            print(f"[ok] {caminho}: {n} linhas guardadas até aqui")
+        parte.with_name(parte.name + ".part").replace(parte)
+        z.unlink()
+        print(f"[ok] {caminho}")
+    n = 0
+    with saida.with_name(saida.name + ".part").open("w", encoding="utf-8", newline="") as out:
+        out.write(",".join(guarda) + "\n")
+        for parte in partes:
+            texto = parte.read_text(encoding="utf-8")
+            n += texto.count("\n")
+            out.write(texto)
     saida.with_name(saida.name + ".part").replace(saida)
+    for parte in partes:
+        parte.unlink()
     registrar(saida, f"{BASE}/{mes}/{prefixo}*.zip (recorte)", FONTE)
+    print(f"[ok] {saida.name}: {n} linhas")
     return n
 
 

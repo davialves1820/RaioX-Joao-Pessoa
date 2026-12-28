@@ -6446,6 +6446,13 @@
     "bytes": 88472,
     "sha256": "46ab9523945b39a311e6b254e85f8684e578aa061e126e4f7b9b01bd2050bdac"
   },
+  "receita_cnpj/2026-12/empresas.csv": {
+    "url": "https://arquivos.receitafederal.gov.br/public.php/webdav/2026-12/Empresas*.zip (recorte)",
+    "fonte": "Receita Federal - Dados Abertos do CNPJ",
+    "baixado_em": "2026-12-28T15:02:05Z",
+    "bytes": 360455,
+    "sha256": "5eb214875cf3550b4864f6ee78845be36528237b90867cc516f04b4f8d974933"
+  },
   "receita_cnpj/2026-12/naturezas.csv": {
     "url": "https://arquivos.receitafederal.gov.br/public.php/webdav/2026-12/Naturezas.zip",
     "fonte": "Receita Federal - Dados Abertos do CNPJ",
@@ -6459,6 +6466,13 @@
     "baixado_em": "2026-12-28T14:34:11Z",
     "bytes": 2233,
     "sha256": "8c041427e677c4213e2a8b49df5f4eba05f7a9cc8d61450720df5ccc36fc6bec"
+  },
+  "receita_cnpj/2026-12/socios.csv": {
+    "url": "https://arquivos.receitafederal.gov.br/public.php/webdav/2026-12/Socios*.zip (recorte)",
+    "fonte": "Receita Federal - Dados Abertos do CNPJ",
+    "baixado_em": "2026-12-28T15:16:03Z",
+    "bytes": 535043,
+    "sha256": "1360afa97a67423569390136ccbb6be49471cbe0995525726ef7e5dcd296a0b3"
   },
   "siconfi/dca-anexo-I-C-2009.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2009&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
