@@ -248,6 +248,7 @@ a tabela de bairros e a do índice de acesso têm botão "Baixar CSV".
 | [Para onde vai o dinheiro](docs/despesas.md) | unidades gestoras, correção pelo IPCA, privacidade, gasto por órgão e conferência com o SICONFI |
 | [De onde vem o dinheiro](docs/receitas.md) | receitas por grupo (impostos, transferências, empréstimos), deduções, receitas intraorçamentárias e conferência com o SICONFI |
 | [Licitações e fornecedores](docs/licitacoes.md) | licitações do Executivo (só vencedores), modalidades, privacidade, grupos de empresas por sócios em comum e sinais de atenção |
+| [Leis municipais](docs/leis.md) | leis do SAPL de 2021 em diante, origem (vereadores, Executivo, Mesa), bairros citados e limitações |
 | [Prestação de contas](docs/contas.md) | despesa com pessoal, dívida, saúde, educação e FUNDEB do Executivo (RREO e RGF do SICONFI), com os limites legais |
 | [Prefeito e vice](docs/prefeito.md) | eleição de 2024 no TSE (resultado, campanha, bens) e quem está no cargo pela folha do TCE-PB |
 | [Servidores do Executivo](docs/servidores.md) | folha do TCE-PB em números agregados: vínculos, pessoas e valores por órgão, tipo de vínculo e cargo, com a conferência com o RGF |
