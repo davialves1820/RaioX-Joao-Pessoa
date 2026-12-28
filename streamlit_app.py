@@ -1,6 +1,7 @@
 """Ponto de entrada do Streamlit (Community Cloud procura este arquivo na raiz)."""
 
 import importlib
+from pathlib import Path
 
 import streamlit as st
 
@@ -14,7 +15,12 @@ importlib.reload(src.config)
 
 from src.app import app, camara, despesas, prefeitura, servicos, tema  # noqa: E402
 
-st.set_page_config(page_title="Raio-X dos Bairros de João Pessoa", layout="wide")
+ESTATICO = Path(__file__).parent / "static"
+st.set_page_config(page_title="Raio-X dos Bairros de João Pessoa", page_icon=str(ESTATICO / "favicon.png"),
+                   layout="wide")
+# marca no canto do menu do topo (versão clara ou escura do nome; o ícone é o mesmo nos dois temas)
+st.logo(str(ESTATICO / ("logo-escuro.svg" if tema.atual()["tipo"] == "dark" else "logo.svg")),
+        icon_image=str(ESTATICO / "logo-icone.svg"), size="large")
 st.navigation(
     [
         st.Page(app.main, title="Bairros e população", url_path="bairros", default=True),

@@ -114,7 +114,7 @@ próprio painel, ao lado dos números.
 
 [Fontes, regras e limitações →](docs/camara.md)
 
-O painel tem tema claro e escuro e funciona no celular. Detalhes em [Interface](docs/interface.md).
+O painel tem identidade visual própria ("Sol nascente"), tema claro e escuro e funciona no celular. Detalhes em [Interface](docs/interface.md).
 
 ## Princípios
 
@@ -257,7 +257,7 @@ a tabela de bairros e a do índice de acesso têm botão "Baixar CSV".
 | [Fontes dos dados](docs/fontes.md) | todas as fontes, datas, forma de obtenção e uso do geodata-jp |
 | [Manutenção](docs/manutencao.md) | coleta, atualização dos dados, testes, bibliotecas e deploy |
 | [Câmara Municipal](docs/camara.md) | vereadores, produção legislativa, situação dos projetos, subsídio, folha, emendas e presença pelas atas: fontes, regras e limitações |
-| [Interface](docs/interface.md) | organização das páginas, tema claro e escuro e uso no celular |
+| [Interface](docs/interface.md) | identidade visual, organização das páginas, tema claro e escuro e uso no celular |
 
 ## Créditos e licenças das fontes
 
@@ -269,6 +269,8 @@ a tabela de bairros e a do índice de acesso têm botão "Baixar CSV".
 - **OpenStreetMap:** © colaboradores do OpenStreetMap, sob a licença
   [ODbL](https://opendatacommons.org/licenses/odbl/). O crédito aparece no mapa sempre que a camada de
   matas está ligada. O mapa de fundo também usa dados do OpenStreetMap, com base da CARTO.
+- **Fontes tipográficas:** Inter e Bricolage Grotesque, sob a SIL Open Font License, servidas pelo app
+  (`static/fonts`, com as licenças).
 - **geodata-jp:** cópia de camadas da Prefeitura e do INEP. O repositório não declara licença; o uso e
   as conferências estão em [Fontes dos dados](docs/fontes.md#onde-o-geodata-jp-ainda-é-usado).
 
