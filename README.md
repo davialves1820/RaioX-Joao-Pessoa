@@ -91,6 +91,8 @@ próprio painel, ao lado dos números.
 
 - **Prefeito e vice:** eleição de 2024 (votos por zona, campanha, bens declarados) e quem está no cargo, pela folha
   declarada ao TCE-PB ([regras e limitações](docs/prefeito.md)).
+- **Servidores:** vínculos e folha bruta do Executivo por mês, órgão, tipo de vínculo e cargo, de 2013 em diante, só
+  em números agregados, conferidos com o RGF ([regras e limitações](docs/servidores.md)).
 
 ### Câmara Municipal
 

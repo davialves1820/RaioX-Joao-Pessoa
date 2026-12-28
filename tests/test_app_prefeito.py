@@ -57,3 +57,23 @@ def test_bens_resumo(dados):
     b = dados["bens"]
     r = d.bens_resumo(b)
     assert r["itens"].sum() == len(b) and r["valor"].sum() == pytest.approx(b["valor"].sum())
+
+
+def test_servidores_painel():
+    from src.app import dados_servidores as ds
+    sv = ds.carregar()
+    men, meta = sv["mensal"], sv["meta"]
+    mes = meta["ultimo_mes_completo"]
+    r = ds.resumo_mes(men, mes)
+    assert r["vinculos"] == r["vinculos_ativos"] + r["vinculos_inativos"] == men.loc[men["ano_mes"] == mes,
+                                                                                     "vinculos"].sum()
+    assert 0 < r["pct_comissionados"] < 100
+    v = ds.por_vinculo(men, mes)
+    assert abs(v["pct"].sum() - 100) < 1e-9 and v["vinculos"].sum() == r["vinculos"]
+    o = ds.por_orgao(men, mes)
+    assert o["ativos"].sum() + o["inativos"].sum() == r["vinculos"]
+    a = ds.tabela_anual(men)
+    assert list(a["ano"]) == sorted(a["ano"], reverse=True)
+    assert a.loc[a["ano"] == 2024, "meses"].iloc[0] == 12
+    c = ds.cargos(sv["cargos"], 2024, busca="professor")
+    assert len(c) and c["cargo"].str.contains("PROFESSOR", case=False).all()

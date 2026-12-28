@@ -13,6 +13,7 @@ from src.app import dados as dados_bairros
 from src.app import dados_camara as dc
 from src.app import dados_despesas as dd
 from src.app import dados_prefeito as d
+from src.app import dados_servidores as ds
 from src.app import tema
 
 
@@ -36,7 +37,7 @@ def _nome(nome: str) -> str:
 
 @st.cache_data(show_spinner="Carregando os dados da Prefeitura...")
 def _carregar():
-    return d.carregar()
+    return d.carregar(), ds.carregar()
 
 
 def _cartao(rotulo: str, valor: str, nota: str = "") -> None:
@@ -49,7 +50,15 @@ def _cartao(rotulo: str, valor: str, nota: str = "") -> None:
 
 def _tabela(df: pd.DataFrame, nomes: dict, reais=(), inteiros=(), pct: dict | None = None) -> None:
     t = df[list(nomes)].rename(columns=nomes)
-    st.dataframe(dados_bairros.tabela_br(t, inteiros=[nomes[c] for c in inteiros], reais=[nomes[c] for c in reais],
+    numericas = [nomes[c] for c in [*reais, *inteiros, *(pct or {})]]
+    t[numericas] = t[numericas].apply(pd.to_numeric, errors="coerce")
+    # O Streamlit mostra "None" numa célula numérica vazia, mesmo com o formato da tabela: colunas em reais com
+    # valor omitido (grupos de menos de 5 pessoas) viram texto, com "—" no lugar do vazio.
+    texto = [nomes[c] for c in reais if t[nomes[c]].isna().any()]
+    for c in texto:
+        t[c] = t[c].map(dados_bairros.fmt_reais)
+    st.dataframe(dados_bairros.tabela_br(t, inteiros=[nomes[c] for c in inteiros],
+                                         reais=[nomes[c] for c in reais if nomes[c] not in texto],
                                          pct={nomes[c]: k for c, k in (pct or {}).items()}),
                  hide_index=True, width="stretch")
 
@@ -185,14 +194,114 @@ def aba_bens(dados: dict) -> None:
                 reais=["valor"], inteiros=["itens"])
 
 
+AVISO_OMITIDO = ("Grupos com menos de 5 pessoas aparecem sem valor, para não revelar o que cada pessoa recebe; "
+                 "os totais em reais não incluem esses grupos.")
+
+
+def aba_servidores(sv: dict) -> None:
+    meta, men = sv["meta"], sv["mensal"]
+    st.caption("Quem trabalha no Executivo municipal, pela folha de pagamento que a Prefeitura e os demais órgãos "
+               "declaram ao TCE-PB. Só números agregados: nenhum nome aparece. A Câmara Municipal tem página própria.")
+    meses = sorted(men["ano_mes"].unique(), reverse=True)
+    padrao = meses.index(meta["ultimo_mes_completo"])
+    mes = st.selectbox("Mês da folha", meses, index=padrao, format_func=_mes, key="sv_mes")
+    faltando = meta["ugs_faltando_no_mes"].get(mes)
+    if faltando:
+        nomes = ", ".join(meta["unidades_gestoras"][u]["curto"] for u in faltando if u in meta["unidades_gestoras"])
+        st.warning(_md(f"A folha de {_mes(mes)} não traz todos os órgãos do mês anterior (faltam: {nomes}). O órgão "
+                       "pode ainda não ter enviado a folha ao TCE-PB, ou ter deixado de existir."))
+    r = ds.resumo_mes(men, mes)
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        _cartao("Vínculos ativos", dados_bairros.fmt_int(r["vinculos_ativos"]),
+                f"e {dados_bairros.fmt_int(r['vinculos_inativos'])} aposentados e pensionistas")
+    with c2:
+        _cartao("Comissionados entre os ativos", dd.fmt_pct(r["pct_comissionados"], 1))
+    with c3:
+        _cartao("Folha bruta do mês", _reais(r["total"]), "inclui o 13º em dezembro")
+    st.caption("Um vínculo é uma matrícula: quem tem duas matrículas conta duas vezes.")
+
+    st.markdown("#### Por tipo de vínculo")
+    v = ds.por_vinculo(men, mes)
+    _tabela(v, {"vinculo": "Tipo de vínculo", "vinculos": "Vínculos", "pct": "% dos vínculos", "total": "Total bruto"},
+            reais=["total"], inteiros=["vinculos"], pct={"pct": 1})
+    st.caption("Contratados por tempo determinado são as contratações por excepcional interesse público, sem "
+               "concurso. Eletivos são o prefeito, o vice e os conselheiros tutelares.")
+
+    st.markdown("#### Por órgão")
+    o = ds.por_orgao(men, mes)
+    _tabela(o, {"orgao": "Órgão", "ativos": "Vínculos ativos", "comissionados": "Comissionados",
+                "pct_comissionados": "% comissionados", "inativos": "Aposentados e pensionistas",
+                "total": "Total bruto"},
+            reais=["total"], inteiros=["ativos", "comissionados", "inativos"], pct={"pct_comissionados": 1})
+    st.caption("A folha não diz em que secretaria cada pessoa trabalha: \"Prefeitura (administração direta)\" "
+               "reúne todas as secretarias sem órgão próprio. Saúde, previdência (IPM), Emlur, STTrans e Funjope "
+               "têm folha própria. " + (AVISO_OMITIDO if o["omitido"].any() else ""))
+    orgao = st.selectbox("Detalhar um órgão", list(o["orgao"]), key="sv_orgao")
+    det = ds.detalhe_orgao(men, mes, orgao)
+    _tabela(det, {"vinculo": "Tipo de vínculo", "vinculos": "Vínculos", "pessoas": "Pessoas", "total": "Total bruto",
+                  "mediana": "Valor mediano"}, reais=["total", "mediana"], inteiros=["vinculos", "pessoas"])
+    st.caption("Valor mediano: metade dos vínculos recebeu menos que isso no mês, metade recebeu mais.")
+
+    st.markdown("#### Ano a ano")
+    a = ds.tabela_anual(men)
+    a["ano"] = a["ano"].astype(str)
+    _tabela(a, {"ano": "Ano", "meses": "Meses na folha", "ativos": "Vínculos ativos (média mensal)",
+                "comissionados": "Comissionados (média mensal)", "pct_comissionados": "% comissionados",
+                "inativos": "Aposentados e pensionistas (média mensal)", "total_ativos": "Total bruto dos ativos",
+                "total_inativos": "Total bruto dos aposentados e pensionistas"},
+            reais=["total_ativos", "total_inativos"], inteiros=["meses", "ativos", "comissionados", "inativos"],
+            pct={"pct_comissionados": 1})
+    st.caption(_md("Valores sem correção pela inflação. Em 2016 a folha do TCE-PB traz só a Prefeitura "
+                   "(administração direta); em 2025 falta dezembro, e o ano em andamento vai até o último mês "
+                   "enviado. Mudanças de um ano para outro podem refletir também a forma como cada órgão classifica "
+                   "os vínculos na folha."))
+
+    st.markdown("#### Cargos")
+    anos = sorted(sv["cargos"]["ano"].unique(), reverse=True)
+    c1, c2, c3 = st.columns([1, 2, 2])
+    with c1:
+        ano = st.selectbox("Ano", anos, key="sv_ano")
+    with c2:
+        org = st.selectbox("Órgão", ["Todos"] + sorted(sv["cargos"]["orgao"].dropna().unique()), key="sv_org")
+    with c3:
+        busca = st.text_input("Procurar cargo", key="sv_busca", placeholder="ex.: professor, médico, DAS")
+    c = ds.cargos(sv["cargos"], ano, None if org == "Todos" else org, busca.strip())
+    c = c.assign(media=c["vinculos_mes"] / meta["meses_por_ano"].get(str(ano), 12))
+    _tabela(c, {"orgao": "Órgão", "vinculo": "Tipo de vínculo", "cargo": "Cargo", "pessoas": "Pessoas no ano",
+                "media": "Vínculos (média mensal)", "total": "Total bruto no ano", "mediana": "Valor mediano no mês"},
+            reais=["total", "mediana"], inteiros=["pessoas", "media"])
+    st.caption("Cargos com menos de 5 pessoas no ano entram somados em \"Outros cargos\". " + AVISO_OMITIDO +
+               " Os nomes dos cargos são os da folha; o mesmo cargo pode aparecer com grafias diferentes entre os "
+               "anos.")
+
+    st.markdown("#### Conferência com o que a Prefeitura declara ao Tesouro")
+    g = sv["rgf"][sv["rgf"]["completo"]].sort_values("ano", ascending=False)
+    # diferenças como texto: o Streamlit mostra "None" numa célula numérica vazia, mesmo com o formato da tabela
+    g = g.assign(ano=g["ano"].astype(str),
+                 dif_ativos_pct=g["dif_ativos_pct"].map(lambda v: dados_bairros.fmt_pct(v, 1, sinal=True)),
+                 dif_inativos_pct=g["dif_inativos_pct"].map(lambda v: dados_bairros.fmt_pct(v, 1, sinal=True)))
+    _tabela(g, {"ano": "Ano", "folha_ativos": "Ativos: folha", "rgf_ativos": "Ativos: RGF", "dif_ativos_pct":
+                "Diferença (ativos)", "folha_inativos": "Aposentados e pensionistas: folha",
+                "rgf_inativos": "Aposentados e pensionistas: RGF", "dif_inativos_pct": "Diferença (aposentados)"},
+            reais=["folha_ativos", "rgf_ativos", "folha_inativos", "rgf_inativos"])
+    st.caption(_md(
+        "RGF é o Relatório de Gestão Fiscal do Executivo (SICONFI), 12 meses até dezembro: \"vencimentos, vantagens "
+        "e outras despesas variáveis\" e \"pessoal inativo e pensionistas\". A folha fica um pouco acima do RGF de "
+        "forma estável; a fonte não permite separar a causa, e nenhum número foi ajustado. Antes de 2020 o RGF do "
+        "Executivo quase não trazia aposentados (a comparação fica em branco). 2025 fica de fora porque falta dezembro "
+        "na folha."))
+
+
 def aba_sobre(dados: dict) -> None:
     meta = dados["meta"]
     st.markdown("#### Fontes")
     st.markdown(
         "- **Tribunal Superior Eleitoral**, [Portal de Dados Abertos](https://dadosabertos.tse.jus.br/), eleição de "
         "2024: candidaturas, votação por zona, bens declarados e prestação de contas de campanha.\n"
-        "- **TCE-PB, dados abertos do SAGRES:** folha de pessoal mensal da Prefeitura, de onde vem quem recebeu "
-        "como prefeito e como vice em cada mês.")
+        "- **TCE-PB, dados abertos do SAGRES:** folha de pessoal mensal do Executivo, de 2013 em diante: quem "
+        "recebeu como prefeito e como vice em cada mês e os números agregados dos servidores.\n"
+        "- **Tesouro Nacional, SICONFI:** Relatório de Gestão Fiscal do Executivo, para conferir a folha.")
     st.markdown("#### Regras")
     st.markdown(
         "- Prefeito e vice aparecem pelo nome, por serem agentes eleitos. CPF, título de eleitor e e-mail dos "
@@ -212,20 +321,24 @@ def aba_sobre(dados: dict) -> None:
 
 
 def main() -> None:
-    dados = _carregar()
+    dados, sv = _carregar()
     tema.preparar_pagina(tema.atual())
     tema.cabecalho("Prefeitura de João Pessoa",
-                   "Quem governa a cidade, como foi a eleição de 2024, de onde veio o dinheiro da campanha e o que "
-                   "a chapa eleita declarou de bens, com dados do TSE e da folha de pagamento declarada ao TCE-PB.",
+                   "Quem governa a cidade, quem trabalha no Executivo, como foi a eleição de 2024, de onde veio o "
+                   "dinheiro da campanha e o que a chapa eleita declarou de bens, com dados do TSE e da folha de "
+                   "pagamento declarada ao TCE-PB.",
                    pagina="prefeitura")
-    abas = st.tabs(["Prefeito e vice", "Eleição de 2024", "Campanha", "Bens declarados", "Sobre os dados"])
+    abas = st.tabs(["Prefeito e vice", "Servidores", "Eleição de 2024", "Campanha", "Bens declarados",
+                    "Sobre os dados"])
     with abas[0]:
         aba_no_cargo(dados)
     with abas[1]:
-        aba_eleicao(dados)
+        aba_servidores(sv)
     with abas[2]:
-        aba_campanha(dados)
+        aba_eleicao(dados)
     with abas[3]:
-        aba_bens(dados)
+        aba_campanha(dados)
     with abas[4]:
+        aba_bens(dados)
+    with abas[5]:
         aba_sobre(dados)
