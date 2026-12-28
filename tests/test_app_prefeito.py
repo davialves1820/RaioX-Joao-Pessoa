@@ -1,0 +1,59 @@
+"""Testes das funções da página "Prefeitura" (src/app/dados_prefeito.py)."""
+
+import pandas as pd
+import pytest
+
+from src.app import dados_prefeito as d
+
+
+@pytest.fixture(scope="module")
+def dados():
+    return d.carregar()
+
+
+def test_periodos_e_quem_esta_no_cargo():
+    m = pd.DataFrame({
+        "ano_mes": [202501, 202502, 202503, 202503, 202504, 202501, 202502],
+        "cargo": ["Prefeito"] * 5 + ["Vice-prefeito"] * 2,
+        "nome": ["A", "A", "A", "B", "B", "B", "B"],
+        "valor": [10, 10, 1, 9, 10, 8, 8],
+    })
+    p = d.periodos(m)
+    assert p[["cargo", "nome", "de", "ate", "meses"]].values.tolist() == [
+        ["Prefeito", "A", 202501, 202503, 3], ["Prefeito", "B", 202503, 202504, 2],
+        ["Vice-prefeito", "B", 202501, 202502, 2]]
+    agora = d.no_cargo(m)
+    assert agora["mes"] == 202504 and agora["Prefeito"] == "B" and agora["Vice-prefeito"] is None
+    # no mês da troca, aparece no cargo quem recebeu a maior parte do mês
+    assert d.no_cargo(m[m["ano_mes"] <= 202503])["Prefeito"] == "B"
+
+
+def test_mes_sem_folha_nao_interrompe_periodo():
+    m = pd.DataFrame({"ano_mes": [202511, 202601], "cargo": ["Prefeito"] * 2, "nome": ["A"] * 2, "valor": [1, 1]})
+    assert d.periodos(m)["meses"].tolist() == [2]
+
+
+def test_resultado_soma_100_e_eleito_primeiro(dados):
+    for turno in (1, 2):
+        r = d.resultado(dados["candidatos"], dados["votos_zona"], turno)
+        assert abs(r["pct"].sum() - 100) < 1e-9
+    r2 = d.resultado(dados["candidatos"], dados["votos_zona"], 2)
+    assert r2["situacao"].iloc[0] == "ELEITO"
+    z = d.por_zona(dados["candidatos"], dados["votos_zona"], 2)
+    assert z.drop(columns="zona").sum().sum() == r2["votos"].sum()
+
+
+def test_campanha_soma_igual_aos_arquivos(dados):
+    c = d.campanha(dados["candidatos"], dados["campanha_receitas"], dados["campanha_despesas"])
+    assert len(c) == len(dados["candidatos"])
+    assert c["receita_total"].sum() == pytest.approx(dados["campanha_receitas"]["valor"].sum())
+    assert c["despesa_total"].sum() == pytest.approx(dados["campanha_despesas"]["valor"].sum())
+    origens = [o for o in d.ORIGENS if o in c.columns]
+    assert (c[origens].sum(axis=1) - c["receita_total"]).abs().max() < 1e-6
+    assert "doadores" not in c.columns and "nome" not in c.columns
+
+
+def test_bens_resumo(dados):
+    b = dados["bens"]
+    r = d.bens_resumo(b)
+    assert r["itens"].sum() == len(b) and r["valor"].sum() == pytest.approx(b["valor"].sum())

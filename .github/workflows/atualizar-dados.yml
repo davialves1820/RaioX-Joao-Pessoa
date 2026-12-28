@@ -133,6 +133,7 @@ jobs:
           python -m src.collect.tce_pb --atualizar
           python -m src.collect.ibge_sidra --atualizar
           python -m src.collect.siconfi
+          python -m src.collect.tse
 
       - name: Guardar arquivos brutos
         if: always()
@@ -154,6 +155,7 @@ jobs:
           python -m src.process.receitas
           python -m src.process.contas
           python -m src.process.servidores
+          python -m src.process.prefeito
       - name: Processar (Câmara)
         if: steps.coleta.outputs.completa == 'sim'
         run: |

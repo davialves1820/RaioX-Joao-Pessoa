@@ -1,0 +1,99 @@
+{
+  "gerado_em": "2026-12-28T13:44:22Z",
+  "eleicao": 2024,
+  "municipio_tse": "20516",
+  "chapa_eleita": {
+    "prefeito": "CICERO LUCENA",
+    "partido": "PP",
+    "vice": "LEO BEZERRA",
+    "vice_partido": "PSB",
+    "coligacao": "JOÃO PESSOA NO CAMINHO CERTO"
+  },
+  "folha_ultimo_mes": "202610",
+  "prefeito_na_folha": "LEOPOLDO DE ARAUJO BEZERRA CAVALCANTI",
+  "regras": {
+    "privacidade": "sem CPF, título ou e-mail dos candidatos; doadores pessoas físicas só somados, com o número de doadores; bens sem a descrição livre",
+    "bens": "valores declarados à Justiça Eleitoral, não um patrimônio auditado",
+    "mandato": "quem recebeu como prefeito e vice em cada mês (folha do TCE-PB); a folha dá o mês, não o dia da posse",
+    "campanha": "prestação de contas final declarada ao TSE"
+  },
+  "arquivos_brutos": {
+    "tce_pb/servidores-2021.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2021.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Folha de pessoal",
+      "baixado_em": "2026-12-28T13:40:18Z",
+      "bytes": 15158623,
+      "sha256": "2c779dbd7907d9272085876c21533310d183369e59e9a254df14c15bc9ed7f29"
+    },
+    "tce_pb/servidores-2022.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2022.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Folha de pessoal",
+      "baixado_em": "2026-12-28T13:40:29Z",
+      "bytes": 14729493,
+      "sha256": "0b3155a5e271d823f7eb2fb023462cabd10e67a8a383092c648f79be6ed55e86"
+    },
+    "tce_pb/servidores-2023.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2023.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Folha de pessoal",
+      "baixado_em": "2026-12-28T13:40:38Z",
+      "bytes": 14725466,
+      "sha256": "05acc67cead615cda7cab967a5f9eb11693013496c60b4fc419282dd38cd0cc4"
+    },
+    "tce_pb/servidores-2024.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2024.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Folha de pessoal",
+      "baixado_em": "2026-12-28T13:40:48Z",
+      "bytes": 13959366,
+      "sha256": "c64eada55fd21fefd33de129ce072f3824d3743a941525789f7f33369a7b704d"
+    },
+    "tce_pb/servidores-2025.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2025.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Folha de pessoal",
+      "baixado_em": "2026-12-28T13:40:57Z",
+      "bytes": 12276875,
+      "sha256": "9851df8b84a0fe06f94d3a01b4a36afdc527a94bc6d7caf3a0922ad568a6af31"
+    },
+    "tce_pb/servidores-2026.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2026.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Folha de pessoal",
+      "baixado_em": "2026-12-28T13:41:06Z",
+      "bytes": 11932261,
+      "sha256": "a917ff8ed4cdd913da4d9210d78ab4192e204a6b8eda1026b35decc4d4ae0151"
+    },
+    "tse/bem_candidato_2024_PB.csv": {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/bem_candidato/bem_candidato_2024.zip#bem_candidato_2024_PB.csv",
+      "fonte": "Tribunal Superior Eleitoral - Portal de Dados Abertos (eleições 2024)",
+      "baixado_em": "2026-12-28T13:40:03Z",
+      "bytes": 3667209,
+      "sha256": "e65ca358290508a50a8c26f9c3c08fadd4195b9aaf5ec2140b2b6b6bc6dcd984"
+    },
+    "tse/consulta_cand_2024_PB.csv": {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip#consulta_cand_2024_PB.csv",
+      "fonte": "Tribunal Superior Eleitoral - Portal de Dados Abertos (eleições 2024)",
+      "baixado_em": "2026-12-28T13:39:59Z",
+      "bytes": 5664159,
+      "sha256": "ab36b863590dc7a130ac5c09016b36e374dbef18cef565f2d9249bed18c4a324"
+    },
+    "tse/despesas_contratadas_candidatos_2024_PB.csv": {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2024.zip#despesas_contratadas_candidatos_2024_PB.csv",
+      "fonte": "Tribunal Superior Eleitoral - Portal de Dados Abertos (eleições 2024)",
+      "baixado_em": "2026-12-28T13:40:07Z",
+      "bytes": 52659067,
+      "sha256": "aa9953e710a865b0238d1145d0a0efb6a6c518fb3e1910425a415db29d0ab855"
+    },
+    "tse/receitas_candidatos_2024_PB.csv": {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2024.zip#receitas_candidatos_2024_PB.csv",
+      "fonte": "Tribunal Superior Eleitoral - Portal de Dados Abertos (eleições 2024)",
+      "baixado_em": "2026-12-28T13:40:05Z",
+      "bytes": 26361032,
+      "sha256": "fb88b55a756abed28ea7bdd3cf0570d985c899f26866310d48a57f679ec6a007"
+    },
+    "tse/votacao_candidato_munzona_2024_PB.csv": {
+      "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_candidato_munzona/votacao_candidato_munzona_2024.zip#votacao_candidato_munzona_2024_PB.csv",
+      "fonte": "Tribunal Superior Eleitoral - Portal de Dados Abertos (eleições 2024)",
+      "baixado_em": "2026-12-28T13:40:00Z",
+      "bytes": 5460787,
+      "sha256": "bb4e7df8e65f6f0947c9bed0591223ddd61242fc3212762c3a503c9cdcddaf2b"
+    }
+  }
+}

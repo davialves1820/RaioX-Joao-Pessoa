@@ -79,6 +79,9 @@ def main(modo: str = "camara") -> None:
         a, d = _meta("metadados.json", Path("data/processed/servidores"))
         print(f"Servidores do Executivo (folha do TCE-PB): até {a.get('ultimo_mes', '?')} → até {d.get('ultimo_mes')} "
               f"(último mês com todos os órgãos: {d.get('ultimo_mes_completo')}).")
+        a, d = _meta("metadados.json", Path("data/processed/prefeito"))
+        print(f"Prefeito na folha do TCE-PB: até {a.get('folha_ultimo_mes', '?')} → até {d.get('folha_ultimo_mes')} "
+              f"({d.get('prefeito_na_folha')}).")
     else:
         print(f"Folha, despesas por órgão e RGF não são atualizados nesta rodada (folha até "
               f"{d.get('ultimo_mes_folha')}); a rodada mensal (dia 15) atualiza.")

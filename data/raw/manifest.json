@@ -7607,5 +7607,40 @@
     "baixado_em": "2026-12-28T14:15:06Z",
     "bytes": 11932261,
     "sha256": "a917ff8ed4cdd913da4d9210d78ab4192e204a6b8eda1026b35decc4d4ae0151"
+  },
+  "tse/bem_candidato_2024_PB.csv": {
+    "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/bem_candidato/bem_candidato_2024.zip#bem_candidato_2024_PB.csv",
+    "fonte": "Tribunal Superior Eleitoral - Portal de Dados Abertos (eleições 2024)",
+    "baixado_em": "2026-12-28T13:40:03Z",
+    "bytes": 3667209,
+    "sha256": "e65ca358290508a50a8c26f9c3c08fadd4195b9aaf5ec2140b2b6b6bc6dcd984"
+  },
+  "tse/consulta_cand_2024_PB.csv": {
+    "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/consulta_cand/consulta_cand_2024.zip#consulta_cand_2024_PB.csv",
+    "fonte": "Tribunal Superior Eleitoral - Portal de Dados Abertos (eleições 2024)",
+    "baixado_em": "2026-12-28T13:39:59Z",
+    "bytes": 5664159,
+    "sha256": "ab36b863590dc7a130ac5c09016b36e374dbef18cef565f2d9249bed18c4a324"
+  },
+  "tse/despesas_contratadas_candidatos_2024_PB.csv": {
+    "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2024.zip#despesas_contratadas_candidatos_2024_PB.csv",
+    "fonte": "Tribunal Superior Eleitoral - Portal de Dados Abertos (eleições 2024)",
+    "baixado_em": "2026-12-28T13:40:07Z",
+    "bytes": 52659067,
+    "sha256": "aa9953e710a865b0238d1145d0a0efb6a6c518fb3e1910425a415db29d0ab855"
+  },
+  "tse/receitas_candidatos_2024_PB.csv": {
+    "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2024.zip#receitas_candidatos_2024_PB.csv",
+    "fonte": "Tribunal Superior Eleitoral - Portal de Dados Abertos (eleições 2024)",
+    "baixado_em": "2026-12-28T13:40:05Z",
+    "bytes": 26361032,
+    "sha256": "fb88b55a756abed28ea7bdd3cf0570d985c899f26866310d48a57f679ec6a007"
+  },
+  "tse/votacao_candidato_munzona_2024_PB.csv": {
+    "url": "https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_candidato_munzona/votacao_candidato_munzona_2024.zip#votacao_candidato_munzona_2024_PB.csv",
+    "fonte": "Tribunal Superior Eleitoral - Portal de Dados Abertos (eleições 2024)",
+    "baixado_em": "2026-12-28T13:40:00Z",
+    "bytes": 5460787,
+    "sha256": "bb4e7df8e65f6f0947c9bed0591223ddd61242fc3212762c3a503c9cdcddaf2b"
   }
 }

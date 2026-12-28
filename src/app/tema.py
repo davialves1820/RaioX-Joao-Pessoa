@@ -331,7 +331,8 @@ def preparar_pagina(t: dict) -> None:
 REPOSITORIO = "https://github.com/davialves1820/RaioX-Joao-Pessoa"
 # Páginas do site, na ordem do menu (o caminho é o url_path de streamlit_app.py; a primeira é a inicial)
 PAGINAS = {"bairros": ("Bairros", "./"), "servicos": ("Serviços", "./servicos"),
-           "dinheiro": ("Dinheiro", "./dinheiro"), "camara": ("Câmara", "./camara")}
+           "dinheiro": ("Dinheiro", "./dinheiro"), "prefeitura": ("Prefeitura", "./prefeitura"),
+           "camara": ("Câmara", "./camara")}
 
 
 def cabecalho(titulo: str, subtitulo: str, pagina: str | None = None) -> None:
