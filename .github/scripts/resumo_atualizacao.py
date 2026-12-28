@@ -47,7 +47,7 @@ def main(modo: str = "camara") -> None:
         "presencas.parquet": "Registros de presença", "votos_comissoes.parquet": "Votos nas comissões",
     }
     if modo == "completo":
-        print("Atualização automática completa: SAPL da Câmara, despesas e folha do TCE-PB, IPCA e população "
+        print("Atualização automática completa: SAPL da Câmara, despesas, folha e licitações do TCE-PB, IPCA e população "
               "(IBGE) e SICONFI.\n")
     else:
         print("Atualização automática dos dados da Câmara (SAPL e despesas do TCE-PB do ano corrente).\n")
@@ -76,6 +76,9 @@ def main(modo: str = "camara") -> None:
         a, d = _meta("metadados.json", Path("data/processed/contas"))
         print(f"Prestação de contas (RREO e RGF do Executivo): {len(a.get('arquivos_brutos', {}))} → "
               f"{len(d.get('arquivos_brutos', {}))} relatórios.")
+        a, d = _meta("metadados.json", Path("data/processed/licitacoes"))
+        print(f"Licitações do Executivo (TCE-PB): {a.get('licitacoes', '?')} → {d.get('licitacoes')}, homologadas até "
+              f"{d.get('ultima_homologacao')}; recorte do CNPJ (Receita, manual): {d.get('receita_cnpj')}.")
     else:
         print(f"Folha, despesas por órgão e RGF não são atualizados nesta rodada (folha até "
               f"{d.get('ultimo_mes_folha')}); a rodada mensal (dia 15) atualiza.")

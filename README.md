@@ -128,6 +128,8 @@ O painel tem tema claro e escuro e funciona no celular. Detalhes em [Interface](
 | Prefeitura de João Pessoa: Filipeia | praças, parques, quadras e bairros | Serviços |
 | OpenStreetMap | ruas e caminhos, matas e áreas protegidas | Serviços |
 | TCE-PB: SAGRES | empenhos de todos os órgãos municipais | Dinheiro |
+| TCE-PB: licitações | licitações homologadas e vencedores (dados prontos; painel em construção, issue #57) | — |
+| Receita Federal: dados abertos do CNPJ | empresas e sócios dos fornecedores das licitações (recorte manual) | — |
 | Tesouro Nacional: SICONFI | total declarado, usado para conferir os totais | Dinheiro |
 | Câmara Municipal: SAPL | LOA 2024 e leis de criação, para os nomes oficiais dos órgãos | Dinheiro |
 
@@ -163,7 +165,7 @@ pytest
 Se uma fonte sair do ar, os arquivos brutos que podem ser redistribuídos estão guardados no release
 [`dados-2026-10`](https://github.com/davialves1820/RaioX-Joao-Pessoa/releases/tag/dados-2026-10) e são
 restaurados com `python -m src.collect.restaurar`, que confere o SHA-256 de cada arquivo. TCE-PB, base
-completa do CNES, Filipeia e geodata-jp ficam fora da cópia ([por quê](docs/manutencao.md#cópia-dos-dados-brutos)).
+completa do CNES, recorte do CNPJ da Receita, Filipeia e geodata-jp ficam fora da cópia ([por quê](docs/manutencao.md#cópia-dos-dados-brutos)).
 
 Duas fontes têm passo manual: o portal Filipeia bloqueia acesso automatizado, e o Catálogo de Escolas
 do INEP é exportado por navegador automatizado (Playwright). Os dados **não se atualizam sozinhos**. A
@@ -234,6 +236,7 @@ a tabela de bairros e a do índice de acesso têm botão "Baixar CSV".
 | [Serviços e acesso](docs/servicos.md) | o que entra, pontos sem coordenada, distâncias, índice de acesso, matrículas, renda e limitações |
 | [Para onde vai o dinheiro](docs/despesas.md) | unidades gestoras, correção pelo IPCA, privacidade, gasto por órgão e conferência com o SICONFI |
 | [De onde vem o dinheiro](docs/receitas.md) | receitas por grupo (impostos, transferências, empréstimos), deduções, receitas intraorçamentárias e conferência com o SICONFI |
+| [Licitações e fornecedores](docs/licitacoes.md) | licitações do Executivo (só vencedores), modalidades, privacidade, grupos de empresas por sócios em comum e sinais de atenção |
 | [Prestação de contas](docs/contas.md) | despesa com pessoal, dívida, saúde, educação e FUNDEB do Executivo (RREO e RGF do SICONFI), com os limites legais |
 | [Fontes dos dados](docs/fontes.md) | todas as fontes, datas, forma de obtenção e uso do geodata-jp |
 | [Manutenção](docs/manutencao.md) | coleta, atualização dos dados, testes, bibliotecas e deploy |

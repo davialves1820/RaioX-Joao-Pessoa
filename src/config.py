@@ -49,4 +49,6 @@ EXCECOES_SICONFI = {
 # Primeiro ano: início da 18ª legislatura. Desde 2021 a autoria das matérias, a presença nas
 # sessões ordinárias e as atas estão completas no SAPL (ver issue #45).
 ANO_INICIAL_CAMARA = 2021
+# Licitações do TCE-PB (licitacoes-AAAA.zip): o arquivo existe de 2015 em diante (issue #57)
+ANO_INICIAL_LICITACOES = 2015
 LEGISLATURAS_CAMARA = (18, 19)

@@ -6439,6 +6439,27 @@
     "bytes": 12085134,
     "sha256": "27c5c772e0a160e5bca23614ffda51f85485f01781b3fb2e540b629529c54646"
   },
+  "receita_cnpj/2026-12/cnaes.csv": {
+    "url": "https://arquivos.receitafederal.gov.br/public.php/webdav/2026-12/Cnaes.zip",
+    "fonte": "Receita Federal - Dados Abertos do CNPJ",
+    "baixado_em": "2026-12-28T14:34:10Z",
+    "bytes": 88472,
+    "sha256": "46ab9523945b39a311e6b254e85f8684e578aa061e126e4f7b9b01bd2050bdac"
+  },
+  "receita_cnpj/2026-12/naturezas.csv": {
+    "url": "https://arquivos.receitafederal.gov.br/public.php/webdav/2026-12/Naturezas.zip",
+    "fonte": "Receita Federal - Dados Abertos do CNPJ",
+    "baixado_em": "2026-12-28T14:34:11Z",
+    "bytes": 4064,
+    "sha256": "7b4f57cb506105fefab195e7ae848b9f3496d6f787ed79e9bd79f265ad5b0816"
+  },
+  "receita_cnpj/2026-12/qualificacoes.csv": {
+    "url": "https://arquivos.receitafederal.gov.br/public.php/webdav/2026-12/Qualificacoes.zip",
+    "fonte": "Receita Federal - Dados Abertos do CNPJ",
+    "baixado_em": "2026-12-28T14:34:11Z",
+    "bytes": 2233,
+    "sha256": "8c041427e677c4213e2a8b49df5f4eba05f7a9cc8d61450720df5ccc36fc6bec"
+  },
   "siconfi/dca-anexo-I-C-2009.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2009&no_anexo=DCA-Anexo%20I-C&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-C (receitas)",
@@ -7335,47 +7356,89 @@
     "bytes": 3770392,
     "sha256": "8b232a89f3b0c179c6ac1bd40184306aba8544a056ab802ae526b790564613fb"
   },
+  "tce_pb/licitacoes-2015.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2015.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
+    "baixado_em": "2026-12-28T14:33:09Z",
+    "bytes": 85748,
+    "sha256": "f3b306d86087fac4ca6b9ca8e149ba8431eac0533d01331209c81cb61c09aa1c"
+  },
+  "tce_pb/licitacoes-2016.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2016.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
+    "baixado_em": "2026-12-28T14:33:10Z",
+    "bytes": 17668,
+    "sha256": "2db3619e85c194f931b8dd650c693633680d496c1ba6e8042143cd8cee9300ae"
+  },
+  "tce_pb/licitacoes-2017.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2017.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
+    "baixado_em": "2026-12-28T14:33:12Z",
+    "bytes": 103626,
+    "sha256": "94c6598d21eb4393f8ef7162de602cb59d0cbd97b319db05d2283b7fc56ab74a"
+  },
+  "tce_pb/licitacoes-2018.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2018.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
+    "baixado_em": "2026-12-28T14:33:14Z",
+    "bytes": 147186,
+    "sha256": "a2bbf7a0c78e6d9519800230988eb4d99cf0a1c02c9912c17b008aaba59bb932"
+  },
+  "tce_pb/licitacoes-2019.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2019.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
+    "baixado_em": "2026-12-28T14:33:16Z",
+    "bytes": 158348,
+    "sha256": "2f9f9ac6856675339316583450da057b90fc9e45598b42c26514a3a3696274ac"
+  },
+  "tce_pb/licitacoes-2020.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2020.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
+    "baixado_em": "2026-12-28T14:33:17Z",
+    "bytes": 101067,
+    "sha256": "afddeaad75d6845d9a819359696469b23cfb5dbef83d8da60c5fd1197187291b"
+  },
   "tce_pb/licitacoes-2021.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2021.zip",
     "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
-    "baixado_em": "2026-12-16T04:11:48Z",
+    "baixado_em": "2026-12-28T14:33:19Z",
     "bytes": 108506,
     "sha256": "84aa12c888fe770944f27edadfb278c930ecdb27ca014392c8442f52b3756e91"
   },
   "tce_pb/licitacoes-2022.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2022.zip",
     "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
-    "baixado_em": "2026-12-16T04:14:04Z",
+    "baixado_em": "2026-12-28T14:33:21Z",
     "bytes": 151774,
     "sha256": "dc6969f6cc3af80a69a4c80c9e20ebe4211f1b15ebb59d4cd72c4d74186a7dd6"
   },
   "tce_pb/licitacoes-2023.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2023.zip",
     "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
-    "baixado_em": "2026-12-16T04:16:24Z",
+    "baixado_em": "2026-12-28T14:33:22Z",
     "bytes": 166603,
     "sha256": "dcd32712893f062023e7fa0c37deef2f2dbfe02a6dbd233175bda74b98f4bcb4"
   },
   "tce_pb/licitacoes-2024.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2024.zip",
     "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
-    "baixado_em": "2026-12-16T04:16:27Z",
+    "baixado_em": "2026-12-28T14:33:25Z",
     "bytes": 190388,
     "sha256": "ef71799bff8c1f97e630a077546d99d3346550e413e5581d80b7cd80c6cc204b"
   },
   "tce_pb/licitacoes-2025.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2025.zip",
     "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
-    "baixado_em": "2026-12-16T04:18:43Z",
+    "baixado_em": "2026-12-28T14:33:27Z",
     "bytes": 162163,
     "sha256": "5e99b540984c688166d017c634129820cf8aea23ea31adbad49817c422ef4379"
   },
   "tce_pb/licitacoes-2026.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2026.zip",
     "fonte": "TCE-PB - Dados Abertos do SAGRES - Licitações por município (propostas vencedoras)",
-    "baixado_em": "2026-12-16T04:18:46Z",
-    "bytes": 158131,
-    "sha256": "cfdc42c3efc3199b48809a2df9dda6e8aa570afa9b99d84c7019357a2ac2f2e8"
+    "baixado_em": "2026-12-28T14:33:28Z",
+    "bytes": 166735,
+    "sha256": "51d677f58d6ab2ca8c1a54a77fc05192e289cf6b602aefba646c4c17b92f2b28"
   },
   "tce_pb/listagem.xml": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/?prefix=dados-por-municipio/095/",
