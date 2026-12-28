@@ -94,8 +94,11 @@ def consultar(caminho: str, paralelo: int = PARALELO, **params) -> list[dict]:
     pede `o=id` e confere que nenhum id se repete.
 
     Se a lista muda durante a consulta (votos registrados numa reunião em andamento, por exemplo), o
-    total da primeira página não bate com as linhas recebidas: a consulta inteira é refeita, até
-    TENTATIVAS_CONSULTA vezes, antes de desistir.
+    total da primeira página não bate com as linhas recebidas:
+    - linhas a mais, sem repetição: registros novos, que entram no fim da lista (ordenada por id); nada
+      foi pulado, e a consulta é aceita com um aviso;
+    - linhas a menos ou repetidas: algo foi apagado ou reordenado no meio e uma linha pode ter sido
+      pulada; a consulta inteira é refeita, até TENTATIVAS_CONSULTA vezes, antes de desistir.
     """
     params.setdefault("o", "id")
     for tentativa in range(1, TENTATIVAS_CONSULTA + 1):
@@ -107,7 +110,10 @@ def consultar(caminho: str, paralelo: int = PARALELO, **params) -> list[dict]:
                 lambda p: _get(caminho, page_size=POR_PAGINA, page=p, **params)["results"], range(2, paginas + 1)))
         linhas = [r for pagina in res for r in pagina]
         ids = [r["id"] for r in linhas if "id" in r]
-        if len(linhas) == total and len(ids) == len(set(ids)):
+        if len(linhas) >= total and len(ids) == len(set(ids)):
+            if len(linhas) > total:
+                print(f"[aviso] {caminho} {params}: {len(linhas) - total} registro(s) novo(s) durante a consulta "
+                      f"({len(linhas)} linhas, a API informava {total}); aceito, nada foi pulado")
             return linhas
         problema = (f"{len(linhas)} linhas, a API informa {total}" if len(linhas) != total
                     else f"{len(ids) - len(set(ids))} registros repetidos entre as páginas")
