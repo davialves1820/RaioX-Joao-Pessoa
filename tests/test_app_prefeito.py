@@ -102,3 +102,20 @@ def test_licitacoes_painel():
     assert not c.loc[c["maior_cnpj"].isin(lc["individuais"]), "maior_nome"].ne("Empresário individual").any()
     a = dl.por_ano(lic)
     assert a["licitacoes"].sum() == len(lic) and list(a["ano"]) == sorted(a["ano"], reverse=True)
+
+
+def test_leis_painel():
+    from src.app import dados_leis as dle
+    x = dle.carregar()
+    leis = x["leis"]
+    r = dle.resumo(leis)
+    assert r["leis"] == len(leis) and r["executivo"] + r["vereadores"] <= r["leis"]
+    a = dle.por_ano(leis)
+    assert a["total"].sum() == len(leis) and list(a["ano"]) == sorted(a["ano"], reverse=True)
+    assert a["medidas_provisorias"].sum() == leis["medida_provisoria"].sum()
+    assert dle.filtrar(leis, tipo="Emenda à Lei Orgânica").equals(dle.emendas_lom(leis))
+    praca = dle.filtrar(leis, busca="praça")  # sem acento também acha
+    assert len(praca) and len(praca) == len(dle.filtrar(leis, busca="PRACA"))
+    pb = dle.por_bairro(x)
+    assert pb["leis"].sum() == len(x["bairros"]) and len(dle.leis_do_bairro(x, pb["nm_bairro"].iloc[0])) == pb["leis"].iloc[0]
+    assert leis["lei"].str.match(r"^(Lei|Lei Complementar|Emenda à Lei Orgânica) nº ").all()
