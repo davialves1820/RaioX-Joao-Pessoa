@@ -5,6 +5,23 @@
 Eleição municipal de 2024 em João Pessoa e quem está no cargo de prefeito e de vice. A investigação das fontes está
 na [issue #53](https://github.com/davialves1820/RaioX-Joao-Pessoa/issues/53).
 
+## No painel
+
+Página **"Prefeitura"** (`/prefeitura`), em abas:
+
+- **Prefeito e vice:** quem aparece no cargo na folha mais recente, quem ocupou cada cargo neste mandato (primeiro e
+  último mês na folha) e o valor pago a cada mês, com o arquivo de origem;
+- **Eleição de 2024:** resultado do 1º e do 2º turno (votos e % dos votos dados a candidatos), votos por zona
+  eleitoral e composição das coligações;
+- **Campanha:** receitas de cada candidato por origem (Fundo Partidário, Fundo Eleitoral, partido, pessoas físicas,
+  recursos próprios), despesas contratadas e despesas por tipo de gasto;
+- **Bens declarados:** bens do prefeito e do vice eleitos, por tipo;
+- **Sobre os dados:** fontes, regras e limitações.
+
+Tabelas e listas, sem gráficos. Candidatos aparecem em ordem de votos só no resultado da eleição; nas demais
+tabelas, em ordem alfabética. O painel mostra o **número de doações** de pessoas físicas, não o de doadores, porque
+o mesmo doador pode aparecer em uma doação em dinheiro e em outra estimável.
+
 ## Fontes
 
 **Tribunal Superior Eleitoral**, Portal de Dados Abertos (`cdn.tse.jus.br/estatistica/sead/odsele/`), eleição de

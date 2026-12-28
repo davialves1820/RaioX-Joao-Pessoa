@@ -84,10 +84,13 @@ próprio painel, ao lado dos números.
   ([regras e limitações](docs/receitas.md)).
 - **Prestação de contas:** despesa com pessoal, dívida, saúde, educação e FUNDEB do Executivo, como
   declarados ao Tesouro, frente aos limites da lei ([regras e limitações](docs/contas.md)).
-- **Prefeito e vice:** eleição de 2024 (votos por zona, campanha, bens declarados) e quem está no cargo, pela folha
-  declarada ao TCE-PB ([regras e limitações](docs/prefeito.md)).
 
 [Metodologia, fontes e limitações →](docs/despesas.md)
+
+### Prefeitura
+
+- **Prefeito e vice:** eleição de 2024 (votos por zona, campanha, bens declarados) e quem está no cargo, pela folha
+  declarada ao TCE-PB ([regras e limitações](docs/prefeito.md)).
 
 ### Câmara Municipal
 
