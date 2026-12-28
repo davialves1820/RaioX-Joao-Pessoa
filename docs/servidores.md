@@ -5,6 +5,24 @@
 Quantas pessoas trabalham no Executivo de João Pessoa, com que tipo de vínculo e quanto a folha custa, em números
 agregados. A investigação das fontes está na [issue #54](https://github.com/davialves1820/RaioX-Joao-Pessoa/issues/54).
 
+## No painel
+
+Aba **"Servidores"** da página "Prefeitura" (`/prefeitura`):
+
+- **Mês da folha:** começa no último mês com todos os órgãos (`ultimo_mes_completo`). Num mês com órgão faltando,
+  um aviso diz quais.
+- **Números do mês:**
+  - vínculos ativos e aposentados e pensionistas, peso dos comissionados entre os ativos e folha bruta;
+  - por tipo de vínculo;
+  - por órgão, com o % de comissionados;
+  - detalhe de um órgão, com pessoas e valor mediano.
+- **Ano a ano:** média mensal de vínculos (ativos, comissionados, aposentados e pensionistas) e total bruto do ano,
+  sem correção pela inflação.
+- **Cargos:** por ano e órgão, com busca pelo nome do cargo.
+- **Conferência com o RGF:** só os anos com os 12 meses na folha.
+
+Tudo em tabelas. Os grupos com menos de 5 pessoas aparecem com "—" no lugar dos valores.
+
 ## Fonte
 
 **TCE-PB**, folha de pessoal declarada pelo município ao SAGRES (`servidores-AAAA.zip`, de 2013 em diante, mensal).

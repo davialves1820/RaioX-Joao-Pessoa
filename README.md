@@ -91,6 +91,8 @@ próprio painel, ao lado dos números.
 
 - **Prefeito e vice:** eleição de 2024 (votos por zona, campanha, bens declarados) e quem está no cargo, pela folha
   declarada ao TCE-PB ([regras e limitações](docs/prefeito.md)).
+- **Servidores:** vínculos e folha bruta do Executivo por mês, órgão, tipo de vínculo e cargo, de 2013 em diante, só
+  em números agregados, conferidos com o RGF ([regras e limitações](docs/servidores.md)).
 
 ### Câmara Municipal
 
@@ -240,8 +242,8 @@ a tabela de bairros e a do índice de acesso têm botão "Baixar CSV".
 | [Para onde vai o dinheiro](docs/despesas.md) | unidades gestoras, correção pelo IPCA, privacidade, gasto por órgão e conferência com o SICONFI |
 | [De onde vem o dinheiro](docs/receitas.md) | receitas por grupo (impostos, transferências, empréstimos), deduções, receitas intraorçamentárias e conferência com o SICONFI |
 | [Prestação de contas](docs/contas.md) | despesa com pessoal, dívida, saúde, educação e FUNDEB do Executivo (RREO e RGF do SICONFI), com os limites legais |
-| [Servidores do Executivo](docs/servidores.md) | folha do TCE-PB em números agregados: vínculos, pessoas e valores por órgão, tipo de vínculo e cargo, com a conferência com o RGF |
 | [Prefeito e vice](docs/prefeito.md) | eleição de 2024 no TSE (resultado, campanha, bens) e quem está no cargo pela folha do TCE-PB |
+| [Servidores do Executivo](docs/servidores.md) | folha do TCE-PB em números agregados: vínculos, pessoas e valores por órgão, tipo de vínculo e cargo, com a conferência com o RGF |
 | [Fontes dos dados](docs/fontes.md) | todas as fontes, datas, forma de obtenção e uso do geodata-jp |
 | [Manutenção](docs/manutencao.md) | coleta, atualização dos dados, testes, bibliotecas e deploy |
 | [Câmara Municipal](docs/camara.md) | vereadores, produção legislativa, situação dos projetos, subsídio, folha, emendas e presença pelas atas: fontes, regras e limitações |
