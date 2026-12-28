@@ -80,7 +80,7 @@ commit dos arquivos processados (o manifesto, `data/raw/manifest.json`, vai junt
 
 | Dado | Frequência na fonte | Atualização | Como (à mão) |
 |---|---|---|---|
-| Câmara: matérias, normas, sessões, atas, votos e emendas (SAPL) | contínua (toda semana há matérias novas) | **automática**, segundas e quintas | `python -m src.collect.camara_sapl --atualizar`, `python -m src.collect.camara_emendas --atualizar` e `python -m src.collect.camara_sessoes --atualizar`; depois `python -m src.process.camara`, `camara_pedidos`, `camara_emendas` e `camara_sessoes` |
+| Câmara: matérias, normas, sessões, atas, votos e emendas (SAPL) | contínua (toda semana há matérias novas) | **automática**, segundas e quintas | `python -m src.collect.camara_sapl --atualizar`, `python -m src.collect.camara_emendas --atualizar` e `python -m src.collect.camara_sessoes --atualizar`; depois `python -m src.process.camara`, `camara_pedidos`, `camara_emendas`, `camara_sessoes` e `leis` |
 | Despesas do ano corrente (TCE-PB) | o TCE-PB regera o arquivo com frequência | **automática**: ano corrente às segundas e quintas (execução das emendas); página "Para onde vai o dinheiro" no dia 15 de cada mês | receita dos gastos, abaixo |
 | Folha de pessoal e subsídio dos vereadores (TCE-PB) | mensal | **automática**, dia 15 de cada mês | `python -m src.collect.tce_pb --atualizar` e `python -m src.process.camara` |
 | Receitas da Prefeitura e dos demais órgãos (TCE-PB) | mensal | **automática**, dia 15 de cada mês | `python -m src.collect.tce_pb --atualizar` e `python -m src.process.receitas` (depois de `src.process.despesas`) |
@@ -138,8 +138,8 @@ mão, e o site se atualiza no merge.
 
 | Modo | Quando | Coleta | Processamento |
 |---|---|---|---|
-| `camara` | segundas e quintas, 06:23 UTC (03:23 em João Pessoa) | SAPL (`camara_sapl`, `camara_emendas` e `camara_sessoes` com `--atualizar`) e despesas do TCE-PB do ano corrente (`tce_pb --atualizar --so-ano-corrente`) | `camara --so-sapl` (mantém subsídio, folha, despesas e RGF como estão), `camara_pedidos`, `camara_emendas` e `camara_sessoes` |
-| `completo` | dia 15 de cada mês, 05:47 UTC | o mesmo do SAPL, mais `tce_pb --atualizar` (despesas, receitas, folha e licitações; o ano corrente é rebaixado), `ibge_sidra --atualizar` e `siconfi` | `despesas`, `receitas`, `contas`, `camara` completo, `camara_pedidos`, `camara_emendas` e `camara_sessoes` |
+| `camara` | segundas e quintas, 06:23 UTC (03:23 em João Pessoa) | SAPL (`camara_sapl`, `camara_emendas` e `camara_sessoes` com `--atualizar`) e despesas do TCE-PB do ano corrente (`tce_pb --atualizar --so-ano-corrente`) | `camara --so-sapl` (mantém subsídio, folha, despesas e RGF como estão), `camara_pedidos`, `camara_emendas`, `camara_sessoes` e `leis` |
+| `completo` | dia 15 de cada mês, 05:47 UTC | o mesmo do SAPL, mais `tce_pb --atualizar` (despesas, receitas, folha e licitações; o ano corrente é rebaixado), `ibge_sidra --atualizar` e `siconfi` | `despesas`, `receitas`, `contas`, `camara` completo, `camara_pedidos`, `camara_emendas`, `camara_sessoes` e `leis` |
 
 Os dois também podem ser disparados à mão em *Actions → Atualizar dados → Run workflow*, escolhendo o modo.
 

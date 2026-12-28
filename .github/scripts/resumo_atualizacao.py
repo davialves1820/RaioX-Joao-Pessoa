@@ -65,6 +65,8 @@ def main(modo: str = "camara") -> None:
     a, d = _meta("metadados_emendas.json")
     print(f"Emendas com empenho encontrado: {a.get('com_empenho', '?')} → {d['com_empenho']}; "
           f"empenhos até {d.get('ultima_data_de_empenho')}.")
+    a, d = _meta("metadados.json", Path("data/processed/leis"))
+    print(f"Leis municipais (página Prefeitura): {a.get('leis', '?')} → {d.get('leis')}, até {d.get('ultima_data')}.")
     a, d = _meta("metadados.json")
     if modo == "completo":
         print(f"Folha da Câmara: até {a.get('ultimo_mes_folha', '?')} → até {d.get('ultimo_mes_folha')}.")

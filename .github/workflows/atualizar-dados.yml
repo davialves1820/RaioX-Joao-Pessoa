@@ -160,6 +160,7 @@ jobs:
           python -m src.process.camara_pedidos
           python -m src.process.camara_emendas
           python -m src.process.camara_sessoes
+          python -m src.process.leis
 
       - name: Testar
         if: steps.coleta.outputs.completa == 'sim'
