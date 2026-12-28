@@ -64,6 +64,7 @@ existe e confere não é regravado (`--force` regrava).
 |---|---|---|
 | TCE-PB (despesas) | traz CPF completo e nome de pessoas físicas credoras | `python -m src.collect.tce_pb` (o portal mantém 2009 em diante) |
 | CNES, base nacional completa | traz nome, CPF parcial e Cartão Nacional de Saúde de todos os profissionais de saúde do país | `python -m src.collect.cnes_base --competencia 202609`, enquanto o DATASUS listar essa competência |
+| Receita Federal (recorte do CNPJ) | traz nome de sócios de empresas | `python -m src.collect.receita_cnpj` (cerca de 2h30) |
 | Filipeia (Prefeitura) | o portal não declara licença | exportação manual (ver `src/collect/filipeia.py`) |
 | geodata-jp | o repositório de origem não declara licença | `python -m src.collect.geodata_jp` (commit fixo) |
 
@@ -90,6 +91,8 @@ commit dos arquivos processados (o manifesto, `data/raw/manifest.json`, vai junt
 | Servidores do Executivo (folha do TCE-PB) | mensal | **automática**, dia 15 de cada mês | `python -m src.collect.tce_pb --atualizar` e `python -m src.process.servidores` (depois de `src.collect.siconfi`, para a conferência) |
 | IPCA e estimativas de população (IBGE/SIDRA) | IPCA mensal; população anual | **automática**, dia 15 de cada mês | `python -m src.collect.ibge_sidra --atualizar` e `python -m src.process.despesas` |
 | RGF do Legislativo e contas anuais (SICONFI) | RGF quadrimestral; DCA anual | **automática**, dia 15 de cada mês (baixa o que ainda não foi baixado) | `python -m src.collect.siconfi` |
+| Licitações do Executivo (TCE-PB) | contínua | **automática**, dia 15 de cada mês | `python -m src.collect.tce_pb --atualizar` e `python -m src.process.licitacoes` |
+| Empresas e sócios dos fornecedores (CNPJ, Receita Federal) | mensal | **manual, a cada trimestre**. A base tem cerca de 7,5 GB e leva umas 2h30 para baixar; o recorte guarda só os fornecedores das licitações | `python -m src.collect.receita_cnpj` e depois `python -m src.process.licitacoes` ([detalhes](licitacoes.md#recorte-do-cnpj-receita-federal)) |
 | Unidades de saúde e equipes (CNES) | mensal | **manual, todo mês** (pelo menos a cada trimestre). A base nacional de cada competência fica disponível no DATASUS por tempo limitado. Não é automática porque o processamento dos serviços depende da exportação manual do Filipeia | `python -m src.collect.cnes --atualizar` e `python -m src.collect.cnes_base --force`, depois `python -m src.process.servicos` |
 | Escolas e matrículas (INEP) | anual | **manual, uma vez por ano**, quando sair a nova edição dos microdados do Censo Escolar (o link muda a cada edição) | `python -m src.collect.inep_catalogo --force`; para os microdados de outro ano, mude `ANO` em `src/collect/inep_microdados.py` (o processamento usa esse ano), rode `python -m src.collect.inep_microdados` e `python -m src.process.servicos` |
 | Praças, parques e bairros da Prefeitura (Filipeia) | quando a Prefeitura atualizar | **manual, a cada 6 meses** (conferir se mudou). Exportação manual no portal, sem link fixo | ver `src/collect/filipeia.py`; depois `python -m src.process.servicos` |
@@ -142,7 +145,7 @@ mão, e o site se atualiza no merge.
 | Modo | Quando | Coleta | Processamento |
 |---|---|---|---|
 | `camara` | segundas e quintas, 06:23 UTC (03:23 em João Pessoa) | SAPL (`camara_sapl`, `camara_emendas` e `camara_sessoes` com `--atualizar`) e despesas do TCE-PB do ano corrente (`tce_pb --atualizar --so-ano-corrente`) | `camara --so-sapl` (mantém subsídio, folha, despesas e RGF como estão), `camara_pedidos`, `camara_emendas` e `camara_sessoes` |
-| `completo` | dia 15 de cada mês, 05:47 UTC | o mesmo do SAPL, mais `tce_pb --atualizar` (despesas, receitas, folha e licitações; o ano corrente é rebaixado), `ibge_sidra --atualizar`, `siconfi` e `tse` (só o que faltar) | `despesas`, `receitas`, `contas`, `servidores`, `prefeito`, `camara` completo, `camara_pedidos`, `camara_emendas` e `camara_sessoes` |
+| `completo` | dia 15 de cada mês, 05:47 UTC | o mesmo do SAPL, mais `tce_pb --atualizar` (despesas, receitas, folha e licitações; o ano corrente é rebaixado), `ibge_sidra --atualizar`, `siconfi` e `tse` (só o que faltar) | `despesas`, `receitas`, `contas`, `servidores`, `prefeito`, `licitacoes` (com o último recorte da Receita já processado), `camara` completo, `camara_pedidos`, `camara_emendas` e `camara_sessoes` |
 
 Os dois também podem ser disparados à mão em *Actions → Atualizar dados → Run workflow*, escolhendo o modo.
 

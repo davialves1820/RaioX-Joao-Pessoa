@@ -25,6 +25,8 @@ As datas exatas (UTC), as URLs e os SHA-256 de cada arquivo estão em
 | Câmara Municipal, SAPL (LOA 2024 e leis de 2024–2025) | Dinheiro (nomes oficiais dos órgãos) | download do SAPL | leis de 2024 e 2025 |
 | Câmara Municipal, SAPL (matérias, normas, tramitações, parlamentares, sessões e presença) | Câmara | API do SAPL | 2021 em diante, consulta de 04/11/2026 |
 | TCE-PB, SAGRES (folha de pessoal) | Câmara | download do portal de dados abertos | 2021 a 09/2026 |
+| TCE-PB, licitações (só vencedores) | Prefeitura (licitações) | download do portal de dados abertos | 2015 a 2026 |
+| Receita Federal, dados abertos do CNPJ (recorte dos fornecedores) | Prefeitura (licitações) | download do compartilhamento oficial da Receita, recorte manual | pasta de 12/2026 |
 
 ## Onde o geodata-jp ainda é usado
 

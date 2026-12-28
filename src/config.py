@@ -51,4 +51,6 @@ EXCECOES_SICONFI = {
 ANO_INICIAL_CAMARA = 2021
 # Folha de pessoal do TCE-PB (servidores-AAAA.zip): começa em 2013 (página Prefeitura, issue #54)
 ANO_INICIAL_SERVIDORES = 2013
+# Licitações do TCE-PB (licitacoes-AAAA.zip): o arquivo existe de 2015 em diante (issue #57)
+ANO_INICIAL_LICITACOES = 2015
 LEGISLATURAS_CAMARA = (18, 19)

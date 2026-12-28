@@ -24,7 +24,8 @@ from datetime import date
 from pathlib import Path
 
 from src.collect.download import download
-from src.config import ANO_INICIAL_CAMARA, ANO_INICIAL_DESPESAS, ANO_INICIAL_SERVIDORES, COD_MUNICIPIO_TCE
+from src.config import (ANO_INICIAL_CAMARA, ANO_INICIAL_DESPESAS, ANO_INICIAL_LICITACOES, ANO_INICIAL_SERVIDORES,
+                        COD_MUNICIPIO_TCE)
 
 BASE = "https://download.tce.pb.gov.br/dados-abertos"
 FONTE = "TCE-PB - Dados Abertos do SAGRES - Despesas por município"
@@ -42,7 +43,7 @@ def url_despesas(ano: int) -> str:
 def main(force: bool = False, atualizar: bool = False, so_ano_corrente: bool = False) -> None:
     ano_corrente = date.today().year
     inicio_despesas = ano_corrente if so_ano_corrente else ANO_INICIAL_DESPESAS
-    inicio_licitacoes = ano_corrente if so_ano_corrente else ANO_INICIAL_CAMARA
+    inicio_licitacoes = ano_corrente if so_ano_corrente else ANO_INICIAL_LICITACOES
     inicio_servidores = ano_corrente if so_ano_corrente else ANO_INICIAL_SERVIDORES
     download(
         f"{BASE}/?prefix=dados-por-municipio/{COD_MUNICIPIO_TCE}/",
@@ -68,7 +69,7 @@ def main(force: bool = False, atualizar: bool = False, so_ano_corrente: bool = F
             force=force or (atualizar and ano == ano_corrente),
             tentativas=TENTATIVAS,
         )
-    # Licitações homologadas (só as propostas vencedoras), usadas na Câmara (issue #50); de ANO_INICIAL_CAMARA
+    # Licitações homologadas (só as propostas vencedoras), usadas na Câmara (issue #50) e na Prefeitura (#57), de 2015
     for ano in range(inicio_licitacoes, ano_corrente + 1):
         download(
             f"{BASE}/dados-por-municipio/{COD_MUNICIPIO_TCE}/licitacoes/licitacoes-{ano}.zip",
