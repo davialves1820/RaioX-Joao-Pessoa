@@ -80,6 +80,11 @@ Duas empresas vencedoras ficam ligadas quando:
 - **uma é sócia da outra**.
 
 Um grupo reúne as empresas ligadas direta ou indiretamente (A ligada a B e B ligada a C formam um grupo de três).
+Um consórcio vencedor tem como sócias as empresas que o formam, então consórcio e consorciadas ficam no mesmo
+grupo: é uma ligação formal e pública, não oculta (`fornecedores.csv` marca os consórcios na coluna `consorcio`).
+
+No recorte de 12/2026: 210 grupos reúnem 500 das 4.989 empresas vencedoras (157 grupos de 2 empresas; o maior tem
+7), e 51 pares de empresas de um mesmo grupo venceram na mesma licitação (42 licitações).
 
 Limitações:
 
@@ -97,7 +102,7 @@ da mesma licitação. Como o arquivo só traz vencedores, não se sabe se elas d
 |---|---|
 | Concentração | por ano e órgão, a parcela do valor vencido por empresas que ficou com a maior e com as 5 maiores (pessoas físicas só somadas, à parte) |
 | Dispensas repetidas | 3 ou mais dispensas da mesma empresa no mesmo órgão e no mesmo ano |
-| Empresa recente | início da atividade (Receita) até 180 dias antes da primeira vitória dela nos dados |
+| Empresa recente | início da atividade (Receita) até 180 dias antes da primeira vitória dela nos dados. Consórcios ficam de fora: são abertos para executar o contrato que venceram, então a abertura logo depois da vitória é o esperado. Alguns CNPJs (consórcios e empresários individuais) têm início da atividade depois da primeira vitória; ficam com `dias_ate_primeira_vitoria` negativo e fora do sinal |
 
 Os limites legais de valor da dispensa (art. 75 da Lei 14.133 e decretos de atualização; art. 24 da Lei 8.666)
 não são aplicados: mudam por decreto e por tipo de objeto, e só entram depois de conferidos no texto oficial.

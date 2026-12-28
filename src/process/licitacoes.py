@@ -219,7 +219,9 @@ def fornecedores(v: pd.DataFrame, rec_emp: pd.DataFrame | None) -> pd.DataFrame:
     inicio = pd.to_datetime(f["data_inicio_atividade"], errors="coerce")
     dias = (pd.to_datetime(f["primeira_homologacao"]) - inicio).dt.days
     f["dias_ate_primeira_vitoria"] = dias
-    f["empresa_recente"] = dias.between(0, DIAS_EMPRESA_RECENTE)
+    # consórcio é aberto para executar o contrato que venceu: abertura logo depois da vitória é o esperado
+    f["consorcio"] = f["natureza_juridica"].fillna("").str.startswith("Consorcio")
+    f["empresa_recente"] = dias.between(0, DIAS_EMPRESA_RECENTE) & ~f["consorcio"]
     return f
 
 
@@ -361,7 +363,8 @@ def main() -> None:
             "grupos": "empresas ligadas por sócio em comum (pessoa física: nome + CPF mascarado pela Receita; "
                       "empresa: CNPJ) ou por uma ser sócia da outra; sócios não saem do processamento",
             "dispensas_repetidas": f"{DISPENSAS_REPETIDAS} ou mais dispensas da mesma empresa no mesmo órgão e ano",
-            "empresa_recente": f"início da atividade até {DIAS_EMPRESA_RECENTE} dias antes da primeira vitória",
+            "empresa_recente": f"início da atividade até {DIAS_EMPRESA_RECENTE} dias antes da primeira vitória; "
+                               "consórcios fora (são abertos para executar o contrato vencido)",
             "aviso": "padrão não é irregularidade",
         },
         "arquivos_brutos": {k: x for k, x in manifest.items()

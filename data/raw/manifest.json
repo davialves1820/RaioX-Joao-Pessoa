@@ -6453,6 +6453,13 @@
     "bytes": 360455,
     "sha256": "5eb214875cf3550b4864f6ee78845be36528237b90867cc516f04b4f8d974933"
   },
+  "receita_cnpj/2026-12/estabelecimentos.csv": {
+    "url": "https://arquivos.receitafederal.gov.br/public.php/webdav/2026-12/Estabelecimentos*.zip (recorte)",
+    "fonte": "Receita Federal - Dados Abertos do CNPJ",
+    "baixado_em": "2026-12-28T17:15:14Z",
+    "bytes": 353314,
+    "sha256": "d588b1c6fa9c03f9467738b98d1a29a5dbbf53d0f09675109fc2c8bed8dacfcb"
+  },
   "receita_cnpj/2026-12/naturezas.csv": {
     "url": "https://arquivos.receitafederal.gov.br/public.php/webdav/2026-12/Naturezas.zip",
     "fonte": "Receita Federal - Dados Abertos do CNPJ",
