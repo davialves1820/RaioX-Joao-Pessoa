@@ -7,8 +7,10 @@ mesmos matizes, em tons escolhidos para o fundo escuro, e não uma inversão aut
 
 from __future__ import annotations
 
+import html
 import math
 import re
+from pathlib import Path
 
 import streamlit as st
 import streamlit.components.v1 as components
@@ -38,6 +40,12 @@ CLARO = {
     "outras_saude": "#e34948",
     "verde": "#1baf7a",
     "mata": "#008300",
+    # identidade "Sol nascente" (só em títulos, marcas e detalhes; os gráficos usam a paleta acima)
+    "marca_tinta": "#0f2440",  # azul-marinho dos títulos
+    "marca_sol": "#e8692f",  # laranja do sol: barras e pontos decorativos
+    "marca_sol_texto": "#b4501c",  # laranja escurecido para texto (contraste 4,9:1 no fundo claro)
+    "marca_mar": "#1d5fb4",
+    "marca_nevoa": "#eef3fa",  # fundo azulado de destaques
 }
 
 ESCURO = {
@@ -65,6 +73,11 @@ ESCURO = {
     "outras_saude": "#e66767",
     "verde": "#199e70",
     "mata": "#008300",
+    "marca_tinta": "#f0efec",
+    "marca_sol": "#f07a3e",
+    "marca_sol_texto": "#f39a6b",  # contraste 6,9:1 no fundo escuro
+    "marca_mar": "#9ec5f4",
+    "marca_nevoa": "#232f3f",
 }
 
 
@@ -163,7 +176,7 @@ def layout_grafico(fig, t: dict):
 
 _CSS = """
 <style>
-.block-container {padding-top: 2.2rem; padding-bottom: 3rem;}
+.block-container {padding-top: 1.4rem; padding-bottom: 3rem;}
 h1 {font-size: 2.1rem !important; padding-bottom: 0.1rem !important;}
 h2 {font-size: 1.45rem !important;}
 h3 {font-size: 1.15rem !important;}
@@ -224,6 +237,55 @@ h3 {font-size: 1.15rem !important;}
 .rx-rodape {font-size: 0.85rem; opacity: 0.8; margin-top: 2.5rem; padding-top: 1rem;
             border-top: 1px solid rgba(128, 128, 128, 0.25);}
 .rx-rodape a {color: inherit;}
+</style>
+"""
+
+# Identidade visual "Sol nascente": cabeçalho das páginas, títulos de seção, números, abas, menu e rodapé.
+_CSS_MARCA = """
+<style>
+:root {--rx-tinta: %(marca_tinta)s; --rx-sol: %(marca_sol)s; --rx-sol-texto: %(marca_sol_texto)s;
+       --rx-mar: %(marca_mar)s; --rx-nevoa: %(marca_nevoa)s; --rx-tinta-2: %(tinta_2)s; --rx-linha: %(grade)s;}
+h1, h2, h3, h4, h5 {color: var(--rx-tinta); letter-spacing: -0.015em;}
+h1 {letter-spacing: -0.03em;}
+/* cabeçalho da página: marcador da seção, título, resumo e a linha do horizonte */
+.rx-cab {margin: 0.2rem 0 1.4rem;}
+.rx-cab .rx-sobre {display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.78rem; font-weight: 600;
+                   letter-spacing: 0.08em; text-transform: uppercase; color: var(--rx-sol-texto); margin: 0 0 0.35rem;}
+.rx-cab .rx-sobre::before {content: ""; width: 0.6rem; height: 0.6rem; border-radius: 50%%; background: var(--rx-sol);
+                           box-shadow: 0 0 0 3px color-mix(in srgb, var(--rx-sol) 22%%, transparent);}
+.rx-cab h1 {margin: 0 !important; padding: 0 !important; line-height: 1.08;}
+.rx-cab .rx-resumo {font-size: 1.05rem; line-height: 1.55; color: var(--rx-tinta-2); max-width: 68ch;
+                    margin: 0.6rem 0 0;}
+.rx-horizonte {height: 3px; border: 0; margin: 1.1rem 0 0; border-radius: 3px;
+               background: linear-gradient(90deg, var(--rx-sol) 0, var(--rx-sol) 72px, var(--rx-linha) 72px);}
+/* títulos de seção (####) com o traço do sol */
+[data-testid="stMarkdownContainer"] h4 {border-left: 3px solid var(--rx-sol); padding-left: 0.6rem !important;
+                                         margin-top: 0.6rem;}
+/* números: rótulo discreto em caixa alta e valor na fonte dos títulos */
+[data-testid="stMetricLabel"] p {font-size: 0.82rem !important; font-weight: 500; color: var(--rx-tinta-2);}
+[data-testid="stMetricValue"] {font-family: "Bricolage Grotesque", Inter, sans-serif; color: var(--rx-tinta);
+                               letter-spacing: -0.02em;}
+.rx-kicker {color: var(--rx-sol-texto) !important; opacity: 1 !important; font-weight: 600; font-size: 0.74rem !important;}
+[data-testid="stMarkdownContainer"] h3 {font-family: "Bricolage Grotesque", Inter, sans-serif;}
+/* abas: a selecionada fica com a tinta do título e o traço do sol */
+[data-testid="stTab"] p {font-weight: 500;}
+[data-testid="stTab"][aria-selected="true"] p {color: var(--rx-tinta); font-weight: 650;}
+/* menu de páginas no topo: a página atual em pílula azulada */
+[data-testid="stTopNavLink"] {border-radius: 999px !important;}
+[data-testid="stTopNavLink"][aria-current="page"], [data-testid="stTopNavLink"].active {background: var(--rx-nevoa) !important;}
+.rx-nav-cel a.rx-atual {background: var(--rx-nevoa); border-color: var(--rx-sol) !important;}
+/* rodapé com a marca */
+.rx-rodape {display: flex; gap: 1rem; align-items: flex-start; opacity: 1 !important; color: var(--rx-tinta-2);}
+.rx-rodape svg {flex: none; width: 40px; height: 40px;}
+.rx-rodape .rx-nome {font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 700; color: var(--rx-tinta);
+                     font-size: 1rem; margin-bottom: 0.15rem;}
+.rx-rodape .rx-links {margin-top: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem;}
+.rx-rodape .rx-links a {color: var(--rx-mar); text-decoration: none; font-weight: 500;}
+.rx-rodape .rx-links a:hover {text-decoration: underline;}
+@media (max-width: 640px) {
+  .rx-cab .rx-resumo {font-size: 0.98rem;}
+  .rx-rodape svg {width: 32px; height: 32px;}
+}
 </style>
 """
 
@@ -325,6 +387,7 @@ setInterval(() => {
 def preparar_pagina(t: dict) -> None:
     """Estilo comum, botão de tema e observador do tema; chamar no início de cada página."""
     st.markdown(_CSS, unsafe_allow_html=True)
+    st.markdown(_CSS_MARCA % t, unsafe_allow_html=True)
     components.html(_OBSERVADOR % t["tipo"], height=0)
 
 
@@ -335,20 +398,39 @@ PAGINAS = {"bairros": ("Bairros", "./"), "servicos": ("Serviços", "./servicos")
            "camara": ("Câmara", "./camara")}
 
 
+# Marcador acima do título de cada página (o tema da página, em poucas palavras)
+SOBRE = {"bairros": "Território e população", "servicos": "Serviços públicos", "dinheiro": "Orçamento da cidade",
+         "prefeitura": "Poder Executivo", "camara": "Poder Legislativo"}
+ICONE = Path(__file__).resolve().parents[2] / "static" / "logo-icone.svg"
+
+
+def _html(texto: str) -> str:
+    """Texto do cabeçalho em HTML seguro; **negrito** do markdown vira <strong>."""
+    seguro = html.escape(texto).replace("$", "&#36;")
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", seguro)
+
+
 def cabecalho(titulo: str, subtitulo: str, pagina: str | None = None) -> None:
-    """Título da página. No celular, mostra antes um menu com as páginas (o do Streamlit fica escondido)."""
+    """Cabeçalho da página: marcador do tema, título, resumo e a linha do horizonte. No celular, mostra antes um
+    menu com as páginas (o do Streamlit fica escondido)."""
     links = "".join(f'<a href="{href}" target="_self"{" class=\"rx-atual\"" if chave == pagina else ""}>{nome}</a>'
                     for chave, (nome, href) in PAGINAS.items())
     st.markdown(f'<nav class="rx-nav-cel" aria-label="Páginas">{links}</nav>', unsafe_allow_html=True)
-    st.title(titulo)
-    st.caption(subtitulo)
+    sobre = f'<p class="rx-sobre">{_html(SOBRE[pagina])}</p>' if pagina in SOBRE else ""
+    st.markdown(f'<header class="rx-cab">{sobre}<h1>{_html(titulo)}</h1>'
+                f'<p class="rx-resumo">{_html(subtitulo)}</p><div class="rx-horizonte"></div></header>',
+                unsafe_allow_html=True)
 
 
 def rodape() -> None:
-    """Rodapé de todas as páginas: o que é o projeto e onde está o código."""
+    """Rodapé de todas as páginas: a marca, o que é o projeto e onde estão o código e a metodologia."""
+    icone = ICONE.read_text(encoding="utf-8") if ICONE.exists() else ""
     st.markdown(
-        '<div class="rx-rodape">Raio-X dos Bairros de João Pessoa é um projeto aberto, feito só com dados públicos '
-        "oficiais (IBGE, TCE-PB, SAPL da Câmara, Tesouro Nacional, DATASUS, INEP e outros). Cada número aponta "
-        "para o arquivo de origem, e as limitações estão explicadas em cada página. Código, metodologia e fontes no "
-        f'<a href="{REPOSITORIO}" target="_blank" rel="noopener">GitHub</a>; sugestões e contribuições são '
-        "bem-vindas.</div>", unsafe_allow_html=True)
+        f'<footer class="rx-rodape">{icone}<div><div class="rx-nome">Raio-X dos Bairros de João Pessoa</div>'
+        "Projeto aberto, feito só com dados públicos oficiais (IBGE, TCE-PB, SAPL da Câmara, Tesouro Nacional, "
+        "DATASUS, INEP, TSE, Receita Federal e outros). Cada número aponta para o arquivo de origem, e as limitações "
+        "estão explicadas em cada página. Sugestões e contribuições são bem-vindas."
+        f'<div class="rx-links"><a href="{REPOSITORIO}" target="_blank" rel="noopener">Código no GitHub</a>'
+        f'<a href="{REPOSITORIO}/blob/main/docs/fontes.md" target="_blank" rel="noopener">Metodologia e fontes</a>'
+        f'<a href="{REPOSITORIO}/issues" target="_blank" rel="noopener">Sugerir ou reportar um erro</a></div>'
+        "</div></footer>", unsafe_allow_html=True)

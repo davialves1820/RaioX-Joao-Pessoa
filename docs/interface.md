@@ -4,6 +4,31 @@
 
 Como as páginas estão organizadas, o tema claro e escuro e o uso no celular.
 
+## Identidade visual
+
+O site tem uma identidade própria, chamada **Sol nascente**: João Pessoa é a cidade onde o sol nasce
+primeiro nas Américas. A marca é um sol nascendo sobre o mar, em azul-marinho e laranja.
+
+- **Marca:** `static/logo-icone.svg` (ícone, usado no canto do menu, no rodapé e como favicon,
+  `static/favicon.png`) e `static/logo.svg` / `static/logo-escuro.svg` (ícone com o nome, para o tema claro
+  e o escuro). O nome está em contornos, então o arquivo não depende de fonte instalada.
+- **Fontes:** *Bricolage Grotesque* nos títulos e nos números em destaque, *Inter* no texto, nas tabelas e
+  nos controles. As duas são servidas pelo próprio app (`static/fonts`, `server.enableStaticServing`),
+  sem chamada ao Google Fonts, e estão sob a licença SIL Open Font License (`static/fonts/OFL-*.txt`).
+- **Cores da marca** (`marca_*` em `src/app/tema.py`): azul-marinho `#0f2440` nos títulos e no texto do
+  tema claro; laranja do sol `#e8692f` (claro) e `#f07a3e` (escuro) só em detalhes, como o ponto do
+  marcador, o traço dos títulos de seção e a linha do horizonte; para texto em laranja, tons com contraste
+  de pelo menos 4,5:1 (`#b4501c` no claro, `#f39a6b` no escuro). As cores dos mapas e dos gráficos
+  continuam as da paleta validada: a identidade não muda o significado de nenhuma cor de dado.
+- **Cabeçalho das páginas** (`tema.cabecalho`): um marcador com o tema da página (Território e população,
+  Serviços públicos, Orçamento da cidade, Poder Executivo, Poder Legislativo), o título, o resumo em texto
+  maior e a "linha do horizonte", um traço cinza com o começo em laranja.
+- **Componentes:** cantos arredondados (0,75 rem) e botões em pílula; títulos de seção (`####`) com um traço
+  laranja à esquerda; números (`st.metric`) com o valor na fonte dos títulos; cabeçalho das tabelas em
+  fundo azulado; aba selecionada e página atual do menu destacadas.
+- **Rodapé:** a marca, o que é o projeto e três links (código, metodologia e fontes, sugerir ou reportar
+  um erro).
+
 ## Organização das páginas
 
 Nas páginas de bairros, serviços e despesas, o mapa (ou as opções, na de despesas) fica na primeira tela, e o resto fica em abas
@@ -83,5 +108,5 @@ Ajustes de CSS para telas de até 640 px (`_CSS` em `src/app/tema.py`):
 
 ## Rodapé
 
-Todas as páginas terminam com o mesmo rodapé (`tema.rodape()`, chamado em `streamlit_app.py`): o que é o
-projeto, as fontes e o link para o repositório, com o convite para contribuir.
+Todas as páginas terminam com o mesmo rodapé (`tema.rodape()`, chamado em `streamlit_app.py`): a marca, o
+que é o projeto e as fontes, o convite para contribuir e os links para o código, a metodologia e as issues.

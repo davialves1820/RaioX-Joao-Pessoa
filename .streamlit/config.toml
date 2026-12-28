@@ -1,12 +1,52 @@
-# Tema claro e escuro. O site abre no tema do sistema; o botão de tema no topo troca (src/app/tema.py).
-# Cores: paleta validada (ver README, "Cores"). Os gráficos e o mapa trocam de cor junto (src/app/tema.py).
+# Identidade visual "Sol nascente" (docs/interface.md, "Identidade visual"): João Pessoa é a cidade onde o sol
+# nasce primeiro nas Américas. Tinta azul-marinho (o mar) e um laranja de nascer do sol nos detalhes, com as
+# fontes Bricolage Grotesque (títulos) e Inter (texto e números), servidas pelo próprio app (static/fonts, OFL).
+# Fundos e cores dos gráficos e do mapa: paleta validada (src/app/tema.py), que não muda com a identidade.
+# O site abre no tema do sistema; o botão de tema no topo troca (src/app/tema.py).
+[theme]
+font = "Inter, sans-serif"
+headingFont = "Bricolage Grotesque, Inter, sans-serif"
+headingFontWeights = [700, 700, 650, 650, 600, 600]
+baseRadius = "0.75rem"
+buttonRadius = "full"
+showWidgetBorder = true
+metricValueFontWeight = 600
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin.woff2"
+weight = "100 900"
+unicodeRange = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-ext.woff2"
+weight = "100 900"
+unicodeRange = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+
+[[theme.fontFaces]]
+family = "Bricolage Grotesque"
+url = "app/static/fonts/bricolage-latin.woff2"
+weight = "200 800"
+unicodeRange = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+
+[[theme.fontFaces]]
+family = "Bricolage Grotesque"
+url = "app/static/fonts/bricolage-latin-ext.woff2"
+weight = "200 800"
+unicodeRange = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+
 [theme.light]
 base = "light"
 primaryColor = "#2a78d6"
 backgroundColor = "#fcfcfb"
 secondaryBackgroundColor = "#f0efec"
-textColor = "#0b0b0b"
+textColor = "#0f2440"
 borderColor = "#e1e0d9"
+linkColor = "#1d5fb4"
+dataframeHeaderBackgroundColor = "#eef3fa"
+dataframeHeaderTextColor = "#0f2440"
+dataframeBorderColor = "#e1e0d9"
 
 [theme.dark]
 base = "dark"
@@ -15,9 +55,14 @@ backgroundColor = "#1a1a19"
 secondaryBackgroundColor = "#2c2c2a"
 textColor = "#f0efec"
 borderColor = "#383835"
+linkColor = "#9ec5f4"
+dataframeHeaderBackgroundColor = "#232f3f"
+dataframeHeaderTextColor = "#f0efec"
+dataframeBorderColor = "#383835"
 
 [server]
 headless = true
+enableStaticServing = true
 
 [browser]
 gatherUsageStats = false
