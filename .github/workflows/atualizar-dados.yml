@@ -156,6 +156,8 @@ jobs:
           python -m src.process.contas
           python -m src.process.prefeito
           python -m src.process.servidores
+          # usa o último recorte da Receita já processado (data/processed/licitacoes/receita_*.csv)
+          python -m src.process.licitacoes
       - name: Processar (Câmara)
         if: steps.coleta.outputs.completa == 'sim'
         run: |

@@ -42,6 +42,7 @@ FORA = {
                                 "baixar do DATASUS",
     "filipeia/": "o portal da Prefeitura não declara licença; exportar à mão (ver src/collect/filipeia.py)",
     "geodata_jp/": "o repositório de origem não declara licença; baixar de lá",
+    "receita_cnpj/": "traz nome de sócios de empresas; refazer o recorte com python -m src.collect.receita_cnpj",
 }
 
 
