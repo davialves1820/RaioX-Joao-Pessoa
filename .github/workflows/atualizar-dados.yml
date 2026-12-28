@@ -6,7 +6,8 @@ name: Atualizar dados
 # - camara (segundas e quintas): o que mudou no SAPL da Câmara e as despesas do TCE-PB do ano corrente
 #   (para a execução das emendas). Folha, despesas por órgão e RGF ficam como estão.
 # - completo (mensal, dia 15): também as despesas do TCE-PB de todos os anos, a folha de pessoal, o
-#   IPCA e a população (IBGE) e o SICONFI; refaz a página "Para onde vai o dinheiro" e a Câmara inteira.
+#   IPCA e a população (IBGE), o SICONFI, as obras (GeoPB) e a previdência; refaz a página "Para onde vai o
+#   dinheiro", as obras, o orçamento, a previdência e a Câmara inteira.
 on:
   schedule:
     # 06:23 UTC = 03:23 em João Pessoa. Duas rodadas por semana também mantêm vivo o cache dos
@@ -16,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "camara (SAPL) ou completo (também despesas, folha, IPCA e SICONFI)"
+        description: "camara (SAPL) ou completo (também despesas, folha, IPCA, SICONFI, obras e previdência)"
         type: choice
         options: [camara, completo]
         default: camara
@@ -86,6 +87,8 @@ jobs:
             data/raw/tce_pb
             data/raw/siconfi
             data/raw/ibge_sidra
+            data/raw/geopb
+            data/raw/previdencia
           key: brutos-${{ github.run_id }}
           restore-keys: brutos-
       # O manifesto versionado pode não ter os arquivos baixados numa rodada cujo PR ainda não foi
@@ -134,6 +137,8 @@ jobs:
           python -m src.collect.ibge_sidra --atualizar
           python -m src.collect.siconfi
           python -m src.collect.tse
+          python -m src.collect.geopb
+          python -m src.collect.previdencia
 
       - name: Guardar arquivos brutos
         if: always()
@@ -146,6 +151,8 @@ jobs:
             data/raw/tce_pb
             data/raw/siconfi
             data/raw/ibge_sidra
+            data/raw/geopb
+            data/raw/previdencia
           key: brutos-${{ github.run_id }}
 
       - name: Processar (despesas)
@@ -154,6 +161,9 @@ jobs:
           python -m src.process.despesas
           python -m src.process.receitas
           python -m src.process.contas
+          python -m src.process.orcamento
+          python -m src.process.obras
+          python -m src.process.previdencia
           python -m src.process.prefeito
           python -m src.process.servidores
           # usa o último recorte da Receita já processado (data/processed/licitacoes/receita_*.csv)

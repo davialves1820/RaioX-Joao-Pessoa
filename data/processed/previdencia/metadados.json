@@ -1,0 +1,317 @@
+{
+  "fonte": "Ministério da Previdência Social: Suplemento do Servidor Público e situação do CRP dos estados e capitais",
+  "suplemento": "suplemento-2026.zip",
+  "planilhas_usadas": {
+    "segurados": "NÚMERO DE SEGURADOS - ESTADOS E MUNICÍPIOS - CIVIS",
+    "resultado_atuarial": "RESULTADO ATUARIAL - ESTADOS E MUNICÍPIOS - CIVIS",
+    "cobertura": "COBERTURA PREVIDENCIÁRIA - ESTADOS E MUNICÍPIOS - CIVIS",
+    "resultado_financeiro": "RESULTADO FINANCEIRO - ESTADOS E MUNICÍPIOS - CIVIS",
+    "contribuicoes": "RECEITA DE CONTRIBUIÇÕES DOS SEGURADOS E PATRONAIS - ESTADOS E MUNICÍPIOS - CIVIS",
+    "evolucao_contribuicoes": "EVOLUÇÃO DE RECEITAS DE CONTRIBUIÇÕES - ESTADOS E MUNICÍPIOS - CIVIS",
+    "remuneracao_media": "REMUNERAÇÃO MÉDIA - ESTADOS E MUNICÍPIOS - CIVIS",
+    "idade_media": "MÉDIA DE IDADE - ESTADOS E MUNICÍPIOS - CIVIS",
+    "parcelamento": "RECURSOS E SALDO DE PARCELAMENTO - ESTADOS E MUNICÍPIOS"
+  },
+  "planilhas_fora": {
+    "EVOLUÇÃO DE DESPESA COM BENEFÍCIOS": "a série de João Pessoa salta de R$ 11,7 mi (2023) para R$ 429,0 mi (2024): os anos anteriores parecem cobrir só parte do regime; fica de fora até o Ministério explicar a quebra",
+    "ALÍQUOTAS": "duas tabelas lado a lado, em layout diferente das outras planilhas; não usada no painel"
+  },
+  "crp_meses": [
+    "2023-05",
+    "2026-12"
+  ],
+  "regras": {
+    "cadprev": "a API do CADPREV está parada desde 22/07/2023 (aviso do Ministério); por isso o Suplemento",
+    "massa": "massa civil (o IPM não tem militares)",
+    "crp": "lido do PDF pela posição de cada marca nas colunas da parte das capitais"
+  },
+  "arquivos_brutos": {
+    "previdencia/crp/1-situacao-do-crp-dos-estados-e-capitais_janeiro_2026.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/1-situacao-do-crp-dos-estados-e-capitais_janeiro_2026.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:00Z",
+      "bytes": 116569,
+      "sha256": "689d1e165867b0688773e3fbc447d102f0982f8239c06e08f6767f068213cd34"
+    },
+    "previdencia/crp/12-situacao-do-crp-dos-estados-e-capitais_dezembro_2025.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/12-situacao-do-crp-dos-estados-e-capitais_dezembro_2025.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:00Z",
+      "bytes": 116458,
+      "sha256": "eb8b5a9e2e0e34d8f6e8c1f6bcd94d621fc35f3d87d1d4ab1a88db20d1ec7c38"
+    },
+    "previdencia/crp/1SituaodoCRPdosEstadoseCapitaisMai2023.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/2024/1SituaodoCRPdosEstadoseCapitaisMai2023.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:52Z",
+      "bytes": 123391,
+      "sha256": "f6bf77458cc2d70dbb832dc69ebd48ba7626044d573c61c3994758e664f5c67b"
+    },
+    "previdencia/crp/6SituaodoCRPdosEstadoseCapitaisJun2025.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/6SituaodoCRPdosEstadoseCapitaisJun2025.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:06Z",
+      "bytes": 116006,
+      "sha256": "a37202c35fd7c49d24a33f3f6a64f6bee90086d39d45752c9cf3fdff6c8447bb"
+    },
+    "previdencia/crp/6SituaodoCRPdosEstadoseCapitaisJun_2026.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/6SituaodoCRPdosEstadoseCapitaisJun_2026.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:29:54Z",
+      "bytes": 205403,
+      "sha256": "70a902401e6befef1dbf5311b74ec96f34ebf51b50206dd4b45c2646959172bf"
+    },
+    "previdencia/crp/6SituaodoCRPdosEstadoseCapitaisabr2024.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/estatisticas-e-informacoes-dos-rpps-1/arquivos/2024/6SituaodoCRPdosEstadoseCapitaisabr2024.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:17Z",
+      "bytes": 40530,
+      "sha256": "98fc49d03388c2b45fdcacf35bbbca62d204dcb3682e965e2f482d51e40a7fd6"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitais.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitais.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:10Z",
+      "bytes": 497483,
+      "sha256": "b3c08e2b32dea627a242e8bcb72f8b9d0cce74a021a2fe4bcae65dfc2bdcf11d"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisABRIL.2025.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisABRIL.2025.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:08Z",
+      "bytes": 41270,
+      "sha256": "402de1ed5d2f6e9037b972b6de3da66c7da32ea35ea77f0c60147b4b4c3e9212"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisAGOSTO.20241.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/certificado-de-regularidade-previdenciaria-crp/SituaodoCRPdosEstadoseCapitaisAGOSTO.20241.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:14Z",
+      "bytes": 41333,
+      "sha256": "574d1ec05189410dc7ceac30c3608412e98bf332e2661b1e7473b540002dfc44"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisDEZ.2024.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisDEZ.2024.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:12Z",
+      "bytes": 41882,
+      "sha256": "8c379a857f610b4e072c30aa7ef53a8eecc8b84338d38b399966077d3b9c24c5"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisDezembro2026.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/2027/SituaodoCRPdosEstadoseCapitaisDezembro2026.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:29:48Z",
+      "bytes": 272525,
+      "sha256": "763e5799bd48c3c7cb67f77617248e19154921c517a40c990bf1632f503bb7fa"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisFEV.2024.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/legislacao-dos-rpps/arquivos/2025/SituaodoCRPdosEstadoseCapitaisFEV.2024.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:19Z",
+      "bytes": 412910,
+      "sha256": "6ce12dafea9a521fa32fa4c54545893f4d565263e29eb0f01411625fdaf5592e"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisFEV.2026.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisFEV.2026.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:29:59Z",
+      "bytes": 204829,
+      "sha256": "3d68d10048cccdb6446b98d86dd47d75e0118fea841e64e6a6b2253d43c90875"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisJAN.2025.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisJAN.2025.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:11Z",
+      "bytes": 41752,
+      "sha256": "24601b383a7bfc44e9c523f655b99b74021b9c9fb602a5776a2d824f5c86f389"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisJUNHO.2024.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisJUNHO.2024.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:16Z",
+      "bytes": 40526,
+      "sha256": "15c898c8a830f335f5f06230c72e50071ead452ab9db44191ca9107f349816cb"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisMAIO.2024.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/crp-1/SituaodoCRPdosEstadoseCapitaisMAIO.2024.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:16Z",
+      "bytes": 40520,
+      "sha256": "5e7912b01009088bce9369a43490ee1ab2f58f72dfeca6385e31e769d2f8151c"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisMAIO.2025.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisMAIO.2025.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:06Z",
+      "bytes": 41265,
+      "sha256": "16196dba0a112105ef6e45da5802f92043853d22db6deee99392d5d31123af72"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisMAR.2025.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisMAR.2025.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:08Z",
+      "bytes": 41510,
+      "sha256": "12f7aaa16a131e0017788ead12d40f74d9699e1a2318fff096f2f6568c56ac52"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisMai_2026.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisMai_2026.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:29:55Z",
+      "bytes": 205405,
+      "sha256": "2bc91c78c24a89a46657cb8c25e3fc643fb7c3eb128946a227a39cf158b9fa9e"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisNOV.2024.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/crp-1/SituaodoCRPdosEstadoseCapitaisNOV.2024.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:12Z",
+      "bytes": 41682,
+      "sha256": "ade7009f78c6bca1fcab3c6f2b512d39acd1d2e3f08d0cf8fd8120e4adf5aca4"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisOut2026.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisOut2026.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:29:50Z",
+      "bytes": 205642,
+      "sha256": "5c45baeda78b5baa03f8713f08c3750ea0c63ee33fb92973aafce999c3365459"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisSETEMBRO.2024.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisSETEMBRO.2024.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:14Z",
+      "bytes": 41342,
+      "sha256": "2b3e8d351a35e2b5209f443ae9a0b2c97c575793791d8fbbd7f1bf7643acbb8d"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisabr_2026.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisabr_2026.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:29:56Z",
+      "bytes": 204850,
+      "sha256": "42e95fe70d970fbf92db003fef40898c7bcb714b8cd40d228fec7d5f926e268f"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisago.2025.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisago.2025.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:04Z",
+      "bytes": 116077,
+      "sha256": "156bcf71d4bd0739a780204aedf861088736946b83a107ff90f917e8553b2d78"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisago.2026.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisago.2026.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:29:52Z",
+      "bytes": 205554,
+      "sha256": "ab6afac90c699058aa1d6d5cb3f2161ed0ab2c6ca49b07d490813e3d2b315064"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisjan2024.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/2024/SituaodoCRPdosEstadoseCapitaisjan2024.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:21Z",
+      "bytes": 114951,
+      "sha256": "f79d98e1401ba6f47442da75be1ddb5220f3311a4da3616ed2c513ac7a164d4f"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisjulho_2026.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisjulho_2026.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:29:53Z",
+      "bytes": 205512,
+      "sha256": "1b48a3c7214c9be6419767f4420b675e0e4a7a9b136d5f52d82a4ad11858f214"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaismar.2026.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaismar.2026.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:29:58Z",
+      "bytes": 205512,
+      "sha256": "dc1f85f322d6a3d8eb6ac39be16e4cd4fc787ff64412ab7c4f728c20e4ab535f"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisnov.20251.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisnov.20251.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:02Z",
+      "bytes": 116469,
+      "sha256": "592f19d18bbc73eb8132e3b51eee69eb4b1a4248aa1e43751b3bc65e47e62629"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisnovembro2026.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisnovembro2026.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:29:49Z",
+      "bytes": 273352,
+      "sha256": "de4308cc15ad4acc775015964404c677d84f3b944879bea8d1708dda8dd40f0d"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisoutubro.2025.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisoutubro.2025.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:02Z",
+      "bytes": 116113,
+      "sha256": "fc76089b00642b9afc3977155efa23865c80644a0c19e4d8f4a203de81cea5e8"
+    },
+    "previdencia/crp/SituaodoCRPdosEstadoseCapitaisset.2025.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisset.2025.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:03Z",
+      "bytes": 116115,
+      "sha256": "ec30dd8f42b903b12443523640e5bf749fbcd4c481757a815c3765fb2df47e17"
+    },
+    "previdencia/crp/copy_of_SituaodoCRPdosEstadoseCapitais.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/copy_of_SituaodoCRPdosEstadoseCapitais.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:04Z",
+      "bytes": 116018,
+      "sha256": "1a3c192a44e5c4c503e825cde681222a6dd956b7f15d95c2bbd7797609f4513c"
+    },
+    "previdencia/crp/situacao-do-crp-dos-estados-e-capitais-dez-2023.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/estatisticas-e-informacoes-dos-rpps-1/arquivos/2023/situacao-do-crp-dos-estados-e-capitais-dez-2023.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:21Z",
+      "bytes": 115765,
+      "sha256": "56aa6d485e7c3c4bc1aabbf20a8610bd91a847fa7e750ce091a3fcc95980781b"
+    },
+    "previdencia/crp/situacao-do-crp-dos-estados-e-capitais-outubro-2024.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/situacao-do-crp-dos-estados-e-capitais-outubro-2024.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:13Z",
+      "bytes": 39506,
+      "sha256": "6ec91a0592dd3709f0e45f46a4556d2dc8b6c35970f1cdc1eb5b38d195c77a76"
+    },
+    "previdencia/crp/situacao-do-crp-dos-estados-e-capitais-set-2026.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/situacao-do-crp-dos-estados-e-capitais-set-2026.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:29:51Z",
+      "bytes": 205596,
+      "sha256": "a9adf97e6ca6ff3a5622fddca1e997601bdc293f7e52d88a4804a2de443afc35"
+    },
+    "previdencia/crp/situacao-do-crp-dos-estados-e-capitais_julho.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/situacao-do-crp-dos-estados-e-capitais_julho.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:15Z",
+      "bytes": 40314,
+      "sha256": "fdf1c7ddb9b77d9989bcce4aa6d4ba315f70ca6124cd03ba1505f7fd7afb1d82"
+    },
+    "previdencia/crp/situaodocrpdosestadosecapitais-mar-2024.pdf": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/legislacao-dos-rpps/crp/situaodocrpdosestadosecapitais-mar-2024.pdf",
+      "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+      "baixado_em": "2026-12-28T20:30:18Z",
+      "bytes": 40777,
+      "sha256": "f49f99eec2848c66e4e4b852612d9519ce6d51b6375f064f2c794e08c60512d4"
+    },
+    "previdencia/pagina-crp.html": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/situacao-do-certificado-de-regularidade-previdenciaria-crp-dos-estados-e-capitais",
+      "fonte": "Ministério da Previdência Social - página com os links dos arquivos",
+      "baixado_em": "2026-12-28T20:30:48Z",
+      "bytes": 149781,
+      "sha256": "6946d1ab15d77902c281714bd7f8d7ff72c85d7341e65a7ec8400b5a3ecdb8c9"
+    },
+    "previdencia/pagina-estatisticas.html": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/estatisticas-e-informacoes-dos-rpps-1/estatisticas-informacoes-dos-rpps",
+      "fonte": "Ministério da Previdência Social - página com os links dos arquivos",
+      "baixado_em": "2026-12-28T20:30:47Z",
+      "bytes": 161061,
+      "sha256": "33b42ed0354d42a9985b1d5f23643e511d23b378520b5b982bffd5694b83069c"
+    },
+    "previdencia/suplemento-2026.zip": {
+      "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/estatisticas-e-informacoes-dos-rpps-1/arquivos/2026/1estadosemunicipios.zip",
+      "fonte": "Ministério da Previdência Social - Suplemento do Servidor Público (RPPS de estados e municípios)",
+      "baixado_em": "2026-12-28T20:29:43Z",
+      "bytes": 3966777,
+      "sha256": "85405bdf2f6cdc5e31914ffea7dff6659682250d103638f2f1f86bfb0b9cb39d"
+    }
+  }
+}

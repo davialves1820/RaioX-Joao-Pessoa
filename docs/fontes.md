@@ -2,7 +2,7 @@
 
 [← Voltar ao README](../README.md)
 
-Todas as fontes usadas, como são obtidas e onde entram. Os detalhes e as limitações de cada uma estão na página que a usa: [bairros](bairros.md), [serviços](servicos.md) e [despesas](despesas.md).
+Todas as fontes usadas, como são obtidas e onde entram. Os detalhes e as limitações de cada uma estão na página que a usa: [bairros](bairros.md), [serviços](servicos.md) e [despesas](despesas.md), [obras](obras.md), [orçamento](orcamento.md) e [previdência](previdencia.md).
 
 As datas exatas (UTC), as URLs e os SHA-256 de cada arquivo estão em
 [`data/raw/manifest.json`](../data/raw/manifest.json).
@@ -27,6 +27,10 @@ As datas exatas (UTC), as URLs e os SHA-256 de cada arquivo estão em
 | TCE-PB, SAGRES (folha de pessoal) | Câmara | download do portal de dados abertos | 2021 a 09/2026 |
 | TCE-PB, licitações (só vencedores) | Prefeitura (licitações) | download do portal de dados abertos | 2015 a 2026 |
 | Receita Federal, dados abertos do CNPJ (recorte dos fornecedores) | Prefeitura (licitações) | download do compartilhamento oficial da Receita, recorte manual | pasta de 12/2026 |
+| TCE-PB, GeoPB (obras: cadastro, localização e medições) | Prefeitura (obras), em construção | API pública do GeoPB | consulta de 28/12/2026 |
+| Tesouro Nacional, SICONFI, RREO Anexo 02 (despesa por função) | Dinheiro (orçado × executado), em construção | API do SICONFI | 2015 a 2026 (5º bimestre) |
+| Ministério da Previdência Social, Suplemento do Servidor Público | Prefeitura (previdência), em construção | download do zip da página de estatísticas dos RPPS | edição 2026 (DRAA 2025, dados financeiros de 2024) |
+| Ministério da Previdência Social, situação do CRP dos estados e capitais | Prefeitura (previdência), em construção | download dos PDFs mensais | 05/2023 a 12/2026 |
 
 ## Onde o geodata-jp ainda é usado
 
