@@ -7,6 +7,17 @@ vereador, do Executivo ou da Mesa Diretora) e os bairros citados. As normas são
 sancionadas pelo prefeito, então aparecem nas duas seções do painel. A investigação está na
 [issue #58](https://github.com/davialves1820/RaioX-Joao-Pessoa/issues/58).
 
+## No painel
+
+Aba **"Leis"** da página Prefeitura:
+
+- filtros por ano, tipo e origem, e busca na ementa (sem diferenciar acentos) ou pelo número;
+- quantas leis, quantas do Executivo (e quantas vieram de medida provisória) e quantas de vereadores;
+- lista das leis com o projeto de origem, a autoria e os links para o texto oficial e para o SAPL;
+- tabela ano a ano por origem;
+- leis que citam cada bairro;
+- emendas à Lei Orgânica, com o aviso de que a versão consolidada não está nos dados.
+
 ## Fonte
 
 SAPL da Câmara Municipal (`sapl.joaopessoa.pb.leg.br`): normas jurídicas e matérias legislativas, com autoria.

@@ -1,4 +1,4 @@
-"""Página "Prefeitura": prefeito e vice, servidores e licitações do Executivo. Issues #53, #54 e #57.
+"""Página "Prefeitura": prefeito e vice, servidores, licitações e leis. Issues #53, #54, #57 e #58.
 
 Listas e tabelas no lugar de gráficos: quem visita quer saber quem governa, como foi a eleição, de onde veio o
 dinheiro da campanha e o que a chapa eleita declarou de bens.
@@ -6,12 +6,15 @@ dinheiro da campanha e o que a chapa eleita declarou de bens.
 
 from __future__ import annotations
 
+from datetime import datetime
+
 import pandas as pd
 import streamlit as st
 
 from src.app import dados as dados_bairros
 from src.app import dados_camara as dc
 from src.app import dados_despesas as dd
+from src.app import dados_leis as dl_leis
 from src.app import dados_licitacoes as dl
 from src.app import dados_prefeito as d
 from src.app import dados_servidores as ds
@@ -39,7 +42,7 @@ def _nome(nome: str) -> str:
 
 @st.cache_data(show_spinner="Carregando os dados da Prefeitura...")
 def _carregar():
-    return d.carregar(), ds.carregar(), dl.carregar()
+    return d.carregar(), ds.carregar(), dl.carregar(), dl_leis.carregar()
 
 
 def _cartao(rotulo: str, valor: str, nota: str = "") -> None:
@@ -472,6 +475,86 @@ def aba_licitacoes(lc: dict) -> None:
                    "docs/licitacoes.md no repositório."))
 
 
+def _lista_leis(df: pd.DataFrame) -> None:
+    t = df.assign(data=df["data"].map(dc.fmt_data))[["data", "lei", "ementa", "origem_rotulo", "materia", "autores",
+                                                     "link_texto", "link_sapl"]]
+    t = t.rename(columns={"data": "Data", "lei": "Lei", "ementa": "Ementa", "origem_rotulo": "Origem",
+                          "materia": "Projeto de origem", "autores": "Autoria", "link_texto": "Texto oficial",
+                          "link_sapl": "No SAPL"})
+    st.dataframe(t, hide_index=True, width="stretch",
+                 column_config={"Texto oficial": st.column_config.LinkColumn("Texto oficial", display_text="abrir"),
+                                "No SAPL": st.column_config.LinkColumn("No SAPL", display_text="abrir"),
+                                "Ementa": st.column_config.TextColumn("Ementa", width="large")})
+
+
+def aba_leis(lei: dict) -> None:
+    leis, meta = lei["leis"], lei["meta"]
+    st.caption(_md(f"Leis aprovadas pela Câmara e sancionadas pelo prefeito, de {meta['ano_inicial']} em diante, como "
+                   "registradas no SAPL da Câmara. A página da Câmara traz também resoluções, decretos legislativos e "
+                   "a tramitação de cada projeto."))
+    anos = [dl_leis.TODOS] + sorted(leis["ano"].unique(), reverse=True)
+    tipos = [dl_leis.TODOS] + [t for t in ["Lei", "Lei Complementar", "Emenda à Lei Orgânica"] if t in set(leis["tipo"])]
+    origens = [dl_leis.TODOS] + [dl_leis.ROTULO_ORIGEM[o] for o in dl_leis.ORDEM_ORIGEM if o in set(leis["origem"])]
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        ano = st.selectbox("Ano", anos, key="lei_ano")
+    with c2:
+        tipo = st.selectbox("Tipo", tipos, key="lei_tipo",
+                            format_func=lambda t: "Lei ordinária" if t == "Lei" else t)
+    with c3:
+        origem = st.selectbox("Origem", origens, key="lei_origem")
+    busca = st.text_input("Procurar na ementa ou pelo número", key="lei_busca",
+                          placeholder="ex.: IPTU, praça, saúde, 15.000")
+    f = dl_leis.filtrar(leis, ano, tipo, origem, busca)
+    r = dl_leis.resumo(f)
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        _cartao("Leis", dados_bairros.fmt_int(r["leis"]))
+    with c2:
+        _cartao("Do Executivo", dados_bairros.fmt_int(r["executivo"]),
+                (dd.fmt_pct(r["pct_executivo"], 0) + " das leis; " if r["leis"] else "") +
+                f"{dados_bairros.fmt_int(r['medidas_provisorias'])} vieram de medida provisória")
+    with c3:
+        _cartao("De vereadores", dados_bairros.fmt_int(r["vereadores"]))
+    if f.empty:
+        st.info("Nenhuma lei com esses filtros.")
+    else:
+        _lista_leis(f)
+    st.caption("A origem é o autor do projeto que virou a lei, como registrado no SAPL. Medida provisória é editada "
+               "pelo prefeito e vira lei se a Câmara aprovar. \"Sem matéria coletada\": a lei veio de um projeto "
+               f"apresentado antes de {meta['ano_inicial']}, que não está nos dados.")
+
+    st.markdown("#### Ano a ano")
+    a = dl_leis.por_ano(leis)
+    a["ano"] = a["ano"].astype(str)
+    nomes = {"ano": "Ano", "total": "Leis", **{o: dl_leis.ROTULO_ORIGEM[o] for o in dl_leis.ORDEM_ORIGEM
+                                                if o in a.columns},
+             "medidas_provisorias": "Medidas provisórias (incluídas no Executivo)", "pct_executivo": "% do Executivo"}
+    _tabela(a, nomes, inteiros=[c for c in nomes if c not in ("ano", "pct_executivo")], pct={"pct_executivo": 1})
+    if int(leis["ano"].max()) == datetime.now().year:
+        st.caption("O ano em andamento vai até a última lei publicada no SAPL.")
+
+    st.markdown("#### Leis que citam bairros")
+    pb = dl_leis.por_bairro(lei)
+    c1, c2 = st.columns([1, 2])
+    with c1:
+        _tabela(pb, {"nm_bairro": "Bairro", "leis": "Leis", "ultima": "Mais recente"}, inteiros=["leis"])
+    with c2:
+        bairro = st.selectbox("Ver as leis de um bairro", list(pb["nm_bairro"]), key="lei_bairro")
+        _lista_leis(dl_leis.leis_do_bairro(lei, bairro))
+    st.caption(_md(f"{dados_bairros.fmt_int(meta['leis_com_bairro'])} leis citam bairro, quase todas dando nome a "
+                   "ruas, praças, escolas e equipamentos. O bairro só conta quando vem logo depois da palavra "
+                   "\"bairro\" na ementa, para não confundir palavras comuns com nomes de bairros (\"estabelecimentos "
+                   "bancários\" não é o bairro Bancários). Leis que citam o lugar sem essa palavra, ou com nome que "
+                   "não é de bairro oficial, ficam de fora."))
+
+    st.markdown("#### Lei Orgânica do Município")
+    st.markdown("A Lei Orgânica é a \"constituição\" do município. A versão consolidada (com todas as emendas) não "
+                "está nos dados: o SAPL não pôde ser consultado para isso, e o site da Câmara não tem página dela. "
+                f"As emendas aprovadas de {meta['ano_inicial']} em diante:")
+    _lista_leis(dl_leis.emendas_lom(leis))
+
+
 def aba_sobre(dados: dict) -> None:
     meta = dados["meta"]
     st.markdown("#### Fontes")
@@ -484,6 +567,7 @@ def aba_sobre(dados: dict) -> None:
         "vencedores (o arquivo não traz quem perdeu).\n"
         "- **Receita Federal, dados abertos do CNPJ:** situação, atividade, data de abertura e quadro de sócios das "
         "empresas vencedoras (recorte manual, atualizado a cada trimestre).\n"
+        "- **Câmara Municipal, SAPL:** leis municipais de 2021 em diante, com o autor do projeto de origem.\n"
         "- **Tesouro Nacional, SICONFI:** Relatório de Gestão Fiscal do Executivo, para conferir a folha.")
     st.markdown("#### Regras")
     st.markdown(
@@ -506,14 +590,14 @@ def aba_sobre(dados: dict) -> None:
 
 
 def main() -> None:
-    dados, sv, lc = _carregar()
+    dados, sv, lc, lei = _carregar()
     tema.preparar_pagina(tema.atual())
     tema.cabecalho("Prefeitura de João Pessoa",
                    "Quem governa a cidade, quem trabalha no Executivo, quem vence as licitações, como foi a eleição "
                    "de 2024, de onde veio o dinheiro da campanha e o que a chapa eleita declarou de bens, com dados "
                    "do TSE, do TCE-PB e da Receita Federal.",
                    pagina="prefeitura")
-    abas = st.tabs(["Prefeito e vice", "Servidores", "Licitações", "Eleição de 2024", "Campanha",
+    abas = st.tabs(["Prefeito e vice", "Servidores", "Licitações", "Leis", "Eleição de 2024", "Campanha",
                     "Bens declarados", "Sobre os dados"])
     with abas[0]:
         aba_no_cargo(dados)
@@ -522,10 +606,12 @@ def main() -> None:
     with abas[2]:
         aba_licitacoes(lc)
     with abas[3]:
-        aba_eleicao(dados)
+        aba_leis(lei)
     with abas[4]:
-        aba_campanha(dados)
+        aba_eleicao(dados)
     with abas[5]:
-        aba_bens(dados)
+        aba_campanha(dados)
     with abas[6]:
+        aba_bens(dados)
+    with abas[7]:
         aba_sobre(dados)

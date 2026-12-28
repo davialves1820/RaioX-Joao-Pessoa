@@ -97,6 +97,8 @@ próprio painel, ao lado dos números.
   busca por empresa e sinais de atenção (empresas ligadas por sócios na mesma licitação, concentração, dispensas
   repetidas, empresas recém-abertas), sempre com "padrão não é irregularidade"
   ([regras e limitações](docs/licitacoes.md)).
+- **Leis:** leis municipais de 2021 em diante, com busca, origem (vereadores, Executivo, medidas provisórias, Mesa),
+  bairros citados e emendas à Lei Orgânica ([regras e limitações](docs/leis.md)).
 
 ### Câmara Municipal
 
