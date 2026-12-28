@@ -85,6 +85,7 @@ commit dos arquivos processados (o manifesto, `data/raw/manifest.json`, vai junt
 | Folha de pessoal e subsídio dos vereadores (TCE-PB) | mensal | **automática**, dia 15 de cada mês | `python -m src.collect.tce_pb --atualizar` e `python -m src.process.camara` |
 | Receitas da Prefeitura e dos demais órgãos (TCE-PB) | mensal | **automática**, dia 15 de cada mês | `python -m src.collect.tce_pb --atualizar` e `python -m src.process.receitas` (depois de `src.process.despesas`) |
 | Prestação de contas do Executivo (RREO e RGF, SICONFI) | bimestral (RREO) e quadrimestral (RGF) | **automática**, dia 15 de cada mês; o ano corrente e o anterior são rebaixados (retificações) | `python -m src.collect.siconfi` e `python -m src.process.contas` |
+| Servidores do Executivo (folha do TCE-PB) | mensal | **automática**, dia 15 de cada mês | `python -m src.collect.tce_pb --atualizar` e `python -m src.process.servidores` (depois de `src.collect.siconfi`, para a conferência) |
 | IPCA e estimativas de população (IBGE/SIDRA) | IPCA mensal; população anual | **automática**, dia 15 de cada mês | `python -m src.collect.ibge_sidra --atualizar` e `python -m src.process.despesas` |
 | RGF do Legislativo e contas anuais (SICONFI) | RGF quadrimestral; DCA anual | **automática**, dia 15 de cada mês (baixa o que ainda não foi baixado) | `python -m src.collect.siconfi` |
 | Unidades de saúde e equipes (CNES) | mensal | **manual, todo mês** (pelo menos a cada trimestre). A base nacional de cada competência fica disponível no DATASUS por tempo limitado. Não é automática porque o processamento dos serviços depende da exportação manual do Filipeia | `python -m src.collect.cnes --atualizar` e `python -m src.collect.cnes_base --force`, depois `python -m src.process.servicos` |
@@ -139,7 +140,7 @@ mão, e o site se atualiza no merge.
 | Modo | Quando | Coleta | Processamento |
 |---|---|---|---|
 | `camara` | segundas e quintas, 06:23 UTC (03:23 em João Pessoa) | SAPL (`camara_sapl`, `camara_emendas` e `camara_sessoes` com `--atualizar`) e despesas do TCE-PB do ano corrente (`tce_pb --atualizar --so-ano-corrente`) | `camara --so-sapl` (mantém subsídio, folha, despesas e RGF como estão), `camara_pedidos`, `camara_emendas` e `camara_sessoes` |
-| `completo` | dia 15 de cada mês, 05:47 UTC | o mesmo do SAPL, mais `tce_pb --atualizar` (despesas, receitas, folha e licitações; o ano corrente é rebaixado), `ibge_sidra --atualizar` e `siconfi` | `despesas`, `receitas`, `contas`, `camara` completo, `camara_pedidos`, `camara_emendas` e `camara_sessoes` |
+| `completo` | dia 15 de cada mês, 05:47 UTC | o mesmo do SAPL, mais `tce_pb --atualizar` (despesas, receitas, folha e licitações; o ano corrente é rebaixado), `ibge_sidra --atualizar` e `siconfi` | `despesas`, `receitas`, `contas`, `servidores`, `camara` completo, `camara_pedidos`, `camara_emendas` e `camara_sessoes` |
 
 Os dois também podem ser disparados à mão em *Actions → Atualizar dados → Run workflow*, escolhendo o modo.
 

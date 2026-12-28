@@ -1,0 +1,292 @@
+{
+  "gerado_em": "2026-12-28T14:15:53Z",
+  "anos": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "ultimo_mes": "202611",
+  "meses_ausentes": [
+    "202512"
+  ],
+  "meses_por_ano": {
+    "2013": 12,
+    "2014": 12,
+    "2015": 12,
+    "2016": 12,
+    "2017": 12,
+    "2018": 12,
+    "2019": 12,
+    "2020": 12,
+    "2021": 12,
+    "2022": 12,
+    "2023": 12,
+    "2024": 12,
+    "2025": 11,
+    "2026": 11
+  },
+  "ugs_faltando_no_mes": {
+    "201501": [
+      "609095"
+    ],
+    "201506": [
+      "301095"
+    ],
+    "201601": [
+      "301095",
+      "302095",
+      "303095",
+      "304095",
+      "603095",
+      "609095",
+      "610095",
+      "611095"
+    ],
+    "202401": [
+      "611095"
+    ],
+    "202601": [
+      "609095"
+    ],
+    "202611": [
+      "201095",
+      "302095",
+      "303095"
+    ]
+  },
+  "ultimo_mes_completo": "202610",
+  "unidades_gestoras": {
+    "201095": {
+      "nome": "Prefeitura Municipal de João Pessoa",
+      "curto": "Prefeitura (administração direta)"
+    },
+    "301095": {
+      "nome": "Superintendência de Transp. e Trânsito de J. Pessoa",
+      "curto": "STTrans"
+    },
+    "302095": {
+      "nome": "Instituto de Prev. e Assistência do Município de João Pessoa",
+      "curto": "IPM (previdência)"
+    },
+    "303095": {
+      "nome": "Instituto Cândida Vargas",
+      "curto": "Instituto Cândida Vargas"
+    },
+    "304095": {
+      "nome": "Autarquia Especial Municipal de Limpeza Urbana - Emlur",
+      "curto": "Emlur"
+    },
+    "603095": {
+      "nome": "Fundação Cultural de João Pessoa",
+      "curto": "Funjope"
+    },
+    "609095": {
+      "nome": "Fundo Municipal de Assistência Social de João Pessoa",
+      "curto": "Fundo de Assistência Social"
+    },
+    "610095": {
+      "nome": "Fundo Municipal de Saúde de João Pessoa",
+      "curto": "Fundo Municipal de Saúde"
+    },
+    "611095": {
+      "nome": "Fundo de Gestao, Desenv. e Modernização da Procuradoria Geral do Municipio de Joao Pessoa - Funderm",
+      "curto": "Fundo de Gestao, Desenv. e Modernização da Procuradoria Geral do Municipio de Joao Pessoa - Funderm"
+    }
+  },
+  "regras": {
+    "valor": "valor bruto do mês de cada vínculo, como declarado na folha (valor_vantagem); dezembro inclui o 13º",
+    "pessoas": "pares distintos de CPF mascarado e nome em cada grupo; nenhum dos dois é guardado",
+    "cargos": "cargos com menos de 5 pessoas no ano somados em \"Outros cargos\"",
+    "valor_omitido": "grupos com menos de 5 pessoas ficam sem total e sem mediana",
+    "camara": "a Câmara Municipal fica de fora (página própria)",
+    "rgf": "comparação com 'Vencimentos, Vantagens e Outras Despesas Variáveis' e 'Pessoal Inativo e Pensionistas' do RGF Anexo 01 (3º quadrimestre, 12 meses); inativos só de 2020 em diante"
+  },
+  "arquivos_brutos": {
+    "siconfi/rgf-executivo-2015-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2015&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:28Z",
+      "bytes": 62081,
+      "sha256": "d1f807cbfc73478e5bc063cec226ea3de5da87f9e5b21830839ad65e33afe751"
+    },
+    "siconfi/rgf-executivo-2016-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2016&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:31Z",
+      "bytes": 65699,
+      "sha256": "51ec62920ed99228b370d0760b819186c7ba9fe1ac911c7954b15c42222909b5"
+    },
+    "siconfi/rgf-executivo-2017-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2017&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:34Z",
+      "bytes": 58902,
+      "sha256": "e4fe7a899df358fa3ea4bb2974c6023377f7c0f4b1d4cc2dfbb3018d715417ff"
+    },
+    "siconfi/rgf-executivo-2018-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2018&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:37Z",
+      "bytes": 115373,
+      "sha256": "d16e4ce521d10e9d9daac1c937b1d2fbd99a0b68d872a126564f2c648a49d683"
+    },
+    "siconfi/rgf-executivo-2019-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2019&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:40Z",
+      "bytes": 132837,
+      "sha256": "063a03bbf5950223d334af9fb811e85e5fafc07b8feac3df85a0ffe16741d618"
+    },
+    "siconfi/rgf-executivo-2020-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2020&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:44Z",
+      "bytes": 150162,
+      "sha256": "cb5a85397ae58944ac0ad17402c0ebae2859fb84ef272437eaefc5967db08829"
+    },
+    "siconfi/rgf-executivo-2021-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2021&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:47Z",
+      "bytes": 166552,
+      "sha256": "c7a2358268b0cd76bc478ad9c5cee158ebabb957e40e889636b1bdcc4b3d89be"
+    },
+    "siconfi/rgf-executivo-2022-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2022&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:51Z",
+      "bytes": 163866,
+      "sha256": "5282b8bd71c30d63a6fc371895a048584ce48cc4b27f6b1a2b611381445a7f43"
+    },
+    "siconfi/rgf-executivo-2023-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2023&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:54Z",
+      "bytes": 201461,
+      "sha256": "fa99c94e9b24f18fa7164a4d52981a3d00457c6e9dc29e877390de0ab5f3c6ef"
+    },
+    "siconfi/rgf-executivo-2024-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2024&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:46:57Z",
+      "bytes": 206882,
+      "sha256": "d92e5639eea5d272785be28ab28809da7581b21c2412e284bf2fd1e7ec13efb3"
+    },
+    "siconfi/rgf-executivo-2025-q3.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
+      "baixado_em": "2026-12-24T19:47:01Z",
+      "bytes": 222625,
+      "sha256": "a59d85d4e70f41bbfdacbce46064b85edea10fa8e4fcf60ebb4538d8ac1d2afd"
+    },
+    "tce_pb/servidores-2013.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2013.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-28T14:15:05Z",
+      "bytes": 9975236,
+      "sha256": "6b6305b2f4219743935e5d6304ebb0c5158b011a4243a0d0a3f46119af2c1cf8"
+    },
+    "tce_pb/servidores-2014.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2014.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-28T14:15:05Z",
+      "bytes": 10678948,
+      "sha256": "50049a1432f312b22ca9ad98773dce90a80268d17711b6d05a7a70b78b6648c9"
+    },
+    "tce_pb/servidores-2015.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2015.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-28T14:15:05Z",
+      "bytes": 10470228,
+      "sha256": "40300b8ce2eb3408d2badc0efefca3a85c6f0769b40ac4586efbb2ac5052c61f"
+    },
+    "tce_pb/servidores-2016.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2016.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-28T14:15:05Z",
+      "bytes": 5995305,
+      "sha256": "5aef0db067094ed04153e03579dcfa6ebb4f118fa0795dd2a04ca456aec73344"
+    },
+    "tce_pb/servidores-2017.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2017.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-28T14:15:05Z",
+      "bytes": 10269312,
+      "sha256": "8a916d0cc888e410268b2b6f08234a21da5f23629624bebfcede57901bf091c6"
+    },
+    "tce_pb/servidores-2018.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2018.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-28T14:15:05Z",
+      "bytes": 10053099,
+      "sha256": "985f8d135662a0c68a2c62dab365b91fd4661eacaff932eec8ddc45e6a2c0781"
+    },
+    "tce_pb/servidores-2019.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2019.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-28T14:15:05Z",
+      "bytes": 9860101,
+      "sha256": "627b6bc4487eb5ea25539c4e4fe9bb0f4b19bfc25a5533e54e407981d9f75556"
+    },
+    "tce_pb/servidores-2020.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2020.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-28T14:15:05Z",
+      "bytes": 14715450,
+      "sha256": "a23bff88c7add0ba80c8b10f650c21d9dd88e001b90b1c7bc7d0bd3b407e554e"
+    },
+    "tce_pb/servidores-2021.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2021.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-16T04:21:08Z",
+      "bytes": 15158623,
+      "sha256": "2c779dbd7907d9272085876c21533310d183369e59e9a254df14c15bc9ed7f29"
+    },
+    "tce_pb/servidores-2022.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2022.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-16T04:23:34Z",
+      "bytes": 14729493,
+      "sha256": "0b3155a5e271d823f7eb2fb023462cabd10e67a8a383092c648f79be6ed55e86"
+    },
+    "tce_pb/servidores-2023.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2023.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-16T04:23:43Z",
+      "bytes": 14725466,
+      "sha256": "05acc67cead615cda7cab967a5f9eb11693013496c60b4fc419282dd38cd0cc4"
+    },
+    "tce_pb/servidores-2024.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2024.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-16T04:26:07Z",
+      "bytes": 13959366,
+      "sha256": "c64eada55fd21fefd33de129ce072f3824d3743a941525789f7f33369a7b704d"
+    },
+    "tce_pb/servidores-2025.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2025.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-16T04:26:15Z",
+      "bytes": 12276875,
+      "sha256": "9851df8b84a0fe06f94d3a01b4a36afdc527a94bc6d7caf3a0922ad568a6af31"
+    },
+    "tce_pb/servidores-2026.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2026.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+      "baixado_em": "2026-12-28T14:15:06Z",
+      "bytes": 11932261,
+      "sha256": "a917ff8ed4cdd913da4d9210d78ab4192e204a6b8eda1026b35decc4d4ae0151"
+    }
+  }
+}

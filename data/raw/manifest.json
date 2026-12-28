@@ -7510,6 +7510,62 @@
     "bytes": 29367,
     "sha256": "2cd6a97d0cbc3707284f8b4939d6a0df28bfe18f85e47ed95406fd71f1876cae"
   },
+  "tce_pb/servidores-2013.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2013.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+    "baixado_em": "2026-12-28T14:15:05Z",
+    "bytes": 9975236,
+    "sha256": "6b6305b2f4219743935e5d6304ebb0c5158b011a4243a0d0a3f46119af2c1cf8"
+  },
+  "tce_pb/servidores-2014.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2014.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+    "baixado_em": "2026-12-28T14:15:05Z",
+    "bytes": 10678948,
+    "sha256": "50049a1432f312b22ca9ad98773dce90a80268d17711b6d05a7a70b78b6648c9"
+  },
+  "tce_pb/servidores-2015.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2015.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+    "baixado_em": "2026-12-28T14:15:05Z",
+    "bytes": 10470228,
+    "sha256": "40300b8ce2eb3408d2badc0efefca3a85c6f0769b40ac4586efbb2ac5052c61f"
+  },
+  "tce_pb/servidores-2016.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2016.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+    "baixado_em": "2026-12-28T14:15:05Z",
+    "bytes": 5995305,
+    "sha256": "5aef0db067094ed04153e03579dcfa6ebb4f118fa0795dd2a04ca456aec73344"
+  },
+  "tce_pb/servidores-2017.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2017.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+    "baixado_em": "2026-12-28T14:15:05Z",
+    "bytes": 10269312,
+    "sha256": "8a916d0cc888e410268b2b6f08234a21da5f23629624bebfcede57901bf091c6"
+  },
+  "tce_pb/servidores-2018.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2018.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+    "baixado_em": "2026-12-28T14:15:05Z",
+    "bytes": 10053099,
+    "sha256": "985f8d135662a0c68a2c62dab365b91fd4661eacaff932eec8ddc45e6a2c0781"
+  },
+  "tce_pb/servidores-2019.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2019.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+    "baixado_em": "2026-12-28T14:15:05Z",
+    "bytes": 9860101,
+    "sha256": "627b6bc4487eb5ea25539c4e4fe9bb0f4b19bfc25a5533e54e407981d9f75556"
+  },
+  "tce_pb/servidores-2020.zip": {
+    "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2020.zip",
+    "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
+    "baixado_em": "2026-12-28T14:15:05Z",
+    "bytes": 14715450,
+    "sha256": "a23bff88c7add0ba80c8b10f650c21d9dd88e001b90b1c7bc7d0bd3b407e554e"
+  },
   "tce_pb/servidores-2021.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2021.zip",
     "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
@@ -7548,8 +7604,8 @@
   "tce_pb/servidores-2026.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/servidores/servidores-2026.zip",
     "fonte": "TCE-PB - Dados Abertos do SAGRES - Servidores (folha de pessoal) por município",
-    "baixado_em": "2026-12-16T04:26:40Z",
-    "bytes": 11621070,
-    "sha256": "b2c64030b24dce09006aae60e0d7aa6e6e28e94a14be5d3d09cfe8660a88259c"
+    "baixado_em": "2026-12-28T14:15:06Z",
+    "bytes": 11932261,
+    "sha256": "a917ff8ed4cdd913da4d9210d78ab4192e204a6b8eda1026b35decc4d4ae0151"
   }
 }
