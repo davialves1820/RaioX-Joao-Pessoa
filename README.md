@@ -241,6 +241,7 @@ a tabela de bairros e a do índice de acesso têm botão "Baixar CSV".
 | [De onde vem o dinheiro](docs/receitas.md) | receitas por grupo (impostos, transferências, empréstimos), deduções, receitas intraorçamentárias e conferência com o SICONFI |
 | [Prestação de contas](docs/contas.md) | despesa com pessoal, dívida, saúde, educação e FUNDEB do Executivo (RREO e RGF do SICONFI), com os limites legais |
 | [Prefeito e vice](docs/prefeito.md) | eleição de 2024 no TSE (resultado, campanha, bens) e quem está no cargo pela folha do TCE-PB |
+| [Servidores do Executivo](docs/servidores.md) | folha do TCE-PB em números agregados: vínculos, pessoas e valores por órgão, tipo de vínculo e cargo, com a conferência com o RGF |
 | [Fontes dos dados](docs/fontes.md) | todas as fontes, datas, forma de obtenção e uso do geodata-jp |
 | [Manutenção](docs/manutencao.md) | coleta, atualização dos dados, testes, bibliotecas e deploy |
 | [Câmara Municipal](docs/camara.md) | vereadores, produção legislativa, situação dos projetos, subsídio, folha, emendas e presença pelas atas: fontes, regras e limitações |

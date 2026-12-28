@@ -49,4 +49,6 @@ EXCECOES_SICONFI = {
 # Primeiro ano: início da 18ª legislatura. Desde 2021 a autoria das matérias, a presença nas
 # sessões ordinárias e as atas estão completas no SAPL (ver issue #45).
 ANO_INICIAL_CAMARA = 2021
+# Folha de pessoal do TCE-PB (servidores-AAAA.zip): começa em 2013 (página Prefeitura, issue #54)
+ANO_INICIAL_SERVIDORES = 2013
 LEGISLATURAS_CAMARA = (18, 19)
