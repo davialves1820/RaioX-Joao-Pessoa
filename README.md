@@ -93,6 +93,10 @@ próprio painel, ao lado dos números.
   declarada ao TCE-PB ([regras e limitações](docs/prefeito.md)).
 - **Servidores:** vínculos e folha bruta do Executivo por mês, órgão, tipo de vínculo e cargo, de 2013 em diante, só
   em números agregados, conferidos com o RGF ([regras e limitações](docs/servidores.md)).
+- **Licitações:** licitações homologadas do Executivo de 2015 em diante, por modalidade e órgão, quem mais venceu,
+  busca por empresa e sinais de atenção (empresas ligadas por sócios na mesma licitação, concentração, dispensas
+  repetidas, empresas recém-abertas), sempre com "padrão não é irregularidade"
+  ([regras e limitações](docs/licitacoes.md)).
 
 ### Câmara Municipal
 
@@ -135,8 +139,8 @@ O painel tem tema claro e escuro e funciona no celular. Detalhes em [Interface](
 | Prefeitura de João Pessoa: Filipeia | praças, parques, quadras e bairros | Serviços |
 | OpenStreetMap | ruas e caminhos, matas e áreas protegidas | Serviços |
 | TCE-PB: SAGRES | empenhos de todos os órgãos municipais | Dinheiro |
-| TCE-PB: licitações | licitações homologadas e vencedores (dados prontos; painel em construção, issue #57) | — |
-| Receita Federal: dados abertos do CNPJ | empresas e sócios dos fornecedores das licitações (recorte manual) | — |
+| TCE-PB: licitações | licitações homologadas e vencedores | Prefeitura |
+| Receita Federal: dados abertos do CNPJ | empresas e sócios dos fornecedores das licitações (recorte manual) | Prefeitura |
 | Tesouro Nacional: SICONFI | total declarado, usado para conferir os totais | Dinheiro |
 | Câmara Municipal: SAPL | LOA 2024 e leis de criação, para os nomes oficiais dos órgãos | Dinheiro |
 

@@ -9,6 +9,23 @@ venceu e como as empresas vencedoras se ligam por sócios. A investigação das 
 **Padrão não é irregularidade.** Concentração, dispensas repetidas, empresa recém-aberta ou sócios em comum
 apontam onde olhar, não concluem nada: quem julga a regularidade de uma licitação é o TCE-PB.
 
+## No painel
+
+Aba **"Licitações"** da página Prefeitura, com filtro por ano e por órgão:
+
+- licitações homologadas, valor das propostas vencedoras e parcela de contratação direta (em número e em valor);
+- tabela por modalidade;
+- empresas que mais venceram (pessoas físicas e empresários individuais só somados);
+- busca de empresa por nome ou CNPJ, com as licitações que venceu e as empresas ligadas a ela por sócios;
+- sinais de atenção: empresas ligadas por sócios que venceram a mesma licitação, concentração por órgão,
+  dispensas repetidas e empresas abertas pouco antes da primeira vitória;
+- lista das licitações, com busca no objeto;
+- tabela ano a ano.
+
+**Empresário individual (inclui o MEI):** a razão social é o nome da pessoa (por exemplo, "12.345.678 Fulano de
+Tal"). No painel ele é tratado como pessoa física: não aparece em rankings, buscas nem listas, só nas somas. Os
+arquivos processados mantêm esses CNPJs (são dados públicos da Receita e do TCE-PB), com a natureza jurídica.
+
 ## Fontes
 
 | Fonte | O que traz | Coleta |

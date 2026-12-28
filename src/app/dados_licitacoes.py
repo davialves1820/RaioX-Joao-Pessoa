@@ -11,6 +11,9 @@ from src.config import DATA_PROCESSED
 
 PASTA = DATA_PROCESSED / "licitacoes"
 TODOS = "Todos os órgãos"
+# Empresário individual (inclui o MEI): a razão social é o nome da pessoa, então é tratado como pessoa física
+# no painel (fora de rankings, buscas e listas; só somado)
+INDIVIDUAL = "Empresario (Individual)"
 ORDEM_GRUPOS = ["Pregão", "Concorrência", "Tomada de preços e convite", "Concurso", "Adesão a ata de registro de preços",
                 "Credenciamento e chamada pública", "Dispensa", "Inexigibilidade",
                 "Outras (licitação internacional, RDC)"]
@@ -23,6 +26,12 @@ def carregar(pasta: Path = PASTA) -> dict:
     dados = {n: ler(n) for n in ("licitacoes", "vencedores", "fornecedores", "grupos", "pares_mesma_licitacao",
                                   "concentracao", "dispensas_repetidas")}
     dados["meta"] = json.loads((pasta / "metadados.json").read_text(encoding="utf-8"))
+    f = dados["fornecedores"]
+    nomeado = ~f["natureza_juridica"].eq(INDIVIDUAL) if "natureza_juridica" in f else pd.Series(True, f.index)
+    dados["individuais"] = set(f.loc[~nomeado, "cnpj"])
+    dados["empresas"] = f[nomeado].reset_index(drop=True)  # fornecedores que podem aparecer pelo nome
+    v = dados["vencedores"]
+    v["pessoa"] = v["pessoa_fisica"] | v["cnpj"].isin(dados["individuais"])
     return dados
 
 
@@ -64,9 +73,10 @@ def por_ano(lic: pd.DataFrame) -> pd.DataFrame:
 
 
 def maiores_fornecedores(venc: pd.DataFrame, forn: pd.DataFrame, n: int = 20) -> tuple[pd.DataFrame, dict]:
-    """Empresas que mais venceram em valor (pessoas físicas ficam fora do ranking e vêm só somadas)."""
-    pj = venc[~venc["pessoa_fisica"]]
-    pf = venc[venc["pessoa_fisica"]]
+    """Empresas que mais venceram em valor. Pessoas físicas e empresários individuais (MEI) ficam fora do ranking
+    e vêm só somados."""
+    pj = venc[~venc["pessoa"]]
+    pf = venc[venc["pessoa"]]
     total = venc["valor"].sum()
     g = (pj[pj["cnpj"].notna()].groupby("cnpj")
          .agg(licitacoes=("id_licitacao", "nunique"), valor=("valor", "sum")).reset_index()
@@ -76,7 +86,8 @@ def maiores_fornecedores(venc: pd.DataFrame, forn: pd.DataFrame, n: int = 20) ->
         if c in info:
             g[c] = g["cnpj"].map(info[c])
     g["pct_valor"] = 100 * g["valor"] / total if total else None
-    return g.reset_index(drop=True), {"vitorias": len(pf), "valor": pf["valor"].sum(),
+    return g.reset_index(drop=True), {"vitorias": len(pf), "vitorias_pf": int(pf["pessoa_fisica"].sum()),
+                                      "valor": pf["valor"].sum(),
                                       "pct_valor": 100 * pf["valor"].sum() / total if total else None}
 
 
@@ -114,9 +125,23 @@ def pares(dados: dict, ano: int | None = None, orgao: str = TODOS) -> pd.DataFra
         return pd.DataFrame()
     lic = dados["licitacoes"][["id_licitacao", "ano", "orgao", "numero", "grupo_modalidade", "objeto",
                                "data_homologacao", "vencedores"]]
-    p = p.merge(lic, on="id_licitacao")
+    ind = dados["individuais"]
+    p = p[~p["cnpj_a"].isin(ind) & ~p["cnpj_b"].isin(ind)].merge(lic, on="id_licitacao")
     return filtrar(p, ano, orgao).sort_values(["data_homologacao", "grupo"], ascending=[False, True],
                                               ignore_index=True)
+
+
+def concentracao(dados: dict, ano: int | None = None, orgao: str = TODOS) -> pd.DataFrame:
+    c = filtrar(dados["concentracao"], ano, orgao).copy()
+    c.loc[c["maior_cnpj"].isin(dados["individuais"]), "maior_nome"] = "Empresário individual"
+    return c.sort_values("valor_empresas", ascending=False, ignore_index=True)
+
+
+def dispensas(dados: dict, ano: int | None = None, orgao: str = TODOS) -> tuple[pd.DataFrame, int]:
+    """Dispensas repetidas de empresas; as de empresários individuais só contadas."""
+    d = filtrar(dados["dispensas_repetidas"], ano, orgao)
+    ind = d["cnpj"].isin(dados["individuais"])
+    return d[~ind].reset_index(drop=True), int(ind.sum())
 
 
 def recentes(forn: pd.DataFrame, ano: int | None = None) -> pd.DataFrame:

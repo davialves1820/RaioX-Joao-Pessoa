@@ -77,3 +77,28 @@ def test_servidores_painel():
     assert a.loc[a["ano"] == 2024, "meses"].iloc[0] == 12
     c = ds.cargos(sv["cargos"], 2024, busca="professor")
     assert len(c) and c["cargo"].str.contains("PROFESSOR", case=False).all()
+
+
+def test_licitacoes_painel():
+    from src.app import dados_licitacoes as dl
+    lc = dl.carregar()
+    lic, venc = lc["licitacoes"], lc["vencedores"]
+    ano = int(lic["ano"].max())
+    r = dl.resumo(dl.filtrar(lic, ano))
+    assert r["licitacoes"] == (lic["ano"] == ano).sum() and 0 <= r["pct_direta"] <= 100
+    m = dl.por_modalidade(dl.filtrar(lic, ano))
+    assert m["licitacoes"].sum() == r["licitacoes"] and abs(m["pct_valor"].sum() - 100) < 1e-6
+    top, pf = dl.maiores_fornecedores(dl.filtrar(venc, ano), lc["fornecedores"])
+    # pessoas físicas e empresários individuais (MEI) nunca aparecem pelo nome
+    assert not top["cnpj"].isin(lc["individuais"]).any() and top["cnpj"].str.fullmatch(r"\d{14}").all()
+    assert dl.procurar_fornecedor(lc["empresas"], "").empty
+    assert not dl.procurar_fornecedor(lc["empresas"], "a")["cnpj"].isin(lc["individuais"]).any()
+    p = dl.pares(lc)
+    assert not (p["cnpj_a"].isin(lc["individuais"]) | p["cnpj_b"].isin(lc["individuais"])).any()
+    d, _ = dl.dispensas(lc)
+    assert not d["cnpj"].isin(lc["individuais"]).any()
+    assert not dl.recentes(lc["empresas"])["cnpj"].isin(lc["individuais"]).any()
+    c = dl.concentracao(lc)
+    assert not c.loc[c["maior_cnpj"].isin(lc["individuais"]), "maior_nome"].ne("Empresário individual").any()
+    a = dl.por_ano(lic)
+    assert a["licitacoes"].sum() == len(lic) and list(a["ano"]) == sorted(a["ano"], reverse=True)

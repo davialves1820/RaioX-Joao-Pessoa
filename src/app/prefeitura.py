@@ -1,4 +1,4 @@
-"""Página "Prefeitura": prefeito e vice (eleição de 2024 no TSE e mandato pela folha do TCE-PB). Issue #53.
+"""Página "Prefeitura": prefeito e vice, servidores e licitações do Executivo. Issues #53, #54 e #57.
 
 Listas e tabelas no lugar de gráficos: quem visita quer saber quem governa, como foi a eleição, de onde veio o
 dinheiro da campanha e o que a chapa eleita declarou de bens.
@@ -12,9 +12,11 @@ import streamlit as st
 from src.app import dados as dados_bairros
 from src.app import dados_camara as dc
 from src.app import dados_despesas as dd
+from src.app import dados_licitacoes as dl
 from src.app import dados_prefeito as d
 from src.app import dados_servidores as ds
 from src.app import tema
+from src.process import licitacoes as dl_proc
 
 
 def _md(texto: str) -> str:
@@ -37,7 +39,7 @@ def _nome(nome: str) -> str:
 
 @st.cache_data(show_spinner="Carregando os dados da Prefeitura...")
 def _carregar():
-    return d.carregar(), ds.carregar()
+    return d.carregar(), ds.carregar(), dl.carregar()
 
 
 def _cartao(rotulo: str, valor: str, nota: str = "") -> None:
@@ -293,6 +295,183 @@ def aba_servidores(sv: dict) -> None:
         "na folha."))
 
 
+AVISO_PADRAO = ("Padrão não é irregularidade: os sinais abaixo apontam onde olhar, não concluem nada. Quem julga a "
+                "regularidade de uma licitação é o TCE-PB.")
+
+
+def _rotulo_ano(ano, atual: int) -> str:
+    return f"{ano} (em andamento)" if int(ano) == atual else str(ano)
+
+
+def aba_licitacoes(lc: dict) -> None:
+    meta, lic_todas = lc["meta"], lc["licitacoes"]
+    st.caption("Licitações homologadas pelos órgãos do Executivo (Prefeitura, fundos, autarquias e fundações), como "
+               "declaradas ao TCE-PB, e as empresas que venceram. O TCE-PB publica só quem venceu: não há número de "
+               "participantes nem quem perdeu. A Câmara Municipal tem página própria.")
+    atual = int(str(meta["ultima_homologacao"])[:4])
+    anos = sorted(lic_todas["ano"].unique(), reverse=True)
+    orgaos = [dl.TODOS] + sorted(lic_todas["orgao"].unique())
+    c1, c2 = st.columns([1, 2])
+    with c1:
+        ano = st.selectbox("Ano da licitação", anos, format_func=lambda a: _rotulo_ano(a, atual), key="lc_ano")
+    with c2:
+        orgao = st.selectbox("Órgão", orgaos, key="lc_orgao")
+    lic = dl.filtrar(lic_todas, ano, orgao)
+    venc = dl.filtrar(lc["vencedores"], ano, orgao)
+    if lic.empty:
+        st.info("Nenhuma licitação desse órgão no ano escolhido.")
+        return
+    r = dl.resumo(lic)
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        _cartao("Licitações homologadas", dados_bairros.fmt_int(r["licitacoes"]),
+                f"{dados_bairros.fmt_int(r['vencedores'])} propostas vencedoras")
+    with c2:
+        _cartao("Valor das propostas vencedoras", _reais(r["valor"]), "soma do que cada vencedor ofertou")
+    with c3:
+        _cartao("Contratação direta", dd.fmt_pct(r["pct_direta"], 0) + " das licitações",
+                f"{dd.fmt_pct(r['pct_direta_valor'], 1)} do valor (dispensas e inexigibilidades)")
+    if int(ano) == 2016:
+        st.warning("Em 2016 o arquivo do TCE-PB traz só a Prefeitura e o Fundo Municipal de Saúde.")
+    st.caption("O valor é o que os vencedores ofertaram, não o contratado nem o pago (que estão na página \"Para onde "
+               "vai o dinheiro\"). Contratação direta é a feita sem disputa entre fornecedores, como a lei permite em "
+               "casos definidos (valor baixo, fornecedor exclusivo, emergência...).")
+
+    st.markdown("#### Por modalidade")
+    m = dl.por_modalidade(lic)
+    _tabela(m, {"grupo_modalidade": "Modalidade", "licitacoes": "Licitações", "vencedores": "Vencedores",
+                "valor": "Valor das propostas vencedoras", "pct_valor": "% do valor"},
+            reais=["valor"], inteiros=["licitacoes", "vencedores"], pct={"pct_valor": 1})
+    st.caption("Uma licitação por lotes ou itens (registro de preços, sobretudo) tem um vencedor por lote. Muitas "
+               "inexigibilidades são credenciamentos de artistas e eventos culturais, de valor baixo cada uma.")
+
+    st.markdown("#### Empresas que mais venceram")
+    top, pf = dl.maiores_fornecedores(venc, lc["fornecedores"])
+    top = top.assign(nome=top["razao_social"].map(_nome))
+    _tabela(top, {"nome": "Empresa", "documento": "CNPJ", "licitacoes": "Licitações", "valor": "Valor vencido",
+                  "pct_valor": "% do valor", "cnae_descricao": "Atividade principal (Receita)"},
+            reais=["valor"], inteiros=["licitacoes"], pct={"pct_valor": 1})
+    st.caption(_md(f"Pessoas físicas e empresários individuais (MEI, cuja razão social é o nome da pessoa) não "
+                   f"entram na lista: venceram {dados_bairros.fmt_int(pf['vitorias'])} vezes "
+                   f"({dados_bairros.fmt_int(pf['vitorias_pf'])} delas como pessoa física, com CPF), somando "
+                   f"{_reais(pf['valor'])} ({dd.fmt_pct(pf['pct_valor'], 1)} do valor). Consórcios são empresas "
+                   "formadas por outras para executar um contrato."))
+
+    st.markdown("#### Procurar uma empresa")
+    busca = st.text_input("Nome ou CNPJ", key="lc_busca", placeholder="ex.: construtora, 12.345.678")
+    achadas = dl.procurar_fornecedor(lc["empresas"], busca)
+    if busca.strip() and achadas.empty:
+        st.info("Nenhuma empresa vencedora com esse nome ou CNPJ. Pessoas físicas e empresários individuais (MEI) "
+                "não podem ser procurados.")
+    elif not achadas.empty:
+        achadas = achadas.sort_values("valor", ascending=False)
+        rot = {c: f"{_nome(n)} ({d_})" for c, n, d_ in zip(achadas["cnpj"], achadas["razao_social"],
+                                                           achadas["documento"])}
+        cnpj = st.selectbox(f"{len(achadas)} empresa(s) encontrada(s)", list(rot), format_func=rot.get,
+                            key="lc_empresa")
+        f = achadas.set_index("cnpj").loc[cnpj]
+        partes = [f"**{_nome(f['razao_social'])}**, CNPJ {f['documento']}."]
+        if isinstance(f.get("situacao_cadastral"), str):
+            partes.append(f"Situação na Receita: {f['situacao_cadastral']}; início da atividade em "
+                          f"{dc.fmt_data(f['data_inicio_atividade'])}; porte: {f.get('porte') or 'não informado'}.")
+        partes.append(f"Venceu {dados_bairros.fmt_int(f['licitacoes'])} licitação(ões) de 2015 a {atual}, somando "
+                      f"{_reais(f['valor'])}.")
+        st.markdown(_md(" ".join(partes)))
+        g = dl.grupo_da_empresa(lc["grupos"], cnpj)
+        if g is not None:
+            outras = g[(g["cnpj"] != cnpj) & ~g["cnpj"].isin(lc["individuais"])]
+        if g is not None and not outras.empty:
+            st.markdown(_md("Tem sócio em comum (ou uma é sócia da outra) com: " +
+                            "; ".join(f"{_nome(n)} ({d_})" for n, d_ in zip(outras["razao_social"],
+                                                                             outras["documento"])) + "."))
+        v = dl.vitorias(lc["vencedores"], lic_todas, cnpj)
+        _tabela(v, {"data_homologacao": "Homologação", "orgao": "Órgão", "numero": "Número",
+                    "grupo_modalidade": "Modalidade", "objeto": "Objeto", "valor": "Valor vencido",
+                    "vencedores": "Vencedores na licitação", "protocolo_tce": "Protocolo no TCE-PB"},
+                reais=["valor"], inteiros=["vencedores"])
+
+    st.markdown("#### Sinais de atenção")
+    st.info(AVISO_PADRAO)
+
+    st.markdown("##### Empresas ligadas por sócios que venceram a mesma licitação")
+    p = dl.pares(lc, ano, orgao)
+    if p.empty:
+        st.caption("Nenhum caso no ano e órgão escolhidos.")
+    else:
+        p = p.assign(empresa_a=p["empresa_a"].map(_nome), empresa_b=p["empresa_b"].map(_nome),
+                     ligacao=p["socios_em_comum"].map(lambda n: f"{n} sócio(s) em comum" if n else
+                                                      "uma é sócia da outra (ou ligação por outra empresa)"))
+        _tabela(p, {"data_homologacao": "Homologação", "orgao": "Órgão", "numero": "Número",
+                    "objeto": "Objeto", "empresa_a": "Empresa", "valor_a": "Valor", "empresa_b": "Outra empresa",
+                    "valor_b": "Valor (outra)", "ligacao": "Ligação", "vencedores": "Vencedores na licitação"},
+                reais=["valor_a", "valor_b"], inteiros=["vencedores"])
+    st.caption("Sócio em comum é reconhecido pelo nome e pelo CPF que a Receita publica mascarado (dois homônimos "
+               "com os mesmos dígitos visíveis seriam tratados como a mesma pessoa). O quadro de sócios é o atual. "
+               "Como o TCE-PB só publica vencedores, não se sabe se as empresas disputaram o mesmo lote. Consórcio "
+               "e as empresas que o formam também aparecem ligados.")
+
+    st.markdown("##### Concentração por órgão")
+    conc = dl.concentracao(lc, ano, orgao)
+    conc = conc.assign(maior_nome=conc["maior_nome"].map(lambda n: n if n == "Empresário individual" else _nome(n)))
+    _tabela(conc, {"orgao": "Órgão", "fornecedores": "Empresas vencedoras", "valor_empresas": "Valor vencido por empresas",
+                   "maior_nome": "Maior fornecedor", "pct_maior": "% do maior", "pct_5_maiores": "% dos 5 maiores"},
+            reais=["valor_empresas"], inteiros=["fornecedores"], pct={"pct_maior": 1, "pct_5_maiores": 1})
+    st.caption("Parcela do valor vencido por empresas que ficou com a maior e com as 5 maiores. Órgão com poucas "
+               "licitações tende a ter concentração alta.")
+
+    st.markdown(f"##### Empresas com {dl_proc.DISPENSAS_REPETIDAS} ou mais dispensas no mesmo órgão e ano")
+    dr, dr_ind = dl.dispensas(lc, ano, orgao)
+    if dr_ind:
+        st.caption(f"Mais {dr_ind} caso(s) de empresário individual (MEI), que não aparecem pelo nome.")
+    if dr.empty:
+        st.caption("Nenhum caso de empresa no ano e órgão escolhidos.")
+    else:
+        dr = dr.assign(empresa=dr["empresa"].map(_nome))
+        _tabela(dr, {"orgao": "Órgão", "empresa": "Empresa", "documento": "CNPJ", "dispensas": "Dispensas",
+                     "valor": "Valor somado"}, reais=["valor"], inteiros=["dispensas"])
+    st.caption("A lei permite dispensar a licitação em casos definidos, entre eles compras de valor baixo. Os "
+               "limites legais de valor não são aplicados aqui: mudam por decreto e por tipo de objeto.")
+
+    st.markdown("##### Empresas abertas pouco antes da primeira vitória")
+    rec = dl.recentes(lc["empresas"], ano)
+    n_ind = len(dl.recentes(lc["fornecedores"], ano)) - len(rec)
+    if orgao != dl.TODOS:
+        rec = rec[rec["cnpj"].isin(venc["cnpj"])]
+    if rec.empty:
+        st.caption("Nenhum caso no ano e órgão escolhidos.")
+    else:
+        rec = rec.assign(nome=rec["razao_social"].map(_nome))
+        _tabela(rec, {"nome": "Empresa", "documento": "CNPJ", "data_inicio_atividade": "Início da atividade",
+                      "primeira_homologacao": "Primeira vitória", "dias_ate_primeira_vitoria": "Dias entre as duas",
+                      "licitacoes": "Licitações (2015 em diante)", "valor": "Valor vencido (2015 em diante)"},
+                reais=["valor"], inteiros=["dias_ate_primeira_vitoria", "licitacoes"])
+    st.caption(f"Início da atividade na Receita até {dl_proc.DIAS_EMPRESA_RECENTE} dias antes da primeira licitação "
+               "vencida nos dados (de 2015 em diante; a empresa pode ter vencido antes). Consórcios ficam de fora: "
+               "são abertos para executar o contrato que venceram. Empresários individuais (MEI) também não "
+               f"aparecem pelo nome" + (f" ({n_ind} no ano, todos os órgãos)." if n_ind else "."))
+
+    st.markdown("#### Licitações")
+    texto = st.text_input("Procurar no objeto", key="lc_objeto", placeholder="ex.: merenda, asfalto, show")
+    lista = lic[lic["objeto"].str.contains(texto.strip(), case=False, regex=False)] if texto.strip() else lic
+    _tabela(lista.head(500), {"data_homologacao": "Homologação", "orgao": "Órgão", "numero": "Número",
+                              "grupo_modalidade": "Modalidade", "objeto": "Objeto", "vencedores": "Vencedores",
+                              "valor": "Valor", "protocolo_tce": "Protocolo no TCE-PB"},
+            reais=["valor"], inteiros=["vencedores"])
+    st.caption(f"{dados_bairros.fmt_int(len(lista))} licitação(ões)" + (", mostrando as 500 mais recentes."
+                                                                       if len(lista) > 500 else "."))
+
+    st.markdown("#### Ano a ano")
+    a = dl.por_ano(dl.filtrar(lic_todas, None, orgao))
+    a["ano"] = a["ano"].map(lambda x: _rotulo_ano(x, atual))
+    _tabela(a, {"ano": "Ano", "licitacoes": "Licitações", "valor": "Valor das propostas vencedoras",
+                "pct_direta": "% contratação direta (licitações)", "pct_direta_valor": "% contratação direta (valor)",
+                "orgaos": "Órgãos no arquivo"},
+            reais=["valor"], inteiros=["licitacoes", "orgaos"], pct={"pct_direta": 1, "pct_direta_valor": 1})
+    st.caption(_md(f"Valores sem correção pela inflação. De 2009 a 2014 o TCE-PB não publica o arquivo; em 2016 ele "
+                   f"traz só 2 órgãos. Recorte do CNPJ da Receita: {meta['receita_cnpj']}. Detalhes em "
+                   "docs/licitacoes.md no repositório."))
+
+
 def aba_sobre(dados: dict) -> None:
     meta = dados["meta"]
     st.markdown("#### Fontes")
@@ -301,13 +480,19 @@ def aba_sobre(dados: dict) -> None:
         "2024: candidaturas, votação por zona, bens declarados e prestação de contas de campanha.\n"
         "- **TCE-PB, dados abertos do SAGRES:** folha de pessoal mensal do Executivo, de 2013 em diante: quem "
         "recebeu como prefeito e como vice em cada mês e os números agregados dos servidores.\n"
+        "- **TCE-PB, licitações:** licitações homologadas pelos órgãos do Executivo de 2015 em diante, com os "
+        "vencedores (o arquivo não traz quem perdeu).\n"
+        "- **Receita Federal, dados abertos do CNPJ:** situação, atividade, data de abertura e quadro de sócios das "
+        "empresas vencedoras (recorte manual, atualizado a cada trimestre).\n"
         "- **Tesouro Nacional, SICONFI:** Relatório de Gestão Fiscal do Executivo, para conferir a folha.")
     st.markdown("#### Regras")
     st.markdown(
         "- Prefeito e vice aparecem pelo nome, por serem agentes eleitos. CPF, título de eleitor e e-mail dos "
         "candidatos não são usados.\n"
         "- Doações de pessoas físicas aparecem só somadas, sem nome nem CPF de quem doou.\n"
-        "- Os bens trazem só o tipo e o valor, como declarados.")
+        "- Os bens trazem só o tipo e o valor, como declarados.\n"
+        "- Licitações: pessoas físicas vencedoras e empresários individuais (MEI) só aparecem somados; o CPF que o "
+        "TCE-PB publica é mascarado. Sócios de empresas servem só para ligar empresas e nunca aparecem.")
     st.markdown("#### Limitações")
     st.markdown(
         "- **Data da posse:** a folha diz o mês em que cada pessoa recebeu no cargo, não o dia da posse.\n"
@@ -321,24 +506,26 @@ def aba_sobre(dados: dict) -> None:
 
 
 def main() -> None:
-    dados, sv = _carregar()
+    dados, sv, lc = _carregar()
     tema.preparar_pagina(tema.atual())
     tema.cabecalho("Prefeitura de João Pessoa",
-                   "Quem governa a cidade, quem trabalha no Executivo, como foi a eleição de 2024, de onde veio o "
-                   "dinheiro da campanha e o que a chapa eleita declarou de bens, com dados do TSE e da folha de "
-                   "pagamento declarada ao TCE-PB.",
+                   "Quem governa a cidade, quem trabalha no Executivo, quem vence as licitações, como foi a eleição "
+                   "de 2024, de onde veio o dinheiro da campanha e o que a chapa eleita declarou de bens, com dados "
+                   "do TSE, do TCE-PB e da Receita Federal.",
                    pagina="prefeitura")
-    abas = st.tabs(["Prefeito e vice", "Servidores", "Eleição de 2024", "Campanha", "Bens declarados",
-                    "Sobre os dados"])
+    abas = st.tabs(["Prefeito e vice", "Servidores", "Licitações", "Eleição de 2024", "Campanha",
+                    "Bens declarados", "Sobre os dados"])
     with abas[0]:
         aba_no_cargo(dados)
     with abas[1]:
         aba_servidores(sv)
     with abas[2]:
-        aba_eleicao(dados)
+        aba_licitacoes(lc)
     with abas[3]:
-        aba_campanha(dados)
+        aba_eleicao(dados)
     with abas[4]:
-        aba_bens(dados)
+        aba_campanha(dados)
     with abas[5]:
+        aba_bens(dados)
+    with abas[6]:
         aba_sobre(dados)
