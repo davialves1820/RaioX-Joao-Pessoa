@@ -12,7 +12,7 @@ import src.config
 # Câmara). Recarregar o config, que só tem constantes, a cada execução evita depender de um reboot.
 importlib.reload(src.config)
 
-from src.app import app, camara, despesas, servicos, tema  # noqa: E402
+from src.app import app, camara, despesas, prefeitura, servicos, tema  # noqa: E402
 
 st.set_page_config(page_title="Raio-X dos Bairros de João Pessoa", layout="wide")
 st.navigation(
@@ -20,6 +20,7 @@ st.navigation(
         st.Page(app.main, title="Bairros e população", url_path="bairros", default=True),
         st.Page(servicos.main, title="Serviços e acesso", url_path="servicos"),
         st.Page(despesas.main, title="Para onde vai o dinheiro", url_path="dinheiro"),
+        st.Page(prefeitura.main, title="Prefeitura", url_path="prefeitura"),
         st.Page(camara.main, title="Câmara Municipal", url_path="camara"),
     ],
     position="top",
