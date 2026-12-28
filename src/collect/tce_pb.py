@@ -6,7 +6,7 @@ fundos, autarquias e Câmara). João Pessoa é o código 095.
 
 Baixa também a listagem do repositório de arquivos (formato S3), que traz a data
 em que o TCE-PB gerou cada arquivo, e a folha de pessoal (servidores-AAAA.zip, mensal,
-com nome, cargo e valor; o CPF já vem mascarado pelo TCE-PB), usada no módulo da Câmara, as receitas
+com nome, cargo e valor; o CPF já vem mascarado pelo TCE-PB), usada no módulo da Câmara (de 2021) e nos servidores do Executivo (de 2013), as receitas
 (receitas-AAAA.zip: arrecadação por mês, órgão e natureza da receita) e as licitações
 (licitacoes-AAAA.zip: uma linha por proposta vencedora, com objeto, modalidade e CPF/CNPJ do vencedor).
 
@@ -24,7 +24,7 @@ from datetime import date
 from pathlib import Path
 
 from src.collect.download import download
-from src.config import ANO_INICIAL_CAMARA, ANO_INICIAL_DESPESAS, COD_MUNICIPIO_TCE
+from src.config import ANO_INICIAL_CAMARA, ANO_INICIAL_DESPESAS, ANO_INICIAL_SERVIDORES, COD_MUNICIPIO_TCE
 
 BASE = "https://download.tce.pb.gov.br/dados-abertos"
 FONTE = "TCE-PB - Dados Abertos do SAGRES - Despesas por município"
@@ -42,7 +42,8 @@ def url_despesas(ano: int) -> str:
 def main(force: bool = False, atualizar: bool = False, so_ano_corrente: bool = False) -> None:
     ano_corrente = date.today().year
     inicio_despesas = ano_corrente if so_ano_corrente else ANO_INICIAL_DESPESAS
-    inicio_servidores = ano_corrente if so_ano_corrente else ANO_INICIAL_CAMARA
+    inicio_licitacoes = ano_corrente if so_ano_corrente else ANO_INICIAL_CAMARA
+    inicio_servidores = ano_corrente if so_ano_corrente else ANO_INICIAL_SERVIDORES
     download(
         f"{BASE}/?prefix=dados-por-municipio/{COD_MUNICIPIO_TCE}/",
         Path("tce_pb/listagem.xml"),
@@ -68,7 +69,7 @@ def main(force: bool = False, atualizar: bool = False, so_ano_corrente: bool = F
             tentativas=TENTATIVAS,
         )
     # Licitações homologadas (só as propostas vencedoras), usadas na Câmara (issue #50); de ANO_INICIAL_CAMARA
-    for ano in range(inicio_servidores, ano_corrente + 1):
+    for ano in range(inicio_licitacoes, ano_corrente + 1):
         download(
             f"{BASE}/dados-por-municipio/{COD_MUNICIPIO_TCE}/licitacoes/licitacoes-{ano}.zip",
             Path(f"tce_pb/licitacoes-{ano}.zip"),
