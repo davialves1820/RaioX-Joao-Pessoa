@@ -6,6 +6,13 @@ Obras dos órgãos municipais de João Pessoa cadastradas no GeoPB, o sistema de
 TCE-PB, ligadas ao que foi empenhado e pago. A investigação das fontes está na
 [issue #59](https://github.com/davialves1820/RaioX-Joao-Pessoa/issues/59).
 
+## No painel
+
+Aba **"Obras"** da página Prefeitura: filtros por situação, órgão, bairro e busca na descrição ou no endereço;
+cartões com o número de obras, o valor atualizado, o medido e o pago; tabelas por situação, por localização e por
+bairro; pontos de atenção (obras declaradas paradas ou atrasadas e medição acima do valor atualizado); a lista de
+obras e o detalhe de uma obra, com as medições, os empenhos somados por credor e o link para a obra no GeoPB.
+
 ## Fontes
 
 | Fonte | O que traz | Coleta |

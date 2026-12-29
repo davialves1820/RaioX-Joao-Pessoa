@@ -5,6 +5,13 @@
 Quanto o município orçou e quanto executou em cada área (função de governo), ano a ano, como declarado ao Tesouro
 Nacional. A investigação das fontes está na [issue #59](https://github.com/davialves1820/RaioX-Joao-Pessoa/issues/59).
 
+## No painel
+
+Aba **"Orçado × executado"** da página "Para onde vai o dinheiro": cartões do ano escolhido (dotação inicial,
+atualizada, empenhado e liquidado), tabela por função com a variação da dotação e o percentual empenhado e
+liquidado, as funções que mais ganharam e mais perderam dotação no ano e a tabela ano a ano do município. As
+opções do topo da página (empenhado ou pago, correção pela inflação) não se aplicam a esta aba.
+
 ## Fonte
 
 API do SICONFI, RREO Anexo 02 (despesa por função e subfunção), 6º bimestre de cada ano de 2015 em diante e o

@@ -19,6 +19,7 @@ Uso: python -m src.process.orcamento
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import json
 import re
 from pathlib import Path
@@ -116,6 +117,7 @@ def main() -> None:
     tot.round(2).to_csv(SAIDA / "orcamento_total.csv", index=False)
     manifest = load_manifest()
     meta = {
+        "gerado_em": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "fonte": "Tesouro Nacional, SICONFI, RREO Anexo 02 (despesa por função e subfunção), município de João Pessoa",
         "anos": [int(a) for a in sorted(df["ano"].unique())],
         "regras": {

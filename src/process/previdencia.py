@@ -15,6 +15,7 @@ Uso: python -m src.process.previdencia
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import io
 import json
 import re
@@ -249,6 +250,7 @@ def main() -> None:
     crp.to_csv(SAIDA / "crp.csv", index=False)
     manifest = load_manifest()
     meta = {
+        "gerado_em": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "fonte": "Ministério da Previdência Social: Suplemento do Servidor Público e situação do CRP dos estados e capitais",
         "suplemento": sup.name,
         "planilhas_usadas": PLANILHAS,

@@ -84,6 +84,8 @@ próprio painel, ao lado dos números.
   ([regras e limitações](docs/receitas.md)).
 - **Prestação de contas:** despesa com pessoal, dívida, saúde, educação e FUNDEB do Executivo, como
   declarados ao Tesouro, frente aos limites da lei ([regras e limitações](docs/contas.md)).
+- **Orçado × executado:** dotação inicial (LOA), dotação atualizada, empenhado e liquidado por função, de 2015 em
+  diante, e o que mais ganhou ou perdeu dotação no ano ([regras e limitações](docs/orcamento.md)).
 
 [Metodologia, fontes e limitações →](docs/despesas.md)
 
@@ -99,6 +101,11 @@ próprio painel, ao lado dos números.
   ([regras e limitações](docs/licitacoes.md)).
 - **Leis:** leis municipais de 2021 em diante, com busca, origem (vereadores, Executivo, medidas provisórias, Mesa),
   bairros citados e emendas à Lei Orgânica ([regras e limitações](docs/leis.md)).
+- **Obras:** obras municipais cadastradas no GeoPB do TCE-PB, com situação, medições, empenhos e pagamentos ligados
+  pelo número da obra, bairro só quando a localização é precisa e pontos de atenção (obras paradas, medição acima do
+  contrato) ([regras e limitações](docs/obras.md)).
+- **Previdência:** o regime próprio dos servidores (IPM): segurados, resultado atuarial e financeiro, contribuições,
+  onde estão os recursos e a situação do CRP mês a mês ([regras e limitações](docs/previdencia.md)).
 
 ### Câmara Municipal
 
@@ -144,8 +151,8 @@ O painel tem identidade visual própria ("Sol nascente"), tema claro e escuro e 
 | TCE-PB: licitações | licitações homologadas e vencedores | Prefeitura |
 | Receita Federal: dados abertos do CNPJ | empresas e sócios dos fornecedores das licitações (recorte manual) | Prefeitura |
 | Tesouro Nacional: SICONFI | total declarado, usado para conferir os totais | Dinheiro |
-| TCE-PB: GeoPB | obras municipais, localização e medições | Prefeitura (em construção) |
-| Ministério da Previdência Social | Suplemento do Servidor Público e situação do CRP | Prefeitura (em construção) |
+| TCE-PB: GeoPB | obras municipais, localização e medições | Prefeitura |
+| Ministério da Previdência Social | Suplemento do Servidor Público e situação do CRP | Prefeitura |
 | Câmara Municipal: SAPL | LOA 2024 e leis de criação, para os nomes oficiais dos órgãos | Dinheiro |
 
 Datas, forma de obtenção e o uso pontual do geodata-jp estão em [Fontes dos dados](docs/fontes.md).
