@@ -2,8 +2,8 @@
 
 # Raio-X dos Bairros de João Pessoa
 
-**Painel aberto com dados públicos sobre os 64 bairros de João Pessoa (PB):
-população, acesso a serviços públicos e gasto municipal.**
+**Painel aberto com dados públicos sobre João Pessoa (PB): os 64 bairros, o acesso a serviços
+públicos, o dinheiro do município, a Prefeitura e a Câmara Municipal.**
 
 [![Abrir no Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://raio-x-joao-pesoa.streamlit.app/)
 [![Testes](https://github.com/davialves1820/RaioX-Joao-Pessoa/actions/workflows/testes.yml/badge.svg)](https://github.com/davialves1820/RaioX-Joao-Pessoa/actions/workflows/testes.yml)
@@ -36,10 +36,14 @@ população, acesso a serviços públicos e gasto municipal.**
 ## Sobre o projeto
 
 O **Raio-X dos Bairros de João Pessoa** reúne num só lugar dados oficiais que hoje estão espalhados
-por IBGE, INEP, Ministério da Saúde, TCE-PB, Tesouro Nacional, Prefeitura e Câmara Municipal, e os
-organiza por bairro. O objetivo é responder perguntas concretas sobre a cidade: quantas pessoas moram
-em cada bairro e como isso mudou, quanto quem mora ali anda até a escola pública ou a UBS mais próxima,
-e para onde vai o dinheiro dos órgãos municipais.
+por IBGE, INEP, Ministério da Saúde, TCE-PB, Tesouro Nacional, TSE, Receita Federal, Ministério da
+Previdência, Prefeitura e Câmara Municipal. O objetivo é responder perguntas concretas sobre a cidade:
+
+- quantas pessoas moram em cada bairro e como isso mudou;
+- quanto quem mora ali anda até a escola pública ou a UBS mais próxima;
+- de onde vem e para onde vai o dinheiro do município, e o que foi orçado frente ao executado;
+- quem vence as licitações, que obras estão em andamento e como está a previdência dos servidores;
+- o que cada vereador propôs, pediu e votou, e quanto custa a Câmara.
 
 Cada número do site pode ser rastreado até o arquivo de origem, com URL, data de download e SHA-256
 registrados em [`data/raw/manifest.json`](data/raw/manifest.json). Fontes e limitações aparecem no
@@ -72,7 +76,7 @@ próprio painel, ao lado dos números.
 
 ### Para onde vai o dinheiro
 
-<img src="docs/img/dinheiro_orgaos.jpg" alt="Treemap do gasto de 2025 por órgão e unidade orçamentária" width="100%">
+<img src="docs/img/dinheiro_orgaos.jpg" alt="Barras horizontais com o gasto de 2025 por órgão, da Secretaria de Saúde à Câmara, com valor e porcentagem" width="100%">
 
 - Despesas de todos os órgãos municipais declaradas ao TCE-PB, de 2009 até o ano corrente, empenhadas
   ou pagas, nominais ou corrigidas pelo IPCA.
@@ -91,6 +95,8 @@ próprio painel, ao lado dos números.
 
 ### Prefeitura
 
+<img src="docs/img/prefeitura_obras.jpg" alt="Aba Obras da página Prefeitura, com filtros, cartões de valor contratado, medido e pago e a tabela por situação" width="100%">
+
 - **Prefeito e vice:** eleição de 2024 (votos por zona, campanha, bens declarados) e quem está no cargo, pela folha
   declarada ao TCE-PB ([regras e limitações](docs/prefeito.md)).
 - **Servidores:** vínculos e folha bruta do Executivo por mês, órgão, tipo de vínculo e cargo, de 2013 em diante, só
@@ -107,7 +113,13 @@ próprio painel, ao lado dos números.
 - **Previdência:** o regime próprio dos servidores (IPM): segurados, resultado atuarial e financeiro, contribuições,
   onde estão os recursos e a situação do CRP mês a mês ([regras e limitações](docs/previdencia.md)).
 
+<img src="docs/img/prefeitura_previdencia.jpg" alt="Aba Previdência, com a situação do CRP, segurados, resultado atuarial e financeiro e a tabela de quem está no regime" width="100%">
+
+[Fontes, regras e limitações →](docs/prefeito.md)
+
 ### Câmara Municipal
+
+<img src="docs/img/camara_pedidos.jpg" alt="Seção Pedidos por bairro da Câmara, com filtros, cartões e o mapa de pedidos por mil moradores" width="100%">
 
 - Um card por vereador (18ª e 19ª legislaturas), em ordem alfabética, e o perfil de cada um: subsídio,
   projetos de lei (quantos viraram lei), indicações, requerimentos, presença e votos nas comissões, com link para o SAPL.
@@ -121,7 +133,15 @@ próprio painel, ao lado dos números.
 
 [Fontes, regras e limitações →](docs/camara.md)
 
-O painel tem identidade visual própria ("Sol nascente"), tema claro e escuro e funciona no celular. Detalhes em [Interface](docs/interface.md).
+<img src="docs/img/celular.jpg" alt="Página de bairros no celular, com o menu em botões e o mapa" width="280" align="right">
+
+O painel tem identidade visual própria ("Sol nascente"), tema claro e escuro e funciona no celular:
+o menu vira botões, as colunas se empilham, os mapas ficam mais baixos e só as tabelas largas rolam
+na horizontal. Os links
+podem ser compartilhados, porque o bairro, o vereador e a seção aberta vão para a URL
+(`?bairro=mangabeira`, `?vereador=ID`, `?secao=Presença`). Detalhes em [Interface](docs/interface.md).
+
+<br clear="right">
 
 ## Princípios
 
@@ -147,13 +167,14 @@ O painel tem identidade visual própria ("Sol nascente"), tema claro e escuro e 
 | Ministério da Saúde: CNES e DATASUS | unidades de saúde do SUS e equipes de Saúde da Família | Serviços |
 | Prefeitura de João Pessoa: Filipeia | praças, parques, quadras e bairros | Serviços |
 | OpenStreetMap | ruas e caminhos, matas e áreas protegidas | Serviços |
-| TCE-PB: SAGRES | empenhos de todos os órgãos municipais | Dinheiro |
+| TCE-PB: SAGRES | empenhos, receitas e folha de pessoal de todos os órgãos municipais | Dinheiro, Prefeitura e Câmara |
 | TCE-PB: licitações | licitações homologadas e vencedores | Prefeitura |
 | Receita Federal: dados abertos do CNPJ | empresas e sócios dos fornecedores das licitações (recorte manual) | Prefeitura |
-| Tesouro Nacional: SICONFI | total declarado, usado para conferir os totais | Dinheiro |
+| Tesouro Nacional: SICONFI | RREO, RGF e contas anuais: conferência dos totais, prestação de contas e orçado × executado | Dinheiro e Câmara |
+| TSE | candidaturas, votos, bens e prestação de contas da eleição de 2024 | Prefeitura |
 | TCE-PB: GeoPB | obras municipais, localização e medições | Prefeitura |
 | Ministério da Previdência Social | Suplemento do Servidor Público e situação do CRP | Prefeitura |
-| Câmara Municipal: SAPL | LOA 2024 e leis de criação, para os nomes oficiais dos órgãos | Dinheiro |
+| Câmara Municipal: SAPL | vereadores, matérias, normas, sessões, atas, votos e emendas; LOA e leis de criação dos órgãos | Câmara, Prefeitura e Dinheiro |
 
 Datas, forma de obtenção e o uso pontual do geodata-jp estão em [Fontes dos dados](docs/fontes.md).
 
@@ -184,28 +205,39 @@ python -m src.process.servicos       # serviços (depende do build e do censo_ba
 pytest
 ```
 
+As demais páginas têm um processamento por tema (`receitas`, `contas`, `orcamento`, `licitacoes`,
+`servidores`, `prefeito`, `obras`, `previdencia`, `leis` e os da Câmara), cada um com a ordem e as
+dependências descritas em [Manutenção](docs/manutencao.md#atualizar-os-dados). Exemplo:
+
+```bash
+python -m src.collect.geopb && python -m src.process.obras
+```
+
 Se uma fonte sair do ar, os arquivos brutos que podem ser redistribuídos estão guardados no release
 [`dados-2026-10`](https://github.com/davialves1820/RaioX-Joao-Pessoa/releases/tag/dados-2026-10) e são
 restaurados com `python -m src.collect.restaurar`, que confere o SHA-256 de cada arquivo. TCE-PB, base
 completa do CNES, recorte do CNPJ da Receita, Filipeia e geodata-jp ficam fora da cópia ([por quê](docs/manutencao.md#cópia-dos-dados-brutos)).
 
-Duas fontes têm passo manual: o portal Filipeia bloqueia acesso automatizado, e o Catálogo de Escolas
-do INEP é exportado por navegador automatizado (Playwright). Os dados **não se atualizam sozinhos**. A
-coleta, a atualização periódica, as bibliotecas e o deploy estão descritos em
-[Manutenção](docs/manutencao.md).
+**Atualização.** Um workflow do GitHub ([`atualizar-dados.yml`](.github/workflows/atualizar-dados.yml))
+atualiza a Câmara às segundas e quintas e, todo dia 15, despesas, receitas, folha, licitações, SICONFI,
+IPCA, obras e o CRP da previdência. Ele roda os testes e **abre um PR para revisão**; nada vai ao ar sem
+merge. O resto é manual: CNES todo mês, Filipeia a cada seis meses, INEP, OpenStreetMap e o Suplemento
+da previdência uma vez por ano, CNPJ a cada trimestre e o TSE a cada eleição (o portal Filipeia bloqueia
+acesso automatizado, e o Catálogo de Escolas do INEP é exportado por navegador automatizado). Calendário,
+comandos, bibliotecas e deploy em [Manutenção](docs/manutencao.md).
 
 ## Arquitetura
 
 ```mermaid
 flowchart LR
-    A["Fontes oficiais<br/>IBGE · INEP · CNES · TCE-PB<br/>SICONFI · Filipeia · OSM · Câmara"] -->|src/collect| B[("data/raw<br/>+ manifest.json")]
+    A["Fontes oficiais<br/>IBGE · INEP · CNES · TCE-PB · GeoPB<br/>SICONFI · TSE · Receita · Previdência<br/>Filipeia · OSM · Câmara"] -->|src/collect| B[("data/raw<br/>+ manifest.json")]
     B -->|src/process| C[("data/processed<br/>CSV · Parquet · GeoJSON<br/>+ metadados.json")]
     C -->|src/app| D["Painel Streamlit"]
     C -->|tests| E["pytest + CI"]
 ```
 
 ```
-streamlit_app.py   entrada do Streamlit: liga as quatro páginas
+streamlit_app.py   entrada do Streamlit: liga as cinco páginas
 src/collect/       um script de coleta por fonte (+ download.py, que mantém o manifesto)
 src/process/       limpeza, junções e cálculo dos indicadores
 src/app/           páginas do painel, tema claro/escuro e funções de apoio (detalhes em docs/manutencao.md)
@@ -216,6 +248,8 @@ docs/              documentação detalhada e imagens
 certs/             certificado intermediário público usado na coleta do INEP
 notebooks/         exploração inicial das fontes
 tests/             testes do pipeline, dos dados e das funções do painel
+static/            fontes, logotipo e favicon
+.github/workflows/ testes em todo PR e atualização periódica dos dados
 ```
 
 **Stack:** pandas, GeoPandas, Shapely e pyproj para os dados; Plotly e Streamlit para o painel; pytest
@@ -229,7 +263,11 @@ funções, os testes conferem os próprios dados, por exemplo:
 - a soma dos bairros fica a até 1% do total do município, e as geometrias são válidas e sem sobreposição;
 - cada escola ou unidade de saúde atribuída a um bairro cai dentro dele, e as contagens batem com a fonte;
 - o total anual de despesas bate com o SICONFI (tolerância de 0,2%, com as exceções documentadas);
-- nenhum CPF aparece nos dados processados.
+- nenhum CPF aparece nos dados processados;
+- a soma das funções do orçado × executado bate com o total do RREO;
+- cada empenho fica ligado a uma obra só, e os totais de cada obra batem com as tabelas de medições e
+  empenhos;
+- todo número da previdência aponta para o arquivo de origem, e há um CRP por mês.
 
 A lista completa está em [Manutenção › O que os testes conferem](docs/manutencao.md#o-que-os-testes-conferem).
 
@@ -273,11 +311,12 @@ a tabela de bairros e a do índice de acesso têm botão "Baixar CSV".
 
 ## Créditos e licenças das fontes
 
-- **IBGE, INEP, Ministério da Saúde (CNES), TCE-PB e Tesouro Nacional (SICONFI):** dados públicos
-  oficiais, citados em cada página com link e data.
+- **IBGE, INEP, Ministério da Saúde (CNES), TCE-PB (SAGRES e GeoPB), Tesouro Nacional (SICONFI), TSE,
+  Receita Federal e Ministério da Previdência Social:** dados públicos oficiais, citados em cada página
+  com link e data.
 - **Prefeitura de João Pessoa, Filipeia:** dados públicos do portal da Prefeitura.
-- **Câmara Municipal de João Pessoa, SAPL:** leis municipais (atos oficiais), usadas só para os nomes
-  dos órgãos.
+- **Câmara Municipal de João Pessoa, SAPL:** matérias, normas, sessões e atas (atos oficiais), usadas
+  na página da Câmara, nas leis da Prefeitura e nos nomes dos órgãos.
 - **OpenStreetMap:** © colaboradores do OpenStreetMap, sob a licença
   [ODbL](https://opendatacommons.org/licenses/odbl/). O crédito aparece no mapa sempre que a camada de
   matas está ligada. O mapa de fundo também usa dados do OpenStreetMap, com base da CARTO.
