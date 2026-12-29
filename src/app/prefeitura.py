@@ -1,4 +1,5 @@
-"""Página "Prefeitura": prefeito e vice, servidores, licitações e leis. Issues #53, #54, #57 e #58.
+"""Página "Prefeitura": prefeito e vice, servidores, licitações, obras, leis e previdência. Issues #53, #54, #57, #58
+e #59.
 
 Listas e tabelas no lugar de gráficos: quem visita quer saber quem governa, como foi a eleição, de onde veio o
 dinheiro da campanha e o que a chapa eleita declarou de bens.
@@ -16,6 +17,8 @@ from src.app import dados_camara as dc
 from src.app import dados_despesas as dd
 from src.app import dados_leis as dl_leis
 from src.app import dados_licitacoes as dl
+from src.app import dados_obras as dob
+from src.app import dados_previdencia as dpv
 from src.app import dados_prefeito as d
 from src.app import dados_servidores as ds
 from src.app import tema
@@ -42,7 +45,7 @@ def _nome(nome: str) -> str:
 
 @st.cache_data(show_spinner="Carregando os dados da Prefeitura...")
 def _carregar():
-    return d.carregar(), ds.carregar(), dl.carregar(), dl_leis.carregar()
+    return d.carregar(), ds.carregar(), dl.carregar(), dl_leis.carregar(), dob.carregar(), dpv.carregar()
 
 
 def _cartao(rotulo: str, valor: str, nota: str = "") -> None:
@@ -62,6 +65,10 @@ def _tabela(df: pd.DataFrame, nomes: dict, reais=(), inteiros=(), pct: dict | No
     texto = [nomes[c] for c in reais if t[nomes[c]].isna().any()]
     for c in texto:
         t[c] = t[c].map(dados_bairros.fmt_reais)
+    pct_texto = [c for c in (pct or {}) if t[nomes[c]].isna().any()]
+    for c in pct_texto:
+        t[nomes[c]] = t[nomes[c]].map(lambda v, k=pct[c]: dados_bairros.fmt_pct(v, k))
+    pct = {c: k for c, k in (pct or {}).items() if c not in pct_texto}
     st.dataframe(dados_bairros.tabela_br(t, inteiros=[nomes[c] for c in inteiros],
                                          reais=[nomes[c] for c in reais if nomes[c] not in texto],
                                          pct={nomes[c]: k for c, k in (pct or {}).items()}),
@@ -475,6 +482,216 @@ def aba_licitacoes(lc: dict) -> None:
                    "docs/licitacoes.md no repositório."))
 
 
+AVISO_OBRAS = ("Padrão não é irregularidade: obra parada, medição acima do contrato ou obra sem empenho ligado são "
+               "pontos para conferir na fonte, não conclusões. Quem fiscaliza as obras é o TCE-PB.")
+SITUACOES_GRUPO = [dob.TODOS, "Em andamento", "Finalizadas"]
+
+
+def _obra_rotulo(r) -> str:
+    desc = r["descricao"] if len(r["descricao"]) <= 90 else r["descricao"][:87] + "..."
+    return f"{r['numero_obra']} · {desc}"
+
+
+def aba_obras(ob: dict) -> None:
+    if not ob:
+        st.info("As obras ainda não foram processadas (python -m src.process.obras).")
+        return
+    meta, todas = ob["meta"], ob["obras"]
+    a0, a1 = meta["anos_empenhos"]
+    st.caption("Obras que os órgãos municipais cadastram no GeoPB, o sistema de acompanhamento de obras do TCE-PB: "
+               "valor do contrato, situação, localização e medições, como declarados pelo órgão. Os empenhos vêm do "
+               f"SAGRES ({a0} a {a1}), ligados à obra pelo número dela.")
+    c1, c2, c3 = st.columns([1, 1.3, 1.3])
+    situacoes = SITUACOES_GRUPO + sorted(todas["situacao"].unique())
+    situacao = c1.selectbox("Situação", situacoes, key="ob_sit")
+    orgao = c2.selectbox("Órgão", [dob.TODOS] + sorted(todas["orgao_curto"].unique()), key="ob_orgao")
+    bairros = sorted({b for v in todas["bairro"] if v for b in v.split("; ")})
+    bairro = c3.selectbox("Bairro", [dob.TODOS] + bairros, key="ob_bairro",
+                          help="Só obras com localização precisa têm bairro (veja \"Onde ficam\").")
+    busca = st.text_input("Procurar na descrição ou no endereço", key="ob_busca",
+                          placeholder="ex.: escola, pavimentação, canal, número da obra")
+    o = dob.filtrar(todas, situacao, orgao, bairro, busca)
+    if o.empty:
+        st.info("Nenhuma obra com esses filtros.")
+        return
+    r = dob.resumo(o)
+    k = st.columns(4)
+    with k[0]:
+        _cartao("Obras cadastradas", dados_bairros.fmt_int(r["obras"]),
+                f"{dados_bairros.fmt_int(r['em_andamento'])} em andamento")
+    with k[1]:
+        _cartao("Valor atualizado dos contratos", _reais(r["valor"]), "como cadastrado no GeoPB")
+    with k[2]:
+        _cartao("Medido", _reais(r["medido"]),
+                (dd.fmt_pct(100 * r["medido"] / r["valor"], 0) + " do valor atualizado") if r["valor"] else "")
+    with k[3]:
+        _cartao(f"Pago ({a0} a {a1})", _reais(r["pago"]), f"de {_reais(r['empenhado'])} empenhados")
+    st.caption("Medição é o registro do que foi executado num período, base para o pagamento. Medido e pago não "
+               f"precisam bater: pagamentos antes de {a0} não entram, e medições de antes do cadastro da obra no "
+               "GeoPB podem não estar lançadas. Valores nominais, sem correção pela inflação.")
+
+    st.markdown("#### Situação declarada")
+    _tabela(dob.por_situacao(o), {"situacao": "Situação", "obras": "Obras", "valor": "Valor atualizado",
+                                   "medido": "Medido", "pago": "Pago"},
+            reais=["valor", "medido", "pago"], inteiros=["obras"])
+
+    st.markdown("#### Onde ficam")
+    loc = dob.por_localizacao(o)
+    _tabela(loc, {"localizacao": "Localização no GeoPB", "obras": "Obras", "valor": "Valor atualizado"},
+            reais=["valor"], inteiros=["obras"])
+    st.caption("O bairro só é atribuído quando a localização é precisa: ponto com 4 ou mais casas decimais (cerca de "
+               "10 m) ou traçado da obra. Muitas obras trazem a coordenada com 2 casas decimais (cerca de 1 km) ou o "
+               "endereço \"diversas ruas do município\": nesses casos o bairro não é estimado. Por isso a tabela por "
+               "bairro abaixo não mostra todas as obras de cada bairro. Um contrato com vários locais (a manutenção de "
+               "várias creches, por exemplo) pode ter um ponto só: o bairro é o desse ponto.")
+    pb = dob.por_bairro(o)
+    if not pb.empty:
+        _tabela(pb, {"nm_bairro": "Bairro", "obras": "Obras com localização precisa", "em_andamento": "Em andamento",
+                     "valor": "Valor atualizado"}, reais=["valor"], inteiros=["obras", "em_andamento"])
+
+    st.markdown("#### Pontos de atenção")
+    st.info(AVISO_OBRAS)
+    at = dob.atencao(o)
+    if at.empty:
+        st.caption("Nenhuma obra parada, atrasada ou com medição acima do valor atualizado nos filtros escolhidos.")
+    else:
+        _tabela(at, {"numero_obra": "Obra", "orgao_curto": "Órgão", "descricao": "Descrição", "motivo": "Motivo",
+                     "valor_atualizado": "Valor atualizado", "medido": "Medido", "ultima_medicao": "Última medição"},
+                reais=["valor_atualizado", "medido"])
+        st.caption("Medição acima do valor atualizado pode ser aditivo de contrato ainda não lançado no cadastro.")
+    sem = o[o["empenhos"] == 0]
+    st.caption(f"{dados_bairros.fmt_int(len(sem))} obra(s) sem empenho ligado de {a0} a {a1}: obras recentes ainda sem "
+               "empenho, obras pagas antes de 2021 ou empenhos lançados sem o número da obra.")
+
+    st.markdown("#### Lista de obras")
+    _tabela(o, {"numero_obra": "Obra", "orgao_curto": "Órgão", "descricao": "Descrição", "tipo_rotulo": "Tipo",
+                "situacao": "Situação", "bairro": "Bairro", "valor_atualizado": "Valor atualizado", "medido": "Medido",
+                "pct_medido": "% medido", "empenhado": "Empenhado", "pago": "Pago", "ultima_medicao": "Última medição"},
+            reais=["valor_atualizado", "medido", "empenhado", "pago"], pct={"pct_medido": 0})
+    st.caption(f"{dados_bairros.fmt_int(len(o))} obra(s), da maior para a menor pelo valor atualizado. O número da obra "
+               "(4 dígitos e o ano) é o mesmo no GeoPB e nos empenhos.")
+
+    st.markdown("#### Detalhe de uma obra")
+    opcoes = {int(i): _obra_rotulo(x) for i, x in o.set_index("id").iterrows()}
+    oid = st.selectbox("Obra", list(opcoes), format_func=opcoes.get, key="ob_detalhe")
+    x = o.set_index("id").loc[oid]
+    st.markdown(_md(f"**{x['descricao']}**"))
+    linhas = [f"Órgão: {x['orgao']}.", f"Situação: {x['situacao']}.",
+              f"Endereço informado: {x['endereco'] or 'não informado'}."]
+    if x["bairro"]:
+        linhas.append(f"Bairro (pela localização): {x['bairro']}.")
+    else:
+        linhas.append(f"Localização: {x['localizacao']}.")
+    linhas.append(f"Valor contratado {_reais(x['valor_contratado'])}; atualizado {_reais(x['valor_atualizado'])}.")
+    st.markdown(_md(" ".join(linhas)))
+    md = dob.medicoes_da_obra(ob, oid)
+    if md.empty:
+        st.caption("Nenhuma medição lançada no GeoPB.")
+    else:
+        _tabela(md, {"inicio": "Início", "fim": "Fim", "valor": "Valor medido", "notas_fiscais": "Notas fiscais"},
+                reais=["valor"], inteiros=["notas_fiscais"])
+    em = dob.empenhos_da_obra(ob, oid)
+    if em.empty:
+        st.caption(f"Nenhum empenho ligado a esta obra de {a0} a {a1}.")
+    else:
+        _tabela(em, {"ano": "Ano", "credor": "Credor", "documento": "CNPJ ou CPF mascarado", "empenhos": "Empenhos",
+                     "empenhado": "Empenhado", "pago": "Pago"}, reais=["empenhado", "pago"], inteiros=["empenhos"])
+    st.markdown(f"[Ver a obra no GeoPB](https://geopb.tce.pb.gov.br/consulta/detalhes/{oid}) (fotos, projeto e planilhas).")
+
+    with st.expander("Como os dados foram ligados"):
+        c = meta["checagens"]
+        st.markdown(_md(
+            f"- **{dados_bairros.fmt_int(c['empenhos_ligados'])} empenhos** ligados a {c['obras_com_empenho']} obras pelo "
+            "número da obra e pelo órgão que pagou.\n"
+            f"- **{dados_bairros.fmt_int(c['empenhos_ambiguos_nao_atribuidos'])} empenhos sem atribuição:** duas obras "
+            "do mesmo órgão com o mesmo número no GeoPB.\n"
+            f"- **{dados_bairros.fmt_int(c['empenhos_sem_obra_no_geopb'])} empenhos** citam um número de obra que não "
+            f"está no GeoPB ({_reais(c['empenhos_sem_obra_valor'])} empenhados).\n"
+            "- Credor pessoa física ou empresário individual (MEI) aparece sem nome, com o CPF mascarado."))
+    st.caption(f"Fonte: TCE-PB, GeoPB (API pública) e SAGRES. Gerado em {meta['gerado_em'][:10]}. Detalhes em "
+               "docs/obras.md no repositório.")
+
+
+def aba_previdencia(pv: dict) -> None:
+    if not pv:
+        st.info("A previdência ainda não foi processada (python -m src.process.previdencia).")
+        return
+    sup, crp, meta = pv["suplemento"], pv["crp"], pv["meta"]
+    i = dpv.indicadores(sup)
+    st.caption("O regime próprio de previdência dos servidores municipais (Instituto de Previdência do Município, "
+               "IPM), pelos números que o Ministério da Previdência Social publica para cada ente.")
+    atual = dpv.crp_atual(crp)
+    k = st.columns(4)
+    with k[0]:
+        _cartao(f"CRP em {dpv.fmt_base(atual['base'])}", atual["situacao"],
+                "certificado de regularidade previdenciária")
+    with k[1]:
+        _cartao("Segurados e beneficiários", dados_bairros.fmt_int(i["segurados"]),
+                f"{dados_bairros.fmt_int(i['ativos'])} ativos, {dados_bairros.fmt_int(i['aposentados'])} aposentados, "
+                f"{dados_bairros.fmt_int(i['pensionistas'])} pensionistas")
+    with k[2]:
+        _cartao(f"Resultado atuarial (DRAA {int(i['ano_atuarial'])})", _reais(i["resultado_atuarial"]),
+                f"recursos cobrem {dd.fmt_pct(i['cobertura_total'], 1)} dos compromissos projetados")
+    ano_fin = i["aba_financeiro"].split()[-1]
+    with k[3]:
+        _cartao(f"Resultado financeiro ({ano_fin})", _reais(i["resultado_financeiro"]),
+                f"receitas de {_reais(i['receitas'])} e despesas de {_reais(i['despesas'])}")
+    with st.expander("O que significa cada número?"):
+        st.markdown(_md(
+            "- **CRP (Certificado de Regularidade Previdenciária):** o Ministério emite quando o regime cumpre as "
+            "regras da lei (Lei 9.717/1998). Sem ele, o município não recebe transferências voluntárias da União. "
+            "*Administrativo* é o emitido pelo Ministério; *judicial*, o obtido por decisão da Justiça.\n"
+            "- **Resultado atuarial:** recursos do regime menos o valor presente de todos os benefícios que ele "
+            "terá de pagar (aos que já recebem e aos que vão se aposentar), pela avaliação atuarial anual (DRAA) "
+            "do próprio município. Negativo quer dizer que os recursos não cobrem os compromissos projetados: é "
+            "uma projeção, não uma dívida vencida.\n"
+            "- **Resultado financeiro:** receitas menos despesas do regime no ano, pelo RREO. A diferença negativa "
+            "é coberta pelo Tesouro municipal."))
+
+    st.markdown("#### Quem está no regime")
+    seg = dpv.remuneracao_e_idade(sup).assign(
+        quantidade=[i["ativos"], i["aposentados"], i["pensionistas"]])
+    _tabela(seg, {"grupo": "Grupo", "quantidade": "Pessoas", "remuneracao": "Remuneração ou benefício médio",
+                  "idade_mulheres": "Idade média (mulheres)", "idade_homens": "Idade média (homens)"},
+            reais=["remuneracao"], inteiros=["quantidade", "idade_mulheres", "idade_homens"])
+    st.caption(_md(f"Há {dados_bairros.fmt_dec(i['ativos'] / (i['aposentados'] + i['pensionistas']), 2)} servidor(es) "
+                   f"ativo(s) para cada aposentado ou pensionista. Fonte: {i['fonte_segurados']}."))
+
+    st.markdown("#### Contribuições recebidas")
+    c = dpv.contribuicoes_por_ano(sup)
+    _tabela(c, {"ano": "Ano", "valor": "Contribuições (servidores e Prefeitura)", "variacao": "Variação"},
+            reais=["valor"], pct={"variacao": 1})
+    st.caption(_md(f"Em {ano_fin}: {_reais(i['contrib_segurados'])} descontados dos servidores e "
+                   f"{_reais(i['contrib_patronais'])} pagos pelos órgãos municipais (contribuição patronal). "
+                   "Valores nominais."))
+
+    st.markdown("#### Avaliação atuarial")
+    at = pd.DataFrame({"item": ["Recursos do regime (aplicações em dezembro de 2024)",
+                                "Valor presente dos benefícios futuros (provisões matemáticas)",
+                                "Resultado atuarial"],
+                       "valor": [i["ativos_rpps"], i["provisoes"], i["resultado_atuarial"]]})
+    _tabela(at, {"item": "Item", "valor": "Valor"}, reais=["valor"])
+    st.caption(_md(f"Os recursos cobrem {dd.fmt_pct(i['cobertura_concedidos'], 1)} dos benefícios já concedidos e "
+                   f"{dd.fmt_pct(i['cobertura_total'], 1)} de todos os compromissos projetados."))
+    ap = dpv.aplicacoes(sup)
+    _tabela(ap, {"item": "Onde estão os recursos", "valor": "Valor", "pct": "% do total"}, reais=["valor"],
+            pct={"pct": 1})
+
+    st.markdown("#### Situação do CRP mês a mês")
+    mud = dpv.crp_mudancas(crp)
+    mud = mud.assign(de=mud["de"].map(dpv.fmt_base), ate=mud["ate"].map(dpv.fmt_base))
+    _tabela(mud, {"de": "De", "ate": "Até", "meses": "Meses", "situacao": "Situação"}, inteiros=["meses"])
+    with st.expander("Todos os meses, com o PDF de origem"):
+        t = crp.sort_values("base", ascending=False).assign(mes=lambda x: x["base"].map(dpv.fmt_base))
+        _tabela(t, {"mes": "Mês", "situacao": "Situação", "arquivo": "PDF do Ministério"})
+    st.caption("A lista de PDFs começa em maio de 2023; o de junho de 2023 está com o link quebrado no site do "
+               "Ministério. CRP judicial ou déficit atuarial são situações para acompanhar, não conclusões.")
+    st.caption(_md(f"Fontes: Ministério da Previdência Social, Suplemento do Servidor Público ({meta['suplemento']}) e "
+                   "situação do CRP dos estados e capitais. A série de despesa com benefícios do Suplemento fica de "
+                   "fora: muda de escala de 2023 para 2024 (R$ 11,7 milhões para R$ 429,0 milhões). Detalhes em "
+                   "docs/previdencia.md no repositório."))
+
+
 def _lista_leis(df: pd.DataFrame) -> None:
     t = df.assign(data=df["data"].map(dc.fmt_data))[["data", "lei", "ementa", "origem_rotulo", "materia", "autores",
                                                      "link_texto", "link_sapl"]]
@@ -590,15 +807,16 @@ def aba_sobre(dados: dict) -> None:
 
 
 def main() -> None:
-    dados, sv, lc, lei = _carregar()
+    dados, sv, lc, lei, ob, pv = _carregar()
     tema.preparar_pagina(tema.atual())
     tema.cabecalho("Prefeitura de João Pessoa",
-                   "Quem governa a cidade, quem trabalha no Executivo, quem vence as licitações, como foi a eleição "
+                   "Quem governa a cidade, quem trabalha no Executivo, quem vence as licitações, que obras estão em "
+                   "andamento, como está a previdência dos servidores, como foi a eleição "
                    "de 2024, de onde veio o dinheiro da campanha e o que a chapa eleita declarou de bens, com dados "
                    "do TSE, do TCE-PB e da Receita Federal.",
                    pagina="prefeitura")
-    abas = st.tabs(["Prefeito e vice", "Servidores", "Licitações", "Leis", "Eleição de 2024", "Campanha",
-                    "Bens declarados", "Sobre os dados"])
+    abas = st.tabs(["Prefeito e vice", "Servidores", "Licitações", "Obras", "Leis", "Previdência", "Eleição de 2024",
+                    "Campanha", "Bens declarados", "Sobre os dados"])
     with abas[0]:
         aba_no_cargo(dados)
     with abas[1]:
@@ -606,12 +824,16 @@ def main() -> None:
     with abas[2]:
         aba_licitacoes(lc)
     with abas[3]:
-        aba_leis(lei)
+        aba_obras(ob)
     with abas[4]:
-        aba_eleicao(dados)
+        aba_leis(lei)
     with abas[5]:
-        aba_campanha(dados)
+        aba_previdencia(pv)
     with abas[6]:
-        aba_bens(dados)
+        aba_eleicao(dados)
     with abas[7]:
+        aba_campanha(dados)
+    with abas[8]:
+        aba_bens(dados)
+    with abas[9]:
         aba_sobre(dados)

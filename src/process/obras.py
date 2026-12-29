@@ -18,6 +18,7 @@ Uso: python -m src.process.obras
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -251,6 +252,7 @@ def main() -> None:
     lig.sort_values(["id", "data", "numero_empenho"]).to_csv(SAIDA / "empenhos.csv", index=False)
     manifest = load_manifest()
     meta = {
+        "gerado_em": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "fonte": "TCE-PB: GeoPB (obras, localização e medições) e Sagres (empenhos com número da obra)",
         "anos_empenhos": [min(ANOS_EMPENHOS), max(ANOS_EMPENHOS)],
         "regras": {

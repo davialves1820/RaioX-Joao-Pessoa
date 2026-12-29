@@ -8,6 +8,7 @@ import streamlit as st
 
 from src.app import dados as dados_bairros
 from src.app import dados_despesas as d
+from src.app import dados_orcamento as dor
 from src.app import tema
 from src.config import ANOS_INCOMPLETOS_DESPESAS, EXCECOES_SICONFI
 from src.process.despesas_regras import UNIDADES_GESTORAS
@@ -72,7 +73,7 @@ def _pergunta(titulo: str, explicacao: str) -> None:
 
 @st.cache_data
 def _carregar():
-    return d.carregar(), dados_bairros.carregar_geojson()
+    return d.carregar() | dor.carregar(), dados_bairros.carregar_geojson()
 
 
 def _layout(fig: go.Figure, altura: int = 360, eixo_y: str = "") -> go.Figure:
@@ -743,6 +744,108 @@ def aba_receitas(dados, corrigido, meta, sem_intra):
                    f"[docs/receitas.md]({tema.REPOSITORIO}/blob/main/docs/receitas.md).")
 
 
+def _tabela_orcamento(df: pd.DataFrame, primeira: dict) -> None:
+    nomes = primeira | {"dotacao_inicial": "Dotação inicial (LOA)", "dotacao_atualizada": "Dotação atualizada",
+                        "variacao_dotacao": "Variação da dotação", "empenhado": "Empenhado",
+                        "pct_empenhado": "% empenhado", "liquidado": "Liquidado", "pct_liquidado": "% liquidado"}
+    t = df[list(nomes)].rename(columns=nomes)
+    st.dataframe(dados_bairros.tabela_br(t, reais=["Dotação inicial (LOA)", "Dotação atualizada", "Empenhado",
+                                                   "Liquidado"],
+                                         pct={"% empenhado": 0, "% liquidado": 0},
+                                         pct_sinal={"Variação da dotação": 0}),
+                 hide_index=True, width="stretch")
+
+
+def aba_orcamento(dados):
+    _pergunta(
+        "Quanto foi orçado e quanto foi executado em cada área?",
+        "O orçamento aprovado pela Câmara (LOA), como ficou depois das mudanças do ano e quanto foi de fato "
+        "empenhado e liquidado, por função de governo, como o município declara ao Tesouro Nacional (RREO).",
+    )
+    if "orcamento" not in dados:
+        st.info("O orçamento por função ainda não foi processado (python -m src.process.orcamento).")
+        return
+    fun, tot, ometa = dados["orcamento"], dados["orcamento_total"], dados["orcamento_meta"]
+    st.caption("Município inteiro (Prefeitura, fundos, autarquias e Câmara), sem as despesas intraorçamentárias. "
+               "Valores **declarados** e sem correção pela inflação: as opções do topo da página não se aplicam a "
+               "esta aba.")
+    with st.expander("O que significa cada coluna?"):
+        st.markdown(
+            "- **Dotação inicial:** o valor que a Lei Orçamentária Anual (LOA) aprovou para a área.\n"
+            "- **Dotação atualizada:** a dotação depois dos créditos adicionais (suplementares, especiais e "
+            "extraordinários) e dos remanejamentos do ano. A Prefeitura pode remanejar parte do orçamento por "
+            "decreto, dentro do limite que a própria LOA autoriza.\n"
+            "- **Empenhado:** despesa comprometida (contratos e reservas).\n"
+            "- **Liquidado:** despesa com a entrega ou o serviço já reconhecidos.\n"
+            "- **% empenhado:** empenhado sobre a dotação atualizada. Abaixo de 100% não quer dizer dinheiro "
+            "guardado: a dotação é um teto de gasto, e parte dela depende de receitas que podem não se confirmar."
+        )
+    anos = sorted(tot["ano"].unique(), reverse=True)
+    ano = st.columns([1, 4])[0].selectbox("Ano", anos, key="or_ano")
+    linha = tot[tot["ano"] == ano].iloc[0]
+    if not bool(linha["ano_completo"]):
+        st.warning(f"⏳ {ano} está em andamento: empenhado e liquidado vão até o {int(linha['bimestre'])}º bimestre.")
+    t = dor.com_percentuais(tot[tot["ano"] == ano]).iloc[0]
+    k = st.columns(4)
+    k[0].metric("Dotação inicial (LOA)", d.fmt_reais(t["dotacao_inicial"]))
+    k[1].metric("Dotação atualizada", d.fmt_reais(t["dotacao_atualizada"]),
+                delta=dados_bairros.fmt_pct(t["variacao_dotacao"], 1, sinal=True), delta_color="off",
+                help="Variação em relação à dotação inicial.")
+    k[2].metric("Empenhado", d.fmt_reais(t["empenhado"]),
+                help=f"{d.fmt_pct(t['pct_empenhado'], 1)} da dotação atualizada")
+    k[3].metric("Liquidado", d.fmt_reais(t["liquidado"]),
+                help=f"{d.fmt_pct(t['pct_liquidado'], 1)} da dotação atualizada")
+    st.caption(_md(f"Empenhado: {d.fmt_pct(t['pct_empenhado'], 1)} da dotação atualizada; liquidado: "
+                   f"{d.fmt_pct(t['pct_liquidado'], 1)}."))
+
+    st.markdown(f"#### Por função em {ano}")
+    f = dor.do_ano(fun, ano)
+    _tabela_orcamento(f, {"funcao": "Função"})
+    avisos = f[f["aviso"] != ""]
+    for _, a in avisos.iterrows():
+        st.caption(_md(f"⚠️ {a['funcao']}: {a['aviso']}; o número fica como declarado."))
+
+    st.markdown(f"#### O que mais mudou entre a LOA e a dotação atualizada em {ano}")
+    ganhos, perdas = dor.maiores_variacoes(fun, ano)
+    c1, c2 = st.columns(2)
+    for col, df_, titulo in ((c1, ganhos, "Ganharam dotação"), (c2, perdas, "Perderam dotação")):
+        with col:
+            st.markdown(f"**{titulo}**")
+            if df_.empty:
+                st.caption("Nenhuma função.")
+                continue
+            st.dataframe(dados_bairros.tabela_br(
+                df_[["funcao", "dotacao_inicial", "diferenca", "variacao_dotacao"]].rename(columns={
+                    "funcao": "Função", "dotacao_inicial": "LOA", "diferenca": "Diferença",
+                    "variacao_dotacao": "Variação"}),
+                reais=["LOA", "Diferença"], pct_sinal={"Variação": 0}), hide_index=True, width="stretch")
+    st.caption(_md("Só funções com pelo menos R$ 1 milhão na LOA. A Reserva de Contingência existe para cobrir "
+                   "despesas imprevistas e costuma ser remanejada para outras funções ao longo do ano. Mudança grande "
+                   "na dotação não é irregular: créditos adicionais são previstos em lei (Lei 4.320/1964, arts. 40 a "
+                   "46) e podem vir de receitas novas, como convênios e empréstimos."))
+
+    st.markdown("#### Ano a ano (município inteiro)")
+    aa = dor.ano_a_ano(tot)
+    parciais = aa.loc[~aa["ano_completo"].astype(bool)]
+    aa["ano"] = [f"{a}*" if not c else str(a) for a, c in zip(aa["ano"], aa["ano_completo"])]
+    _tabela_orcamento(aa, {"ano": "Ano"})
+    for _, pz in parciais.iterrows():
+        st.caption(f"\* {int(pz['ano'])}: empenhado e liquidado até o {int(pz['bimestre'])}º bimestre.")
+    with st.expander("Limitações e arquivos de origem"):
+        st.markdown(
+            "- **Só por função, não por órgão:** a dotação por secretaria está só no texto da LOA, que no SAPL da "
+            "Câmara é imagem digitalizada. O gasto por órgão está na aba \"Por órgão\".\n"
+            "- **Diferença para as outras abas:** as demais abas somam os empenhos declarados ao TCE-PB; esta usa o "
+            "relatório entregue ao Tesouro. A soma das funções confere com o total do relatório em todos os anos.\n"
+            "- **Inconsistências da fonte:** em 2016 e 2021 a Previdência Social tem liquidado maior que o "
+            "empenhado, e em 2021 a função Legislativa tem empenhado maior que a dotação atualizada. Os números "
+            "ficam como declarados.")
+        st.dataframe(pd.DataFrame([{"arquivo": k, "baixado em (UTC)": x["baixado_em"], "url": x["url"]}
+                                   for k, x in ometa["arquivos_brutos"].items()]), hide_index=True, width="stretch")
+        st.caption(f"Processado em {ometa['gerado_em']} (UTC). Regras completas em "
+                   f"[docs/orcamento.md]({tema.REPOSITORIO}/blob/main/docs/orcamento.md).")
+
+
 def _barra_limite(pct: float, alerta: float, prudencial: float, maximo: float, T: dict) -> str:
     """Barra do % de pessoal até o limite máximo, com as marcas de alerta e prudencial."""
     escala = max(maximo, pct) * 1.05
@@ -1010,7 +1113,7 @@ def main() -> None:
     df = d.filtrar(dados["cubo"], poder, sem_intra)
 
     abas = st.tabs(["Visão geral", "Por área", "Por órgão", "Fornecedores", "Licitação", "Mapa (experimental)",
-                    "De onde vem o dinheiro", "Prestação de contas", "Sobre os dados"])
+                    "De onde vem o dinheiro", "Orçado × executado", "Prestação de contas", "Sobre os dados"])
     with abas[0]:
         aba_visao_geral(df, dados, col, corrigido, meta, metrica)
     with abas[1]:
@@ -1026,6 +1129,8 @@ def main() -> None:
     with abas[6]:
         aba_receitas(dados, corrigido, meta, sem_intra)
     with abas[7]:
-        aba_contas(dados)
+        aba_orcamento(dados)
     with abas[8]:
+        aba_contas(dados)
+    with abas[9]:
         aba_sobre(dados, meta)

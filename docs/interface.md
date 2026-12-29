@@ -45,7 +45,12 @@ logo abaixo, em vez de uma página longa:
   maiores e o resto somado), e um seletor logo abaixo para ver as subfunções da área ou as unidades do
   órgão. Esses gráficos eram mapas de retângulos (treemap), em que dois ou três retângulos ocupavam
   quase tudo e os demais ficavam ilegíveis. Em *Licitação*, a legenda fica acima do gráfico, em HTML,
-  quebrando linha no celular (a do Plotly cobria os anos ou as barras).
+  quebrando linha no celular (a do Plotly cobria os anos ou as barras). *Orçado × executado* é só de tabelas
+  (por função, o que mais mudou entre a LOA e a dotação atualizada, ano a ano), com os valores do RREO.
+- **Prefeitura:** abas *Prefeito e vice*, *Servidores*, *Licitações*, *Obras*, *Leis*, *Previdência*, *Eleição
+  de 2024*, *Campanha*, *Bens declarados* e *Sobre os dados*. *Obras* tem filtros (situação, órgão, bairro e
+  busca), cartões, tabelas e o detalhe de uma obra (medições e empenhos por credor, com link para o GeoPB);
+  *Previdência*, cartões (CRP, segurados, resultados atuarial e financeiro) e tabelas.
 - **Câmara Municipal:** seções em dois níveis no topo: seis grupos (*Vereadores*, *Produção
   legislativa*, *Plenário e comissões*, *Bairros e emendas*, *Gestão e contas*, *Sobre os dados*) e, dentro
   de cada grupo, as seções. A seção aberta vai para a URL (`?secao=Presença`), para o link poder ser

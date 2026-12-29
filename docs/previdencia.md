@@ -6,6 +6,13 @@ Situação do regime próprio de previdência dos servidores municipais (Institu
 como publicada pelo Ministério da Previdência Social. A investigação das fontes está na
 [issue #59](https://github.com/davialves1820/RaioX-Joao-Pessoa/issues/59).
 
+## No painel
+
+Aba **"Previdência"** da página Prefeitura: cartões com a situação do CRP no mês mais recente, os segurados, o
+resultado atuarial e o resultado financeiro; tabelas de quem está no regime (quantidade, remuneração ou benefício
+médio e idade média), das contribuições por ano, da avaliação atuarial, de onde estão os recursos e da situação do
+CRP mês a mês, com o PDF de origem de cada mês.
+
 ## Fontes
 
 | Fonte | O que traz | Frequência |
