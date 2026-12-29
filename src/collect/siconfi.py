@@ -11,6 +11,8 @@
   - RGF completo do Executivo, por quadrimestre (Anexo 01, pessoal; Anexo 06, resumo com dívida e RCL);
   - RREO Anexos 06 (resultado primário) e 14 (resumo: saúde, educação, FUNDEB, restos a pagar), do
     6º bimestre de cada ano e do último bimestre publicado do ano corrente.
+- RREO Anexo 02 (despesa por função e subfunção, com a dotação inicial e a atualizada): orçado × executado
+  (issue #59), nos mesmos anos e bimestres.
   Os municípios retificam relatórios até anos depois; o ano corrente e o anterior são sempre rebaixados.
 
 Uso: python -m src.collect.siconfi [--force]
@@ -32,9 +34,9 @@ API_RGF = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf"
 FONTE_RGF = "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo"
 API_RREO = "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo"
 FONTE_RGF_EXECUTIVO = "Tesouro Nacional - SICONFI - RGF do Poder Executivo"
-FONTE_RREO = "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)"
+FONTE_RREO = "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)"
 ANO_INICIAL_CONTAS = 2015
-ANEXOS_RREO = {"06": "RREO-Anexo%2006", "14": "RREO-Anexo%2014"}
+ANEXOS_RREO = {"02": "RREO-Anexo%2002", "06": "RREO-Anexo%2006", "14": "RREO-Anexo%2014"}
 # Último mês de cada quadrimestre
 FIM_QUADRIMESTRE = {1: 4, 2: 8, 3: 12}
 

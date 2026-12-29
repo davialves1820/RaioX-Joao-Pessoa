@@ -92,6 +92,10 @@ commit dos arquivos processados (o manifesto, `data/raw/manifest.json`, vai junt
 | IPCA e estimativas de população (IBGE/SIDRA) | IPCA mensal; população anual | **automática**, dia 15 de cada mês | `python -m src.collect.ibge_sidra --atualizar` e `python -m src.process.despesas` |
 | RGF do Legislativo e contas anuais (SICONFI) | RGF quadrimestral; DCA anual | **automática**, dia 15 de cada mês (baixa o que ainda não foi baixado) | `python -m src.collect.siconfi` |
 | Licitações do Executivo (TCE-PB) | contínua | **automática**, dia 15 de cada mês | `python -m src.collect.tce_pb --atualizar` e `python -m src.process.licitacoes` |
+| Obras (GeoPB do TCE-PB) | contínua (os órgãos lançam medições e atualizam a situação) | **automática**, dia 15 de cada mês | `python -m src.collect.geopb` e `python -m src.process.obras` (depois de `src.collect.tce_pb`) |
+| Orçamento por função (RREO Anexo 02, SICONFI) | bimestral | **automática**, dia 15 de cada mês | `python -m src.collect.siconfi` e `python -m src.process.orcamento` |
+| Previdência: situação do CRP (Ministério da Previdência) | mensal | **automática**, dia 15 de cada mês (baixa os PDFs novos da página) | `python -m src.collect.previdencia` e `python -m src.process.previdencia` |
+| Previdência: Suplemento do Servidor Público | anual | **manual, uma vez por ano**, quando sair a nova edição (o nome do zip na página muda; a coleta grava `suplemento-<ano>.zip` e não rebaixa um ano que já tem). Conferir se as planilhas mantêm o layout | `python -m src.collect.previdencia` e `python -m src.process.previdencia` |
 | Empresas e sócios dos fornecedores (CNPJ, Receita Federal) | mensal | **manual, a cada trimestre**. A base tem cerca de 7,5 GB e leva umas 2h30 para baixar; o recorte guarda só os fornecedores das licitações | `python -m src.collect.receita_cnpj` e depois `python -m src.process.licitacoes` ([detalhes](licitacoes.md#recorte-do-cnpj-receita-federal)) |
 | Unidades de saúde e equipes (CNES) | mensal | **manual, todo mês** (pelo menos a cada trimestre). A base nacional de cada competência fica disponível no DATASUS por tempo limitado. Não é automática porque o processamento dos serviços depende da exportação manual do Filipeia | `python -m src.collect.cnes --atualizar` e `python -m src.collect.cnes_base --force`, depois `python -m src.process.servicos` |
 | Escolas e matrículas (INEP) | anual | **manual, uma vez por ano**, quando sair a nova edição dos microdados do Censo Escolar (o link muda a cada edição) | `python -m src.collect.inep_catalogo --force`; para os microdados de outro ano, mude `ANO` em `src/collect/inep_microdados.py` (o processamento usa esse ano), rode `python -m src.collect.inep_microdados` e `python -m src.process.servicos` |
@@ -220,6 +224,12 @@ brutos só rodam quando `data/raw/` está presente; os demais usam só `data/pro
     com contexto, todo requerimento presente na saída e pelo menos 80% com um bairro;
   - emendas: extração do formulário (PDF e Word), citações de emenda no histórico (sem pegar emenda
     federal, processo ou termo), conferência da ligação, totais consistentes e nenhum CPF exposto.
+- **Obras, orçamento e previdência:**
+  - obras: bairro só com localização precisa (nunca estimado) e sempre um bairro da malha; somas por obra iguais
+    às tabelas de empenhos e medições; cada empenho ligado a uma obra só; credor pessoa física ou MEI sem nome;
+  - orçamento: soma das funções igual ao total do RREO em todo ano; inconsistências da fonte listadas uma a uma;
+  - previdência: segurados somam o total, resultado atuarial igual a ativos menos provisões, um CRP por mês com
+    situação reconhecida e a série de benefícios fora.
 
 ## Atualizar as bibliotecas
 

@@ -1,0 +1,159 @@
+{
+  "fonte": "Tesouro Nacional, SICONFI, RREO Anexo 02 (despesa por função e subfunção), município de João Pessoa",
+  "anos": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "regras": {
+    "escopo": "município inteiro (Prefeitura, fundos, autarquias e Câmara), exceto despesas intraorçamentárias",
+    "valores": "R$ correntes, como declarados ao Tesouro; sem correção pela inflação",
+    "ano_corrente": "o ano corrente usa o último bimestre publicado (empenhado e liquidado até ele)",
+    "por_orgao": "não há dotação por órgão em formato aberto (a LOA no SAPL está digitalizada como imagem)"
+  },
+  "conferencia_total": [
+    {
+      "ano": 2015,
+      "maior_diferenca": 0.0
+    },
+    {
+      "ano": 2016,
+      "maior_diferenca": 0.0
+    },
+    {
+      "ano": 2017,
+      "maior_diferenca": 0.0
+    },
+    {
+      "ano": 2018,
+      "maior_diferenca": 0.0
+    },
+    {
+      "ano": 2019,
+      "maior_diferenca": 0.0
+    },
+    {
+      "ano": 2020,
+      "maior_diferenca": 0.0
+    },
+    {
+      "ano": 2021,
+      "maior_diferenca": 0.0
+    },
+    {
+      "ano": 2022,
+      "maior_diferenca": 0.0
+    },
+    {
+      "ano": 2023,
+      "maior_diferenca": 0.0
+    },
+    {
+      "ano": 2024,
+      "maior_diferenca": 0.0
+    },
+    {
+      "ano": 2025,
+      "maior_diferenca": 0.0
+    },
+    {
+      "ano": 2026,
+      "maior_diferenca": 0.0
+    }
+  ],
+  "arquivos_brutos": {
+    "siconfi/rreo-anexo-02-2015-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2015&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+      "baixado_em": "2026-12-28T20:27:05Z",
+      "bytes": 371652,
+      "sha256": "2375030260999e638079ff6889fcd38d7153242a351f389b817fa8b3f05f16f9"
+    },
+    "siconfi/rreo-anexo-02-2016-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2016&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+      "baixado_em": "2026-12-28T20:27:06Z",
+      "bytes": 362185,
+      "sha256": "a1a5fc9b4816d85fbe2c8772567dcfa159406b1da2338ec48464b75cf4517456"
+    },
+    "siconfi/rreo-anexo-02-2017-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2017&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+      "baixado_em": "2026-12-28T20:27:08Z",
+      "bytes": 416720,
+      "sha256": "3190c97c5bd1d8cec68a00e572071cc94792ceabc06a474f7b3d94a0f2d0284d"
+    },
+    "siconfi/rreo-anexo-02-2018-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2018&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+      "baixado_em": "2026-12-28T20:27:09Z",
+      "bytes": 397995,
+      "sha256": "5cbaecfce96f506e739fb4c4c838ddd16be872fcbb255617e6afb6ed22d62bd3"
+    },
+    "siconfi/rreo-anexo-02-2019-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2019&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+      "baixado_em": "2026-12-28T20:27:11Z",
+      "bytes": 407929,
+      "sha256": "a3ec928fee1babb015993c9df9c131c8663802663ae9cd75589188d1723ae364"
+    },
+    "siconfi/rreo-anexo-02-2020-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2020&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+      "baixado_em": "2026-12-28T20:27:12Z",
+      "bytes": 420969,
+      "sha256": "3a740c716ff161f10f98396b61b62116feb5d4e7d6927d78c89d4355e25d295e"
+    },
+    "siconfi/rreo-anexo-02-2021-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2021&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+      "baixado_em": "2026-12-28T20:27:13Z",
+      "bytes": 453781,
+      "sha256": "ff6babf438918236d2904b99ea8a12c6b775accaf7099814c47ba23df4ba9abf"
+    },
+    "siconfi/rreo-anexo-02-2022-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2022&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+      "baixado_em": "2026-12-28T20:27:14Z",
+      "bytes": 497185,
+      "sha256": "ab33853eb37c3a3fcf1cfb0258d1333ce1c804258215a6535e27ffca7a421d88"
+    },
+    "siconfi/rreo-anexo-02-2023-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2023&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+      "baixado_em": "2026-12-28T20:27:16Z",
+      "bytes": 512537,
+      "sha256": "7ced79f285a61b6411f5f28d582febd646b83dbbab71930bd6e57cedc03a9b5b"
+    },
+    "siconfi/rreo-anexo-02-2024-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2024&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+      "baixado_em": "2026-12-28T20:27:17Z",
+      "bytes": 508089,
+      "sha256": "bc330e76dfe102d77d4f74434b3a1b0904d3e84e3ef91a48872c3f5819d0dbde"
+    },
+    "siconfi/rreo-anexo-02-2025-b6.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2025&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+      "baixado_em": "2026-12-28T20:27:22Z",
+      "bytes": 499093,
+      "sha256": "ae23ee407cbc5da66c79337d9e292a667ce21280907bc8074931a2fde7876e7c"
+    },
+    "siconfi/rreo-anexo-02-2026-b5.json": {
+      "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2026&nr_periodo=5&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+      "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+      "baixado_em": "2026-12-28T20:27:27Z",
+      "bytes": 453693,
+      "sha256": "c41fecf1c825bb6ad2642d64cc0760a91f926498df46334521d801dd67b4113d"
+    }
+  }
+}

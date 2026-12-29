@@ -6299,6 +6299,517 @@
     "bytes": 536637,
     "sha256": "6eec6384d08a501ade7f2751f153acdef2c9625d18b653c5e3f9f0af1ba59359"
   },
+  "geopb/condicoes-jp.json": {
+    "url": "https://geopb.tce.pb.gov.br/api/v1/obras/{id}/condicoes",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:37:36Z",
+    "bytes": 503357,
+    "sha256": "44ca6cf7cc63042a9e579535a1d3ce8540bf83b53cad729a6ac82e40d1aff42b"
+  },
+  "geopb/kml/104.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08702023/condicoes/104/a6c028e1b7884c24bec535343cfb9386.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:36Z",
+    "bytes": 1507,
+    "sha256": "67c487e5ab9bb744baa725bf0c169f85b38f944bb94eeb6b5d3110095eb353b7"
+  },
+  "geopb/kml/106.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08692023/condicoes/106/aa59d958997046269303f5ec602f15a5.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:34Z",
+    "bytes": 1504,
+    "sha256": "d41956fa0f180bfca5b0b9b68b52325dff2065d5824caaa8a65a4b3a9f6b6e49"
+  },
+  "geopb/kml/117.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08672023/condicoes/117/bbbe703739ac4db1a070c505756a4e4b.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:35Z",
+    "bytes": 1520,
+    "sha256": "e537e8cd20494cf0f05efaf9af421ab8802df7be6e666a6afa5f333baf0aa252"
+  },
+  "geopb/kml/1210.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06662022/condicoes/1210/da6fc6e5db544625aa8b2c6a55aa7799.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:18Z",
+    "bytes": 1495,
+    "sha256": "ba921456ce328f1c1b68d26d06df5eb5f8e1e70afad4c971628756d653cdcc08"
+  },
+  "geopb/kml/130.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08662023/condicoes/130/e7ec9e065f5549a8a61710e0c66591e1.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:36Z",
+    "bytes": 1503,
+    "sha256": "533a69f381676ff8320cf8af74e170f05a9eaa9c1208df4d499525dcf4c37d6b"
+  },
+  "geopb/kml/131.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08652023/condicoes/131/b3f4a5c61ed04af2a8b11b702bdcbe94.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:37Z",
+    "bytes": 1498,
+    "sha256": "5f7655ac247435b8efca2785dada0c3c0127faac8ab979a4c233b204526ab6bf"
+  },
+  "geopb/kml/132.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08642023/condicoes/132/9b7788985ad9454b94bce0a35fc24fb2.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:37Z",
+    "bytes": 1503,
+    "sha256": "cced52937c600f1c1674d6e367d93823cc674859db5b559ec8f62beb4ce5912b"
+  },
+  "geopb/kml/1328.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06592022/condicoes/1328/310b290d472e436fb3550da17da062f5.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:19Z",
+    "bytes": 1497,
+    "sha256": "d1041c55fd0de9d691271f7ce450a1547c75d4f55c5ba637161dff430f158b0f"
+  },
+  "geopb/kml/1370.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06552021/condicoes/1370/b6eeab225d004c088545b14cb13b0dae.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:20Z",
+    "bytes": 1479,
+    "sha256": "d7811d23e3f4ad91f1c9d4c64ff51073d64e592716f3e0245dcbaafec797f3fa"
+  },
+  "geopb/kml/1384.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06432021/condicoes/1384/6a77a36bc2244d2eb276b8a83dc7b1ba.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:21Z",
+    "bytes": 1494,
+    "sha256": "21702fefbd0aaeb942387b074f302abab11d4c0ef1e28cd153a44691f9d8602d"
+  },
+  "geopb/kml/1388.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06442021/condicoes/1388/7706de5c37a34d4e851168dc920dae52.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:22Z",
+    "bytes": 1492,
+    "sha256": "11515184b63251859c9042f6f2ad92cc856dfec4ef15cb65d11c19c2fc93ea2f"
+  },
+  "geopb/kml/1392.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06492021/condicoes/1392/0529d11993db487c9e8b89583b76975d.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:22Z",
+    "bytes": 1512,
+    "sha256": "424842868990eb52f05871ef49f6e20fcc5e4a30a45e8f1a123adebd38342209"
+  },
+  "geopb/kml/1393.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06402021/condicoes/1393/9529c22f65af45b8bcca3adc54658b34.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:20Z",
+    "bytes": 1490,
+    "sha256": "dcadf6e3bfebc65cc42488f63c04feaaba8bb08a02cc419db335a94d31623110"
+  },
+  "geopb/kml/1411.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06462021/condicoes/1411/b20b70ec0d914416b312cb4bdd91823a.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:24Z",
+    "bytes": 1487,
+    "sha256": "94f5fdc6d516c6ca54f19c4786be17ed9e0a6d60ce6827f073f7e48590043554"
+  },
+  "geopb/kml/1427.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06322021/condicoes/1427/df03e1204c234165ab6eb4419af581ff.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:29Z",
+    "bytes": 1487,
+    "sha256": "29382b2c69ded78b86e946f4e1fb46bc494db093b4069796852b408acff33942"
+  },
+  "geopb/kml/1431.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06302021/condicoes/1431/160da2b5599e4a1a8bbaf65329b17c27.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:30Z",
+    "bytes": 29274,
+    "sha256": "033df87b75e6f694f3d00024d10ae257ee9fce9e2d9a046f59d04d883f08f61c"
+  },
+  "geopb/kml/1434.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06272021/condicoes/1434/939d77ffb86d41b5810371bc4678e403.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:29Z",
+    "bytes": 1486,
+    "sha256": "de9b7a1fec62642549848abec43ef8b5b79a76e056d9b293167300c9c9f34601"
+  },
+  "geopb/kml/1435.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06392021/condicoes/1435/d2d519d7ae584aa9b1172aa6029530cf.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:25Z",
+    "bytes": 1506,
+    "sha256": "52bd34231a3f216b29d59cc3e561d76d7160a04e3b952ba8791eaee0f2af6b98"
+  },
+  "geopb/kml/1436.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06352021/condicoes/1436/42aca9f2926949efad0c35f7796facbc.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:28Z",
+    "bytes": 1504,
+    "sha256": "08ec261f1a563b7189f87595dad9e025000434ae565dc425452cafcc1a602e56"
+  },
+  "geopb/kml/1437.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06362021/condicoes/1437/cf1e299649d748348c44b46bc330fd45.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:26Z",
+    "bytes": 1522,
+    "sha256": "7e4cb3d7ca9fd290a85fc43051950cf30c8075d259cf1574a28b867d1cd836db"
+  },
+  "geopb/kml/1438.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06362021/condicoes/1438/a098802b809140db85ccbff8be293b76.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:27Z",
+    "bytes": 1522,
+    "sha256": "7e4cb3d7ca9fd290a85fc43051950cf30c8075d259cf1574a28b867d1cd836db"
+  },
+  "geopb/kml/1439.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06382021/condicoes/1439/18d5042ee8a14e228b5e6ccf57ea2bb7.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:24Z",
+    "bytes": 1487,
+    "sha256": "042c685cf79e6bdcdbc20d39ba507ade73ddd47efa97626ede67ca81f0312335"
+  },
+  "geopb/kml/144.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08612023/condicoes/144/dda9f56e076043ccb2cf0f3761701c81.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:39Z",
+    "bytes": 1497,
+    "sha256": "93e86bf744b0b19794b9408e34d2d741cd9710e8067abb94d8af3486cea53554"
+  },
+  "geopb/kml/1443.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06282021/condicoes/1443/e4059ec2c1f44d2ea8cd12d1e451d235.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:23Z",
+    "bytes": 1502,
+    "sha256": "79ca21354199b1debe9b6ddfd780c76662d02986099dd2442e59d1b64cce73a0"
+  },
+  "geopb/kml/1445.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06412021/condicoes/1445/9b4c9c6d24d64a65ada11e8daadf5f71.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:26Z",
+    "bytes": 1487,
+    "sha256": "8f1b34d90e1e63bdaa2a9600a2928e479fb1b05b57e190d3ae33befb43d65530"
+  },
+  "geopb/kml/1446.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06452021/condicoes/1446/15d228bb1f204722820dea4a0cef55dc.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:23Z",
+    "bytes": 1494,
+    "sha256": "870426791932691c454b9932b5400d6b9b33f1f6567a0134ed796ca7f773f129"
+  },
+  "geopb/kml/145.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08602023/condicoes/145/5ab225ec427d435fbf7b99efeee39b71.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:39Z",
+    "bytes": 1490,
+    "sha256": "a303aa7026c263ee4ccb04ca10efa9528de8e3a9520613980248658020cfb435"
+  },
+  "geopb/kml/146.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08622023/condicoes/146/b35ae6d2762b4b0f993858f2042ad325.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:38Z",
+    "bytes": 1497,
+    "sha256": "d9f30b60381517971cb2a8db3477d347abbe4625d53772b7e038e5c2019aab1c"
+  },
+  "geopb/kml/1471.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06342021/condicoes/1471/9d7dab236e1b4f70925cb1ec1ebe8937.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:31Z",
+    "bytes": 1485,
+    "sha256": "917de105d414e5c805ed38df12f87ea3aa744042ff85145566d02478aca15606"
+  },
+  "geopb/kml/1474.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06292021/condicoes/1474/87a30602ddf943bb833566c141eaeee5.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:31Z",
+    "bytes": 1486,
+    "sha256": "ecff85123aa39352cf5b143646918602bf78cfa9cc7598067248de541b065ced"
+  },
+  "geopb/kml/177.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08532023/condicoes/177/74e090fb8b3546ce94e2e7a67a9a8ce5.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:40Z",
+    "bytes": 1498,
+    "sha256": "3546925bceb4825f9f4807cadebf7f27deb54aab5be2309bf23ab2be3d579c2a"
+  },
+  "geopb/kml/180.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08512023/condicoes/180/f1f2ca1192724f5897210e758d406626.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:40Z",
+    "bytes": 1482,
+    "sha256": "ea7b74f2aaa248bc2b4958a40146605537c6ec2a178881c6c1cce13e22c48109"
+  },
+  "geopb/kml/181.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08522023/condicoes/181/455c0969fb774ec49b9c5b218aa07cca.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:41Z",
+    "bytes": 1497,
+    "sha256": "699cef9c63aa7f4a53f8dcd70638f153662f26aee57e04178de07a91b63258e7"
+  },
+  "geopb/kml/187.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08502023/condicoes/187/79136c429b5d475ea2d18f790f087ca8.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:41Z",
+    "bytes": 1492,
+    "sha256": "942e1de8bf9a9eb44e30fa456f2caa54a73ada27cad880713eb56c4c0610f542"
+  },
+  "geopb/kml/192.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08492023/condicoes/192/8e26574a0153441da02b1e82abe2843e.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:42Z",
+    "bytes": 1517,
+    "sha256": "48956d9f14d51d702e04327c81bfb071d56354e2ce337054848388ee1177ef2d"
+  },
+  "geopb/kml/200.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08482023/condicoes/200/5ce1b2158fd24c5db44fb650517daab1.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:43Z",
+    "bytes": 1507,
+    "sha256": "2e2b784b455731e500397e64328fb4195af8f4218bd727344ab921aff8089b89"
+  },
+  "geopb/kml/221.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08422023/condicoes/221/aa97c1962de044b7a0eeb54d52e94b5a.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:43Z",
+    "bytes": 1486,
+    "sha256": "6cfd81db73c8dcf0193492928f5462993386faca8f394f1b3ec7efeb401a76de"
+  },
+  "geopb/kml/233.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08412023/condicoes/233/06839f9ea21f420db30d13cab35de057.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:44Z",
+    "bytes": 1518,
+    "sha256": "318d937d3d23211b617321900f11c3a507cdc01f8d31b69990f30a1808e452f8"
+  },
+  "geopb/kml/2368.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/09132024/condicoes/2368/e97298b2abff473fbec8ce2d09585564.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:33Z",
+    "bytes": 1543,
+    "sha256": "20bfbefdc44bee53608bcba4b141673d59b2448eb402fa9aa6c1cc783cee1993"
+  },
+  "geopb/kml/244.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08402023/condicoes/244/3d126b00477c4295bc1a9d93d3b333b9.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:45Z",
+    "bytes": 1520,
+    "sha256": "8cd0c89f84e32b8131de27d5a3c31a2d7921549083cf7b432f59086d18041eca"
+  },
+  "geopb/kml/296.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08382023/condicoes/296/cdb8a97ab5d94b5599a9c2140b5e09b9.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:46Z",
+    "bytes": 1529,
+    "sha256": "f2adb6c21db63fd5acdc00240382ccaf832c6d3db50d1d8dc8d5b21b27243c67"
+  },
+  "geopb/kml/297.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08372023/condicoes/297/72f2de1276e041bb9b8a61aa6c5b55e7.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:45Z",
+    "bytes": 971,
+    "sha256": "95afd8d105249b429c223086cbf00658e8fec2acf7acdcced53f0222af4ba3e4"
+  },
+  "geopb/kml/300.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08352023/condicoes/300/645830065fba4b3f83cd8baf9f5f195e.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:46Z",
+    "bytes": 1508,
+    "sha256": "5a6b613b3618f0606b0b4ac51eec62ef08e5716f807e7ed5cea4e5b35b56f452"
+  },
+  "geopb/kml/312.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08342023/condicoes/312/072a5d1097414afaa9e977edc9232223.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:47Z",
+    "bytes": 3255,
+    "sha256": "9a114acdcc9d96d1e1298cee02bd2e0819dcbf6b831eb7e23cd42481910feecd"
+  },
+  "geopb/kml/318.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08312023/condicoes/318/11639776b60f4a63853f894ce3e99db6.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:47Z",
+    "bytes": 1508,
+    "sha256": "020b30d7bb85de974c51e75cc67ae35374f2cd40232bb427a41f0ca4be502a05"
+  },
+  "geopb/kml/32.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08862023/condicoes/32/5574d5d63af7458ca616e77965a8d382.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:09Z",
+    "bytes": 1524,
+    "sha256": "3c8e8f4abe49c581120ef156c33064dc878d04899a177d0776ea74690cad4327"
+  },
+  "geopb/kml/33.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08852023/condicoes/33/a5d40ba7e065494182b001e6fb7cadc5.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:08Z",
+    "bytes": 1499,
+    "sha256": "53a5ee5e106ca5410bcae2338130e1b955edf5e6da3f3bb5fb63810e9cf3ee2f"
+  },
+  "geopb/kml/339.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08292023/condicoes/339/c175d9cf1c89465ca5f77ed856973fce.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:02Z",
+    "bytes": 1512,
+    "sha256": "8c040773a0572ed314081e5571e5156fd55f9ba9908822e57a8e4228bf0dcd03"
+  },
+  "geopb/kml/344.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08222023/condicoes/344/dcda8e069c154dd180e88ad4a74715ff.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:02Z",
+    "bytes": 1501,
+    "sha256": "52bc86947a7d29d194d98b9e9e0eb4f70f2c1bf29540138cb0a59be93b82fee2"
+  },
+  "geopb/kml/35.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08842023/condicoes/35/032ccc32ffb846d18e3a1175112bbaf1.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:11Z",
+    "bytes": 1502,
+    "sha256": "537a10e028028f4d97ef38ee8d787f4a2615f9525f999f856f084ac5024f92b6"
+  },
+  "geopb/kml/357.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08272023/condicoes/357/ec26421d65fa4b29bdb902f197dd8d1d.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:03Z",
+    "bytes": 1514,
+    "sha256": "ffcc7fb9e1c8a7a1dccfd5c9d86b6328664c4ca81f09b6fc0bbe9969c5635095"
+  },
+  "geopb/kml/363.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08252023/condicoes/363/54d3a3c04c8243b28a18bff71561ee26.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:04Z",
+    "bytes": 1501,
+    "sha256": "290f4dd61e891a55738e87a5d7f3db1e3fd7a1239535d0f6135385cf96d688bd"
+  },
+  "geopb/kml/368.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08242023/condicoes/368/278e36fa51c84a9fb2b56415982f826b.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:04Z",
+    "bytes": 1489,
+    "sha256": "92dbafe62aa800ef7b5c3078414efb3b3ea033c53f1fa7591be00d3c03f04e96"
+  },
+  "geopb/kml/377.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08232023/condicoes/377/0a2989929088481f964621ab7f86caa0.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:05Z",
+    "bytes": 1529,
+    "sha256": "5758684669e0177265266e476688ea721ff766fb606739339aaa2b3b9a4d1b26"
+  },
+  "geopb/kml/383.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08212023/condicoes/383/5373f4731d434ab8ad0abf35666ba576.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:06Z",
+    "bytes": 1501,
+    "sha256": "52088d3bf21bfaff7ca06f026becf709ad4abf1d8f027d022f86703935b90d08"
+  },
+  "geopb/kml/40.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08832023/condicoes/40/259624e8ecc24500a72139e0b7046313.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:13Z",
+    "bytes": 1513,
+    "sha256": "7f6a145c6d7f6bcdb35e81da102f02ed28cf04ec8d344e15da5c0ef0b590e412"
+  },
+  "geopb/kml/419.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08172023/condicoes/419/1375b25dd2114858b26ee1b4ec849a89.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:08Z",
+    "bytes": 1501,
+    "sha256": "6cfb84126080c319002b7a104ec57d48ceeb0315ddc8d783b554b1d2067e37bf"
+  },
+  "geopb/kml/49.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08822023/condicoes/49/936a3b83a4554245b2846725f46b9ff2.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:15Z",
+    "bytes": 1508,
+    "sha256": "cf8bf250ef9f0e8319dbc97516583e8cafb3005cf6577e83c812096bb9664de9"
+  },
+  "geopb/kml/51.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08792023/condicoes/51/06a608774be84518bf55ea6a9fa1be84.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:16Z",
+    "bytes": 1512,
+    "sha256": "67cffdebd3b2a36ce10a2ba2778da47474aca7d2311b39b02215915ca9fb4d5a"
+  },
+  "geopb/kml/548.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08052022/condicoes/548/da5f4c1ec17e4e07b9178f81b7ced461.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:09Z",
+    "bytes": 1498,
+    "sha256": "18aaed5a4e9096fedf3b1e20d25e861fc23367ed7216004891b77c121fa85380"
+  },
+  "geopb/kml/56.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08802023/condicoes/56/16ad5133e84d48ddaa90ba99ff8f8b7a.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:16Z",
+    "bytes": 1513,
+    "sha256": "2471ff5cb3144f4e03355a47f6c7e0d61f4812f6481e8b4704623477125470c7"
+  },
+  "geopb/kml/57.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08782023/condicoes/57/d90231d6a7284ee393e14059964bdd6e.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:17Z",
+    "bytes": 1498,
+    "sha256": "e5fa9190eafae63f7a1fd4a7ced45372de182c9d5781014eef7d0bc29c28002e"
+  },
+  "geopb/kml/63.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08762023/condicoes/63/c821be00cc0a42d9a4851af43e59e6ea.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:18Z",
+    "bytes": 1528,
+    "sha256": "ff9d133c35b77d055b1ea360cc73ab938068bcc48bcbc3af195cb684970b645d"
+  },
+  "geopb/kml/657.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/07042022/condicoes/657/7876ea15bdd645539e7847e64bcf5986.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:12Z",
+    "bytes": 1490,
+    "sha256": "38cd0d0e2bb20cd713aae7286f7cf581b83f18fb9a5cd1a142f3d18eb0d90851"
+  },
+  "geopb/kml/690.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06992022/condicoes/690/327da0517c884b16979fda20ae92f416.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:12Z",
+    "bytes": 1498,
+    "sha256": "db4981c42f9bb966f5c47324f7ab4c99748ecdd48491482d261c2ab0aa9ac46f"
+  },
+  "geopb/kml/73.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08742023/condicoes/73/69e650f10692454999f7bf2b0755528d.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:28Z",
+    "bytes": 1835,
+    "sha256": "fc751d0cc463853df2c21995b74bd52aa345907a70973fea9cbb194d83cedb98"
+  },
+  "geopb/kml/798.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/06902022/condicoes/798/bf524160d21b41af8ef003ce5f4ba249.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:14Z",
+    "bytes": 1497,
+    "sha256": "1157189113cd267977d545d430297dc75470e1b77ab61ae4e5699a78c27637ab"
+  },
+  "geopb/kml/82.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08722023/condicoes/82/f486a46de8dc4f10ae4257f7b2068cce.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:32Z",
+    "bytes": 1517,
+    "sha256": "53d37b35ffc155db65c547f8900a54a535ea17a42c7b978a76dd9e738f56489e"
+  },
+  "geopb/kml/86.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08712023/condicoes/86/fa13427c699c40d19c44e838dc0c5788.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:33Z",
+    "bytes": 1490,
+    "sha256": "664fbc51140cfced9485c7012f8d95f754698e06876ebdc1c4dffea51a2aef51"
+  },
+  "geopb/kml/96.kml": {
+    "url": "https://download.tce.pb.gov.br/geopb/826/obras/08682023/condicoes/96/fb3104ad424b482cbcc3820e4898fcf7.kml",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:40:35Z",
+    "bytes": 1490,
+    "sha256": "8f94594dbc81d840cd43f80173be9d793dd7ba0194a8440d72da1f8a6d492f24"
+  },
+  "geopb/medicoes-jp.json": {
+    "url": "https://geopb.tce.pb.gov.br/api/v1/obras/{id}/medicoes",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:37:36Z",
+    "bytes": 8644626,
+    "sha256": "2dac25df907c1813678f93b0bf820d7cd05439daa12c62a9a26f04dc9c0cfc65"
+  },
+  "geopb/obras-jp.json": {
+    "url": "https://geopb.tce.pb.gov.br/api/v1/obras/listaCompleta/ (filtrado: municipioId 96, órgãos municipais)",
+    "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+    "baixado_em": "2026-12-28T20:28:30Z",
+    "bytes": 10749035,
+    "sha256": "05259a44c03c21118a445f5449117e86ead95ae40d67b661b19b5265dd04e3b9"
+  },
   "ibge_censo2010/PB_20260615.zip": {
     "url": "https://ftp.ibge.gov.br/Censos/Censo_Demografico_2010/Resultados_do_Universo/Agregados_por_Setores_Censitarios/PB_20260615.zip",
     "fonte": "IBGE - Censo Demográfico 2010 - Resultados do Universo - Agregados por Setores Censitários",
@@ -6438,6 +6949,293 @@
     "baixado_em": "2026-10-24T11:44:27Z",
     "bytes": 12085134,
     "sha256": "27c5c772e0a160e5bca23614ffda51f85485f01781b3fb2e540b629529c54646"
+  },
+  "previdencia/crp/1-situacao-do-crp-dos-estados-e-capitais_janeiro_2026.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/1-situacao-do-crp-dos-estados-e-capitais_janeiro_2026.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:00Z",
+    "bytes": 116569,
+    "sha256": "689d1e165867b0688773e3fbc447d102f0982f8239c06e08f6767f068213cd34"
+  },
+  "previdencia/crp/12-situacao-do-crp-dos-estados-e-capitais_dezembro_2025.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/12-situacao-do-crp-dos-estados-e-capitais_dezembro_2025.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:00Z",
+    "bytes": 116458,
+    "sha256": "eb8b5a9e2e0e34d8f6e8c1f6bcd94d621fc35f3d87d1d4ab1a88db20d1ec7c38"
+  },
+  "previdencia/crp/1SituaodoCRPdosEstadoseCapitaisMai2023.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/2024/1SituaodoCRPdosEstadoseCapitaisMai2023.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:52Z",
+    "bytes": 123391,
+    "sha256": "f6bf77458cc2d70dbb832dc69ebd48ba7626044d573c61c3994758e664f5c67b"
+  },
+  "previdencia/crp/6SituaodoCRPdosEstadoseCapitaisJun2025.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/6SituaodoCRPdosEstadoseCapitaisJun2025.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:06Z",
+    "bytes": 116006,
+    "sha256": "a37202c35fd7c49d24a33f3f6a64f6bee90086d39d45752c9cf3fdff6c8447bb"
+  },
+  "previdencia/crp/6SituaodoCRPdosEstadoseCapitaisJun_2026.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/6SituaodoCRPdosEstadoseCapitaisJun_2026.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:29:54Z",
+    "bytes": 205403,
+    "sha256": "70a902401e6befef1dbf5311b74ec96f34ebf51b50206dd4b45c2646959172bf"
+  },
+  "previdencia/crp/6SituaodoCRPdosEstadoseCapitaisabr2024.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/estatisticas-e-informacoes-dos-rpps-1/arquivos/2024/6SituaodoCRPdosEstadoseCapitaisabr2024.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:17Z",
+    "bytes": 40530,
+    "sha256": "98fc49d03388c2b45fdcacf35bbbca62d204dcb3682e965e2f482d51e40a7fd6"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitais.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitais.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:10Z",
+    "bytes": 497483,
+    "sha256": "b3c08e2b32dea627a242e8bcb72f8b9d0cce74a021a2fe4bcae65dfc2bdcf11d"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisABRIL.2025.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisABRIL.2025.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:08Z",
+    "bytes": 41270,
+    "sha256": "402de1ed5d2f6e9037b972b6de3da66c7da32ea35ea77f0c60147b4b4c3e9212"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisAGOSTO.20241.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/certificado-de-regularidade-previdenciaria-crp/SituaodoCRPdosEstadoseCapitaisAGOSTO.20241.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:14Z",
+    "bytes": 41333,
+    "sha256": "574d1ec05189410dc7ceac30c3608412e98bf332e2661b1e7473b540002dfc44"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisDEZ.2024.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisDEZ.2024.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:12Z",
+    "bytes": 41882,
+    "sha256": "8c379a857f610b4e072c30aa7ef53a8eecc8b84338d38b399966077d3b9c24c5"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisDezembro2026.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/2027/SituaodoCRPdosEstadoseCapitaisDezembro2026.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:29:48Z",
+    "bytes": 272525,
+    "sha256": "763e5799bd48c3c7cb67f77617248e19154921c517a40c990bf1632f503bb7fa"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisFEV.2024.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/legislacao-dos-rpps/arquivos/2025/SituaodoCRPdosEstadoseCapitaisFEV.2024.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:19Z",
+    "bytes": 412910,
+    "sha256": "6ce12dafea9a521fa32fa4c54545893f4d565263e29eb0f01411625fdaf5592e"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisFEV.2026.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisFEV.2026.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:29:59Z",
+    "bytes": 204829,
+    "sha256": "3d68d10048cccdb6446b98d86dd47d75e0118fea841e64e6a6b2253d43c90875"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisJAN.2025.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisJAN.2025.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:11Z",
+    "bytes": 41752,
+    "sha256": "24601b383a7bfc44e9c523f655b99b74021b9c9fb602a5776a2d824f5c86f389"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisJUNHO.2024.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisJUNHO.2024.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:16Z",
+    "bytes": 40526,
+    "sha256": "15c898c8a830f335f5f06230c72e50071ead452ab9db44191ca9107f349816cb"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisMAIO.2024.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/crp-1/SituaodoCRPdosEstadoseCapitaisMAIO.2024.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:16Z",
+    "bytes": 40520,
+    "sha256": "5e7912b01009088bce9369a43490ee1ab2f58f72dfeca6385e31e769d2f8151c"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisMAIO.2025.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisMAIO.2025.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:06Z",
+    "bytes": 41265,
+    "sha256": "16196dba0a112105ef6e45da5802f92043853d22db6deee99392d5d31123af72"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisMAR.2025.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisMAR.2025.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:08Z",
+    "bytes": 41510,
+    "sha256": "12f7aaa16a131e0017788ead12d40f74d9699e1a2318fff096f2f6568c56ac52"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisMai_2026.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisMai_2026.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:29:55Z",
+    "bytes": 205405,
+    "sha256": "2bc91c78c24a89a46657cb8c25e3fc643fb7c3eb128946a227a39cf158b9fa9e"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisNOV.2024.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/crp-1/SituaodoCRPdosEstadoseCapitaisNOV.2024.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:12Z",
+    "bytes": 41682,
+    "sha256": "ade7009f78c6bca1fcab3c6f2b512d39acd1d2e3f08d0cf8fd8120e4adf5aca4"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisOut2026.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisOut2026.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:29:50Z",
+    "bytes": 205642,
+    "sha256": "5c45baeda78b5baa03f8713f08c3750ea0c63ee33fb92973aafce999c3365459"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisSETEMBRO.2024.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisSETEMBRO.2024.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:14Z",
+    "bytes": 41342,
+    "sha256": "2b3e8d351a35e2b5209f443ae9a0b2c97c575793791d8fbbd7f1bf7643acbb8d"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisabr_2026.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisabr_2026.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:29:56Z",
+    "bytes": 204850,
+    "sha256": "42e95fe70d970fbf92db003fef40898c7bcb714b8cd40d228fec7d5f926e268f"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisago.2025.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisago.2025.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:04Z",
+    "bytes": 116077,
+    "sha256": "156bcf71d4bd0739a780204aedf861088736946b83a107ff90f917e8553b2d78"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisago.2026.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisago.2026.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:29:52Z",
+    "bytes": 205554,
+    "sha256": "ab6afac90c699058aa1d6d5cb3f2161ed0ab2c6ca49b07d490813e3d2b315064"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisjan2024.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/2024/SituaodoCRPdosEstadoseCapitaisjan2024.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:21Z",
+    "bytes": 114951,
+    "sha256": "f79d98e1401ba6f47442da75be1ddb5220f3311a4da3616ed2c513ac7a164d4f"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisjulho_2026.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisjulho_2026.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:29:53Z",
+    "bytes": 205512,
+    "sha256": "1b48a3c7214c9be6419767f4420b675e0e4a7a9b136d5f52d82a4ad11858f214"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaismar.2026.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaismar.2026.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:29:58Z",
+    "bytes": 205512,
+    "sha256": "dc1f85f322d6a3d8eb6ac39be16e4cd4fc787ff64412ab7c4f728c20e4ab535f"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisnov.20251.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisnov.20251.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:02Z",
+    "bytes": 116469,
+    "sha256": "592f19d18bbc73eb8132e3b51eee69eb4b1a4248aa1e43751b3bc65e47e62629"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisnovembro2026.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisnovembro2026.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:29:49Z",
+    "bytes": 273352,
+    "sha256": "de4308cc15ad4acc775015964404c677d84f3b944879bea8d1708dda8dd40f0d"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisoutubro.2025.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisoutubro.2025.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:02Z",
+    "bytes": 116113,
+    "sha256": "fc76089b00642b9afc3977155efa23865c80644a0c19e4d8f4a203de81cea5e8"
+  },
+  "previdencia/crp/SituaodoCRPdosEstadoseCapitaisset.2025.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/SituaodoCRPdosEstadoseCapitaisset.2025.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:03Z",
+    "bytes": 116115,
+    "sha256": "ec30dd8f42b903b12443523640e5bf749fbcd4c481757a815c3765fb2df47e17"
+  },
+  "previdencia/crp/copy_of_SituaodoCRPdosEstadoseCapitais.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/copy_of_SituaodoCRPdosEstadoseCapitais.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:04Z",
+    "bytes": 116018,
+    "sha256": "1a3c192a44e5c4c503e825cde681222a6dd956b7f15d95c2bbd7797609f4513c"
+  },
+  "previdencia/crp/situacao-do-crp-dos-estados-e-capitais-dez-2023.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/estatisticas-e-informacoes-dos-rpps-1/arquivos/2023/situacao-do-crp-dos-estados-e-capitais-dez-2023.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:21Z",
+    "bytes": 115765,
+    "sha256": "56aa6d485e7c3c4bc1aabbf20a8610bd91a847fa7e750ce091a3fcc95980781b"
+  },
+  "previdencia/crp/situacao-do-crp-dos-estados-e-capitais-outubro-2024.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/situacao-do-crp-dos-estados-e-capitais-outubro-2024.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:13Z",
+    "bytes": 39506,
+    "sha256": "6ec91a0592dd3709f0e45f46a4556d2dc8b6c35970f1cdc1eb5b38d195c77a76"
+  },
+  "previdencia/crp/situacao-do-crp-dos-estados-e-capitais-set-2026.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/situacao-do-crp-dos-estados-e-capitais-set-2026.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:29:51Z",
+    "bytes": 205596,
+    "sha256": "a9adf97e6ca6ff3a5622fddca1e997601bdc293f7e52d88a4804a2de443afc35"
+  },
+  "previdencia/crp/situacao-do-crp-dos-estados-e-capitais_julho.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/documentos/situacao-do-crp-dos-estados-e-capitais_julho.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:15Z",
+    "bytes": 40314,
+    "sha256": "fdf1c7ddb9b77d9989bcce4aa6d4ba315f70ca6124cd03ba1505f7fd7afb1d82"
+  },
+  "previdencia/crp/situaodocrpdosestadosecapitais-mar-2024.pdf": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/legislacao-dos-rpps/crp/situaodocrpdosestadosecapitais-mar-2024.pdf",
+    "fonte": "Ministério da Previdência Social - Situação do CRP dos estados e capitais (PDF mensal)",
+    "baixado_em": "2026-12-28T20:30:18Z",
+    "bytes": 40777,
+    "sha256": "f49f99eec2848c66e4e4b852612d9519ce6d51b6375f064f2c794e08c60512d4"
+  },
+  "previdencia/pagina-crp.html": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/situacao-do-certificado-de-regularidade-previdenciaria-crp-dos-estados-e-capitais",
+    "fonte": "Ministério da Previdência Social - página com os links dos arquivos",
+    "baixado_em": "2026-12-28T20:30:48Z",
+    "bytes": 149781,
+    "sha256": "6946d1ab15d77902c281714bd7f8d7ff72c85d7341e65a7ec8400b5a3ecdb8c9"
+  },
+  "previdencia/pagina-estatisticas.html": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/estatisticas-e-informacoes-dos-rpps-1/estatisticas-informacoes-dos-rpps",
+    "fonte": "Ministério da Previdência Social - página com os links dos arquivos",
+    "baixado_em": "2026-12-28T20:30:47Z",
+    "bytes": 161061,
+    "sha256": "33b42ed0354d42a9985b1d5f23643e511d23b378520b5b982bffd5694b83069c"
+  },
+  "previdencia/suplemento-2026.zip": {
+    "url": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/estatisticas-e-informacoes-dos-rpps-1/arquivos/2026/1estadosemunicipios.zip",
+    "fonte": "Ministério da Previdência Social - Suplemento do Servidor Público (RPPS de estados e municípios)",
+    "baixado_em": "2026-12-28T20:29:43Z",
+    "bytes": 3966777,
+    "sha256": "85405bdf2f6cdc5e31914ffea7dff6659682250d103638f2f1f86bfb0b9cb39d"
   },
   "receita_cnpj/2026-12/cnaes.csv": {
     "url": "https://arquivos.receitafederal.gov.br/public.php/webdav/2026-12/Cnaes.zip",
@@ -6603,119 +7401,119 @@
   "siconfi/dca-anexo-I-D-2009.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2009&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-12-16T04:26:42Z",
+    "baixado_em": "2026-12-28T20:26:08Z",
     "bytes": 539,
     "sha256": "d8da2af5869160166d0802eb98e470ab01c54f80a843cc9ed2f4307112214b73"
   },
   "siconfi/dca-anexo-I-D-2010.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2010&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-12-16T04:26:42Z",
+    "baixado_em": "2026-12-28T20:26:08Z",
     "bytes": 539,
     "sha256": "1e59a704efa64b81383f6f844d38fc1b7c0cf339050882debbb303dfc44ea45d"
   },
   "siconfi/dca-anexo-I-D-2011.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2011&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-12-16T04:26:43Z",
+    "baixado_em": "2026-12-28T20:26:09Z",
     "bytes": 539,
     "sha256": "c22fff1f9d0eae2137e10eaf1608d4e4d53b48fbb1e9766a82241f4ffd74ac42"
   },
   "siconfi/dca-anexo-I-D-2012.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2012&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-12-16T04:26:43Z",
+    "baixado_em": "2026-12-28T20:26:09Z",
     "bytes": 539,
     "sha256": "7758ed71fc5385f2b6b28d8d3f790e684ec89f9f397e0a1d2fe3297cd70def0d"
   },
   "siconfi/dca-anexo-I-D-2013.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2013&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-12-16T04:26:44Z",
+    "baixado_em": "2026-12-28T20:26:10Z",
     "bytes": 539,
     "sha256": "38ac6306e7b5e084e21105c66071363ea26f57288f560a0dec6693e19c2d0f18"
   },
   "siconfi/dca-anexo-I-D-2014.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2014&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-12-16T04:26:45Z",
+    "baixado_em": "2026-12-28T20:26:11Z",
     "bytes": 61707,
     "sha256": "1e65ad28b01b4e2cf8e791591f8c5b875810ab9853515a72c16165647c2b6338"
   },
   "siconfi/dca-anexo-I-D-2015.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2015&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-12-16T04:26:46Z",
+    "baixado_em": "2026-12-28T20:26:12Z",
     "bytes": 82456,
     "sha256": "7f8168ae94fcb1024b22e237a890df30034423ed216120a1aa1f8206f7ae44cb"
   },
   "siconfi/dca-anexo-I-D-2016.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2016&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-12-16T04:26:47Z",
+    "baixado_em": "2026-12-28T20:26:13Z",
     "bytes": 85077,
     "sha256": "8950d94daf1f772456746c09adeeeca8d23660aef645681442cfbf22f74ee531"
   },
   "siconfi/dca-anexo-I-D-2017.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2017&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-12-16T04:26:48Z",
+    "baixado_em": "2026-12-28T20:26:14Z",
     "bytes": 86513,
     "sha256": "2fb4578dd6f148523737cc3fc9e4734b696a17b861d37d5bccedef981b8c2b3c"
   },
   "siconfi/dca-anexo-I-D-2018.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2018&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-12-16T04:26:49Z",
+    "baixado_em": "2026-12-28T20:26:15Z",
     "bytes": 85985,
     "sha256": "9be5bdd5a9e20437d7a43997e37818102ad99e80eadef5a8ce1784d44c348b8e"
   },
   "siconfi/dca-anexo-I-D-2019.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2019&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-12-16T04:26:50Z",
+    "baixado_em": "2026-12-28T20:26:16Z",
     "bytes": 91677,
     "sha256": "e7c26777bd72083f8ed947147efbbfd217cfe759cc7a4d4a985a4dc1b396a4d6"
   },
   "siconfi/dca-anexo-I-D-2020.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2020&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-12-16T04:26:51Z",
+    "baixado_em": "2026-12-28T20:26:17Z",
     "bytes": 95243,
     "sha256": "8a0360d6ef3ad046641066705b03b4d05204e3e6d029eefe3ab46e9046033b75"
   },
   "siconfi/dca-anexo-I-D-2021.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2021&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-12-16T04:26:52Z",
+    "baixado_em": "2026-12-28T20:26:18Z",
     "bytes": 69515,
     "sha256": "3f31321aedc5d608dd0c0a8dabbe1103fd558638bdd3b7864a9e5b7b0bd48342"
   },
   "siconfi/dca-anexo-I-D-2022.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2022&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-12-16T04:26:52Z",
+    "baixado_em": "2026-12-28T20:26:19Z",
     "bytes": 94643,
     "sha256": "980751f34bb037643b79cff39b3cd064b6e9d828d5a183f3207c2ed718b2ebd9"
   },
   "siconfi/dca-anexo-I-D-2023.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2023&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-12-16T04:26:53Z",
+    "baixado_em": "2026-12-28T20:26:20Z",
     "bytes": 99315,
     "sha256": "632dd4bfea9183154d75aadcb86d27856ccb8b8e2cbce0aa6ceb5215cca13ef8"
   },
   "siconfi/dca-anexo-I-D-2024.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2024&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-12-16T04:26:55Z",
+    "baixado_em": "2026-12-28T20:26:22Z",
     "bytes": 98564,
     "sha256": "e8e7c335dd3d26b884839175787399f9020d25d74d68184cfc724e920241ae56"
   },
   "siconfi/dca-anexo-I-D-2025.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca?an_exercicio=2025&no_anexo=DCA-Anexo%20I-D&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - DCA Anexo I-D",
-    "baixado_em": "2026-12-16T04:26:55Z",
+    "baixado_em": "2026-12-28T20:26:23Z",
     "bytes": 104136,
     "sha256": "d9479ce1c7eca313bf8c60d65c03d38db5a1de9eabe9a43d5ef67288a010d15f"
   },
@@ -6932,156 +7730,240 @@
   "siconfi/rgf-executivo-2025-q1.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
-    "baixado_em": "2026-12-24T19:47:00Z",
+    "baixado_em": "2026-12-28T20:27:18Z",
     "bytes": 117343,
     "sha256": "0cde48165bdf889c76d3cd8135a44a389b4a9d69d2a4a53eec19878a03b932fd"
   },
   "siconfi/rgf-executivo-2025-q2.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
-    "baixado_em": "2026-12-24T19:47:00Z",
+    "baixado_em": "2026-12-28T20:27:20Z",
     "bytes": 133853,
     "sha256": "c19680a13409e1ebd0b8712a04e7a3f728fb59a0df4c5ac4b14784ccd56bcb3e"
   },
   "siconfi/rgf-executivo-2025-q3.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
-    "baixado_em": "2026-12-24T19:47:01Z",
+    "baixado_em": "2026-12-28T20:27:21Z",
     "bytes": 222625,
     "sha256": "a59d85d4e70f41bbfdacbce46064b85edea10fa8e4fcf60ebb4538d8ac1d2afd"
   },
   "siconfi/rgf-executivo-2026-q1.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
-    "baixado_em": "2026-12-24T19:47:03Z",
+    "baixado_em": "2026-12-28T20:27:25Z",
     "bytes": 121338,
     "sha256": "89b95c6793153f203e9c2060802d0e4a1d595d1b4976dbc94faf913ae261d113"
   },
   "siconfi/rgf-executivo-2026-q2.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&co_esfera=M&co_poder=E&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF do Poder Executivo",
-    "baixado_em": "2026-12-24T19:47:04Z",
+    "baixado_em": "2026-12-28T20:27:25Z",
     "bytes": 133228,
     "sha256": "51d4e87d18291378edece65d8da93b3435117e2102c368884e1cafe4186f178d"
   },
   "siconfi/rgf-legislativo-2021-q1.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2021&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-    "baixado_em": "2026-12-16T04:26:58Z",
+    "baixado_em": "2026-12-28T20:26:25Z",
     "bytes": 27163,
     "sha256": "878b38e5fc2ca971042ff20687e05434aaed749ebd04522d59212b1824532a30"
   },
   "siconfi/rgf-legislativo-2021-q2.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2021&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-    "baixado_em": "2026-12-16T04:27:01Z",
+    "baixado_em": "2026-12-28T20:26:28Z",
     "bytes": 27170,
     "sha256": "aaa3f1298b91c997e666e6ce0e72100bb04aa582092d02da232d372deb2d326f"
   },
   "siconfi/rgf-legislativo-2021-q3.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2021&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-    "baixado_em": "2026-12-16T04:27:05Z",
+    "baixado_em": "2026-12-28T20:26:31Z",
     "bytes": 27168,
     "sha256": "f47ad3b82296427d1d0afc2e3054282d8f371d66ce56a9d927abee42e700967f"
   },
   "siconfi/rgf-legislativo-2022-q1.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2022&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-    "baixado_em": "2026-12-16T04:27:08Z",
+    "baixado_em": "2026-12-28T20:26:34Z",
     "bytes": 27173,
     "sha256": "9a6b9f376695104b918116bad12869f856296623a5cb2801675228dfb74da5aa"
   },
   "siconfi/rgf-legislativo-2022-q2.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2022&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-    "baixado_em": "2026-12-16T04:27:11Z",
+    "baixado_em": "2026-12-28T20:26:37Z",
     "bytes": 27173,
     "sha256": "0bada5530d177fbda711f3b9681d36bc56327356ff6cde671e27367aba69fc12"
   },
   "siconfi/rgf-legislativo-2022-q3.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2022&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-    "baixado_em": "2026-12-16T04:27:14Z",
+    "baixado_em": "2026-12-28T20:26:39Z",
     "bytes": 27172,
     "sha256": "fa6e85f3e05fe3f2178023dde80ed94d1cb7b7b599c263f2bf937be6e5a3c812"
   },
   "siconfi/rgf-legislativo-2023-q1.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2023&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-    "baixado_em": "2026-12-16T04:27:17Z",
+    "baixado_em": "2026-12-28T20:26:42Z",
     "bytes": 27501,
     "sha256": "ba994fe9c74aa62ad19c8ebc0d43dd7c1dd5f56b673bfaa34cd5ac3890538b50"
   },
   "siconfi/rgf-legislativo-2023-q2.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2023&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-    "baixado_em": "2026-12-16T04:27:20Z",
+    "baixado_em": "2026-12-28T20:26:45Z",
     "bytes": 27172,
     "sha256": "9ed9edacab831d7c958ce0b908d188b4bba715ddf519b86c9f2651285f3d32c7"
   },
   "siconfi/rgf-legislativo-2023-q3.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2023&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-    "baixado_em": "2026-12-16T04:27:23Z",
+    "baixado_em": "2026-12-28T20:26:47Z",
     "bytes": 28188,
     "sha256": "ca905331fe22d0bfbdaff91ce890f55d008a388be14eaa0afa5143b3c607fe90"
   },
   "siconfi/rgf-legislativo-2024-q1.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2024&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-    "baixado_em": "2026-12-16T04:27:26Z",
+    "baixado_em": "2026-12-28T20:26:49Z",
     "bytes": 31319,
     "sha256": "17e732d97bb4a4052b5be50638a4d01857859b018f83a3e63a98a33e3e257500"
   },
   "siconfi/rgf-legislativo-2024-q2.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2024&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-    "baixado_em": "2026-12-16T04:27:29Z",
+    "baixado_em": "2026-12-28T20:26:51Z",
     "bytes": 32902,
     "sha256": "440af4fe013634daa734e39163ecd6ba86f703713ca99a3cb38715570c0bb30c"
   },
   "siconfi/rgf-legislativo-2024-q3.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2024&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-    "baixado_em": "2026-12-16T04:27:31Z",
+    "baixado_em": "2026-12-28T20:26:53Z",
     "bytes": 35258,
     "sha256": "ee640b3f3cecec435eed693e073474fd87b7e6600a45891393c11a3d7b415dbf"
   },
   "siconfi/rgf-legislativo-2025-q1.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-    "baixado_em": "2026-12-16T04:27:34Z",
+    "baixado_em": "2026-12-28T20:26:56Z",
     "bytes": 37946,
     "sha256": "a77b76463ec9962c3131b54be5997a03b2d72f9e37e4599116bd6c4ec0ab142e"
   },
   "siconfi/rgf-legislativo-2025-q2.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-    "baixado_em": "2026-12-16T04:27:36Z",
+    "baixado_em": "2026-12-28T20:26:58Z",
     "bytes": 39524,
     "sha256": "cf39dcc8f645bf7696959de6130cabaeaed811150a9ef3a29afb84105cd35a47"
   },
   "siconfi/rgf-legislativo-2025-q3.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2025&in_periodicidade=Q&nr_periodo=3&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-    "baixado_em": "2026-12-16T04:27:37Z",
+    "baixado_em": "2026-12-28T20:27:01Z",
     "bytes": 40331,
     "sha256": "31dc86633e9a1061ece971d60788816c760bdec169027aa32080c7168a49ade8"
   },
   "siconfi/rgf-legislativo-2026-q1.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=1&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-    "baixado_em": "2026-12-16T04:27:38Z",
+    "baixado_em": "2026-12-28T20:27:03Z",
     "bytes": 41400,
     "sha256": "89b497f0e9fbdaccc3f6ac955caed4f82c7ea97f62a1a4eb55e7077f982745fd"
   },
   "siconfi/rgf-legislativo-2026-q2.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rgf?an_exercicio=2026&in_periodicidade=Q&nr_periodo=2&co_tipo_demonstrativo=RGF&no_anexo=RGF-Anexo%2001&co_esfera=M&co_poder=L&id_ente=2507507",
     "fonte": "Tesouro Nacional - SICONFI - RGF Anexo 01 (despesa com pessoal), Poder Legislativo",
-    "baixado_em": "2026-12-16T04:27:39Z",
+    "baixado_em": "2026-12-28T20:27:04Z",
     "bytes": 39044,
     "sha256": "4b020e96f4d14bf4a8e1514cf8d7246d422f85235c35860eba0df57d88aa948b"
+  },
+  "siconfi/rreo-anexo-02-2015-b6.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2015&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+    "baixado_em": "2026-12-28T20:27:05Z",
+    "bytes": 371652,
+    "sha256": "2375030260999e638079ff6889fcd38d7153242a351f389b817fa8b3f05f16f9"
+  },
+  "siconfi/rreo-anexo-02-2016-b6.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2016&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+    "baixado_em": "2026-12-28T20:27:06Z",
+    "bytes": 362185,
+    "sha256": "a1a5fc9b4816d85fbe2c8772567dcfa159406b1da2338ec48464b75cf4517456"
+  },
+  "siconfi/rreo-anexo-02-2017-b6.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2017&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+    "baixado_em": "2026-12-28T20:27:08Z",
+    "bytes": 416720,
+    "sha256": "3190c97c5bd1d8cec68a00e572071cc94792ceabc06a474f7b3d94a0f2d0284d"
+  },
+  "siconfi/rreo-anexo-02-2018-b6.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2018&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+    "baixado_em": "2026-12-28T20:27:09Z",
+    "bytes": 397995,
+    "sha256": "5cbaecfce96f506e739fb4c4c838ddd16be872fcbb255617e6afb6ed22d62bd3"
+  },
+  "siconfi/rreo-anexo-02-2019-b6.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2019&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+    "baixado_em": "2026-12-28T20:27:11Z",
+    "bytes": 407929,
+    "sha256": "a3ec928fee1babb015993c9df9c131c8663802663ae9cd75589188d1723ae364"
+  },
+  "siconfi/rreo-anexo-02-2020-b6.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2020&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+    "baixado_em": "2026-12-28T20:27:12Z",
+    "bytes": 420969,
+    "sha256": "3a740c716ff161f10f98396b61b62116feb5d4e7d6927d78c89d4355e25d295e"
+  },
+  "siconfi/rreo-anexo-02-2021-b6.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2021&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+    "baixado_em": "2026-12-28T20:27:13Z",
+    "bytes": 453781,
+    "sha256": "ff6babf438918236d2904b99ea8a12c6b775accaf7099814c47ba23df4ba9abf"
+  },
+  "siconfi/rreo-anexo-02-2022-b6.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2022&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+    "baixado_em": "2026-12-28T20:27:14Z",
+    "bytes": 497185,
+    "sha256": "ab33853eb37c3a3fcf1cfb0258d1333ce1c804258215a6535e27ffca7a421d88"
+  },
+  "siconfi/rreo-anexo-02-2023-b6.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2023&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+    "baixado_em": "2026-12-28T20:27:16Z",
+    "bytes": 512537,
+    "sha256": "7ced79f285a61b6411f5f28d582febd646b83dbbab71930bd6e57cedc03a9b5b"
+  },
+  "siconfi/rreo-anexo-02-2024-b6.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2024&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+    "baixado_em": "2026-12-28T20:27:17Z",
+    "bytes": 508089,
+    "sha256": "bc330e76dfe102d77d4f74434b3a1b0904d3e84e3ef91a48872c3f5819d0dbde"
+  },
+  "siconfi/rreo-anexo-02-2025-b6.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2025&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+    "baixado_em": "2026-12-28T20:27:22Z",
+    "bytes": 499093,
+    "sha256": "ae23ee407cbc5da66c79337d9e292a667ce21280907bc8074931a2fde7876e7c"
+  },
+  "siconfi/rreo-anexo-02-2026-b5.json": {
+    "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2026&nr_periodo=5&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2002&id_ente=2507507",
+    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+    "baixado_em": "2026-12-28T20:27:27Z",
+    "bytes": 453693,
+    "sha256": "c41fecf1c825bb6ad2642d64cc0760a91f926498df46334521d801dd67b4113d"
   },
   "siconfi/rreo-anexo-06-2015-b6.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2015&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2006&id_ente=2507507",
@@ -7155,15 +8037,15 @@
   },
   "siconfi/rreo-anexo-06-2025-b6.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2025&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2006&id_ente=2507507",
-    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
-    "baixado_em": "2026-12-24T19:47:01Z",
+    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+    "baixado_em": "2026-12-28T20:27:23Z",
     "bytes": 78032,
     "sha256": "331be2eb49c7fb7e4ad006d857b9e48a4b1d3b9af1167e8113ba0f71e93dd447"
   },
   "siconfi/rreo-anexo-06-2026-b5.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2026&nr_periodo=5&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2006&id_ente=2507507",
-    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
-    "baixado_em": "2026-12-24T19:47:05Z",
+    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+    "baixado_em": "2026-12-28T20:27:28Z",
     "bytes": 76321,
     "sha256": "94b850216c9d3f246acb8bec636d2ad715b17feba6ee6192ea2d671ac4a7d2e5"
   },
@@ -7239,15 +8121,15 @@
   },
   "siconfi/rreo-anexo-14-2025-b6.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2025&nr_periodo=6&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2014&id_ente=2507507",
-    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
-    "baixado_em": "2026-12-24T19:47:02Z",
+    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+    "baixado_em": "2026-12-28T20:27:23Z",
     "bytes": 29318,
     "sha256": "4730ba9a0c2786ba87a5b687a8dd1bb231c018cda8aa54c8cb4b1b4dd21da6d2"
   },
   "siconfi/rreo-anexo-14-2026-b5.json": {
     "url": "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo?an_exercicio=2026&nr_periodo=5&co_tipo_demonstrativo=RREO&no_anexo=RREO-Anexo%2014&id_ente=2507507",
-    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 06 e 14)",
-    "baixado_em": "2026-12-24T19:47:05Z",
+    "fonte": "Tesouro Nacional - SICONFI - RREO (Anexos 02, 06 e 14)",
+    "baixado_em": "2026-12-28T20:27:29Z",
     "bytes": 26471,
     "sha256": "0640a5f72be4a1f82e4052ea3fd3f66a6a74965b0f962236f2200afc85506b19"
   },
@@ -7338,44 +8220,44 @@
   "tce_pb/despesas-2021.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2021.zip",
     "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-    "baixado_em": "2026-12-16T04:06:54Z",
+    "baixado_em": "2026-12-28T20:31:04Z",
     "bytes": 2308894,
     "sha256": "ac004635fcba33c795d6006f415ac91ee962a589c559ad495df56becda501eaf"
   },
   "tce_pb/despesas-2022.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2022.zip",
     "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-    "baixado_em": "2026-12-16T04:06:59Z",
+    "baixado_em": "2026-12-28T20:31:09Z",
     "bytes": 2588227,
     "sha256": "6bcfcfe037487c9328f1ce2b6503caa8a523c85f449e799d7713433d714e220a"
   },
   "tce_pb/despesas-2023.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2023.zip",
     "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-    "baixado_em": "2026-12-16T04:09:16Z",
+    "baixado_em": "2026-12-28T20:31:14Z",
     "bytes": 2883251,
     "sha256": "c49e1be6e7819adbeed241f3631dc4b1633a3d68096619767637265f7ae2c84d"
   },
   "tce_pb/despesas-2024.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2024.zip",
     "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-    "baixado_em": "2026-12-16T04:09:22Z",
+    "baixado_em": "2026-12-28T20:31:18Z",
     "bytes": 3120860,
     "sha256": "257a5d47aa0fab5f40c3c339fc994bdd18d2bee939a4ce245601fb9a071f313a"
   },
   "tce_pb/despesas-2025.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2025.zip",
     "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-    "baixado_em": "2026-12-16T04:11:40Z",
+    "baixado_em": "2026-12-28T20:31:25Z",
     "bytes": 4047753,
     "sha256": "5a5e0ca297cc559f0c494bf173645534f22c2df40d5e0a28d6b5d576be6e5c4b"
   },
   "tce_pb/despesas-2026.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2026.zip",
     "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
-    "baixado_em": "2026-12-16T04:11:46Z",
-    "bytes": 3770392,
-    "sha256": "8b232a89f3b0c179c6ac1bd40184306aba8544a056ab802ae526b790564613fb"
+    "baixado_em": "2026-12-28T20:31:30Z",
+    "bytes": 3857431,
+    "sha256": "f04d601644bd91a8779fa9015e0a66a85c793b525d021b0403d9fcd964155e34"
   },
   "tce_pb/licitacoes-2015.zip": {
     "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/licitacoes/licitacoes-2015.zip",

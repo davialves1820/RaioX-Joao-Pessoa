@@ -144,6 +144,8 @@ O painel tem identidade visual própria ("Sol nascente"), tema claro e escuro e 
 | TCE-PB: licitações | licitações homologadas e vencedores | Prefeitura |
 | Receita Federal: dados abertos do CNPJ | empresas e sócios dos fornecedores das licitações (recorte manual) | Prefeitura |
 | Tesouro Nacional: SICONFI | total declarado, usado para conferir os totais | Dinheiro |
+| TCE-PB: GeoPB | obras municipais, localização e medições | Prefeitura (em construção) |
+| Ministério da Previdência Social | Suplemento do Servidor Público e situação do CRP | Prefeitura (em construção) |
 | Câmara Municipal: SAPL | LOA 2024 e leis de criação, para os nomes oficiais dos órgãos | Dinheiro |
 
 Datas, forma de obtenção e o uso pontual do geodata-jp estão em [Fontes dos dados](docs/fontes.md).
@@ -254,6 +256,9 @@ a tabela de bairros e a do índice de acesso têm botão "Baixar CSV".
 | [Prestação de contas](docs/contas.md) | despesa com pessoal, dívida, saúde, educação e FUNDEB do Executivo (RREO e RGF do SICONFI), com os limites legais |
 | [Prefeito e vice](docs/prefeito.md) | eleição de 2024 no TSE (resultado, campanha, bens) e quem está no cargo pela folha do TCE-PB |
 | [Servidores do Executivo](docs/servidores.md) | folha do TCE-PB em números agregados: vínculos, pessoas e valores por órgão, tipo de vínculo e cargo, com a conferência com o RGF |
+| [Obras públicas](docs/obras.md) | obras do GeoPB ligadas aos empenhos, bairro só com localização precisa, medições e limitações |
+| [Orçamento por função](docs/orcamento.md) | dotação inicial e atualizada, empenhado e liquidado por função (RREO Anexo 02), com a conferência do total |
+| [Previdência (IPM)](docs/previdencia.md) | segurados, resultado atuarial e financeiro, contribuições e situação do CRP mês a mês |
 | [Fontes dos dados](docs/fontes.md) | todas as fontes, datas, forma de obtenção e uso do geodata-jp |
 | [Manutenção](docs/manutencao.md) | coleta, atualização dos dados, testes, bibliotecas e deploy |
 | [Câmara Municipal](docs/camara.md) | vereadores, produção legislativa, situação dos projetos, subsídio, folha, emendas e presença pelas atas: fontes, regras e limitações |

@@ -144,7 +144,7 @@ def main() -> None:
                            "fica no Tramita (tramita.tce.pb.gov.br)",
         },
         "arquivos_brutos": {k: v for k, v in manifest.items()
-                            if k.startswith(("siconfi/rgf-executivo-", "siconfi/rreo-anexo-"))},
+                            if k.startswith(("siconfi/rgf-executivo-", "siconfi/rreo-anexo-06-", "siconfi/rreo-anexo-14-"))},
     }
     (SAIDA / "metadados.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     fim = df[df["periodo"].isin(["3º quadrimestre", "6º bimestre"])]

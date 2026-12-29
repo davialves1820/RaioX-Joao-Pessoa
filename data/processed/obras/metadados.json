@@ -1,0 +1,603 @@
+{
+  "fonte": "TCE-PB: GeoPB (obras, localização e medições) e Sagres (empenhos com número da obra)",
+  "anos_empenhos": [
+    2021,
+    2026
+  ],
+  "regras": {
+    "obras": "obras de órgãos municipais de João Pessoa cadastradas no GeoPB (inclui a Câmara)",
+    "ligacao": "empenho ligado à obra pelo número da obra (NNNNAAAA) e pela unidade gestora do órgão; números repetidos dentro da mesma unidade gestora ficam sem atribuição",
+    "bairro": "pela localização mais recente e precisa informada no GeoPB (ponto com 4+ casas decimais ou vértices do traçado KML), dentro dos limites de data/processed/bairros_jp.geojson; sem bairro quando a coordenada é aproximada (2 casas decimais, cerca de 1 km) ou o endereço diz 'diversas ruas/localidades'",
+    "valores": "valores nominais, como declarados; medido = soma das medições lançadas no GeoPB",
+    "credor": "nome só de empresa; pessoa física e MEI sem nome, CPF mascarado"
+  },
+  "checagens": {
+    "obras": 388,
+    "localizacao": {
+      "várias localidades": 199,
+      "ponto": 110,
+      "coordenada aproximada": 42,
+      "traçado (KML)": 26,
+      "sem localização": 8,
+      "fora dos limites dos bairros": 3
+    },
+    "obras_com_bairro": 136,
+    "obras_com_mais_de_um_bairro": 1,
+    "medido_maior_que_valor_atualizado": [
+      "07092022",
+      "08012022",
+      "09142024",
+      "06772022",
+      "08352023"
+    ],
+    "obras_com_empenho": 333,
+    "numeros_repetidos_entre_orgaos": [
+      "00012025",
+      "09072024",
+      "10352025",
+      "10362025",
+      "10642026",
+      "10652026"
+    ],
+    "empenhos_com_numero_de_obra": 4883,
+    "empenhos_ligados": 4679,
+    "empenhos_ambiguos_nao_atribuidos": 184,
+    "empenhos_sem_obra_no_geopb": 204,
+    "empenhos_sem_obra_valor": 91836341.78
+  },
+  "arquivos_brutos": {
+    "geopb/condicoes-jp.json": {
+      "url": "https://geopb.tce.pb.gov.br/api/v1/obras/{id}/condicoes",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:37:36Z",
+      "bytes": 503357,
+      "sha256": "44ca6cf7cc63042a9e579535a1d3ce8540bf83b53cad729a6ac82e40d1aff42b"
+    },
+    "geopb/kml/104.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08702023/condicoes/104/a6c028e1b7884c24bec535343cfb9386.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:36Z",
+      "bytes": 1507,
+      "sha256": "67c487e5ab9bb744baa725bf0c169f85b38f944bb94eeb6b5d3110095eb353b7"
+    },
+    "geopb/kml/106.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08692023/condicoes/106/aa59d958997046269303f5ec602f15a5.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:34Z",
+      "bytes": 1504,
+      "sha256": "d41956fa0f180bfca5b0b9b68b52325dff2065d5824caaa8a65a4b3a9f6b6e49"
+    },
+    "geopb/kml/117.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08672023/condicoes/117/bbbe703739ac4db1a070c505756a4e4b.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:35Z",
+      "bytes": 1520,
+      "sha256": "e537e8cd20494cf0f05efaf9af421ab8802df7be6e666a6afa5f333baf0aa252"
+    },
+    "geopb/kml/1210.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06662022/condicoes/1210/da6fc6e5db544625aa8b2c6a55aa7799.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:18Z",
+      "bytes": 1495,
+      "sha256": "ba921456ce328f1c1b68d26d06df5eb5f8e1e70afad4c971628756d653cdcc08"
+    },
+    "geopb/kml/130.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08662023/condicoes/130/e7ec9e065f5549a8a61710e0c66591e1.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:36Z",
+      "bytes": 1503,
+      "sha256": "533a69f381676ff8320cf8af74e170f05a9eaa9c1208df4d499525dcf4c37d6b"
+    },
+    "geopb/kml/131.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08652023/condicoes/131/b3f4a5c61ed04af2a8b11b702bdcbe94.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:37Z",
+      "bytes": 1498,
+      "sha256": "5f7655ac247435b8efca2785dada0c3c0127faac8ab979a4c233b204526ab6bf"
+    },
+    "geopb/kml/132.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08642023/condicoes/132/9b7788985ad9454b94bce0a35fc24fb2.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:37Z",
+      "bytes": 1503,
+      "sha256": "cced52937c600f1c1674d6e367d93823cc674859db5b559ec8f62beb4ce5912b"
+    },
+    "geopb/kml/1328.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06592022/condicoes/1328/310b290d472e436fb3550da17da062f5.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:19Z",
+      "bytes": 1497,
+      "sha256": "d1041c55fd0de9d691271f7ce450a1547c75d4f55c5ba637161dff430f158b0f"
+    },
+    "geopb/kml/1370.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06552021/condicoes/1370/b6eeab225d004c088545b14cb13b0dae.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:20Z",
+      "bytes": 1479,
+      "sha256": "d7811d23e3f4ad91f1c9d4c64ff51073d64e592716f3e0245dcbaafec797f3fa"
+    },
+    "geopb/kml/1384.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06432021/condicoes/1384/6a77a36bc2244d2eb276b8a83dc7b1ba.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:21Z",
+      "bytes": 1494,
+      "sha256": "21702fefbd0aaeb942387b074f302abab11d4c0ef1e28cd153a44691f9d8602d"
+    },
+    "geopb/kml/1388.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06442021/condicoes/1388/7706de5c37a34d4e851168dc920dae52.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:22Z",
+      "bytes": 1492,
+      "sha256": "11515184b63251859c9042f6f2ad92cc856dfec4ef15cb65d11c19c2fc93ea2f"
+    },
+    "geopb/kml/1392.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06492021/condicoes/1392/0529d11993db487c9e8b89583b76975d.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:22Z",
+      "bytes": 1512,
+      "sha256": "424842868990eb52f05871ef49f6e20fcc5e4a30a45e8f1a123adebd38342209"
+    },
+    "geopb/kml/1393.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06402021/condicoes/1393/9529c22f65af45b8bcca3adc54658b34.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:20Z",
+      "bytes": 1490,
+      "sha256": "dcadf6e3bfebc65cc42488f63c04feaaba8bb08a02cc419db335a94d31623110"
+    },
+    "geopb/kml/1411.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06462021/condicoes/1411/b20b70ec0d914416b312cb4bdd91823a.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:24Z",
+      "bytes": 1487,
+      "sha256": "94f5fdc6d516c6ca54f19c4786be17ed9e0a6d60ce6827f073f7e48590043554"
+    },
+    "geopb/kml/1427.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06322021/condicoes/1427/df03e1204c234165ab6eb4419af581ff.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:29Z",
+      "bytes": 1487,
+      "sha256": "29382b2c69ded78b86e946f4e1fb46bc494db093b4069796852b408acff33942"
+    },
+    "geopb/kml/1431.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06302021/condicoes/1431/160da2b5599e4a1a8bbaf65329b17c27.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:30Z",
+      "bytes": 29274,
+      "sha256": "033df87b75e6f694f3d00024d10ae257ee9fce9e2d9a046f59d04d883f08f61c"
+    },
+    "geopb/kml/1434.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06272021/condicoes/1434/939d77ffb86d41b5810371bc4678e403.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:29Z",
+      "bytes": 1486,
+      "sha256": "de9b7a1fec62642549848abec43ef8b5b79a76e056d9b293167300c9c9f34601"
+    },
+    "geopb/kml/1435.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06392021/condicoes/1435/d2d519d7ae584aa9b1172aa6029530cf.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:25Z",
+      "bytes": 1506,
+      "sha256": "52bd34231a3f216b29d59cc3e561d76d7160a04e3b952ba8791eaee0f2af6b98"
+    },
+    "geopb/kml/1436.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06352021/condicoes/1436/42aca9f2926949efad0c35f7796facbc.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:28Z",
+      "bytes": 1504,
+      "sha256": "08ec261f1a563b7189f87595dad9e025000434ae565dc425452cafcc1a602e56"
+    },
+    "geopb/kml/1437.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06362021/condicoes/1437/cf1e299649d748348c44b46bc330fd45.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:26Z",
+      "bytes": 1522,
+      "sha256": "7e4cb3d7ca9fd290a85fc43051950cf30c8075d259cf1574a28b867d1cd836db"
+    },
+    "geopb/kml/1438.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06362021/condicoes/1438/a098802b809140db85ccbff8be293b76.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:27Z",
+      "bytes": 1522,
+      "sha256": "7e4cb3d7ca9fd290a85fc43051950cf30c8075d259cf1574a28b867d1cd836db"
+    },
+    "geopb/kml/1439.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06382021/condicoes/1439/18d5042ee8a14e228b5e6ccf57ea2bb7.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:24Z",
+      "bytes": 1487,
+      "sha256": "042c685cf79e6bdcdbc20d39ba507ade73ddd47efa97626ede67ca81f0312335"
+    },
+    "geopb/kml/144.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08612023/condicoes/144/dda9f56e076043ccb2cf0f3761701c81.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:39Z",
+      "bytes": 1497,
+      "sha256": "93e86bf744b0b19794b9408e34d2d741cd9710e8067abb94d8af3486cea53554"
+    },
+    "geopb/kml/1443.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06282021/condicoes/1443/e4059ec2c1f44d2ea8cd12d1e451d235.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:23Z",
+      "bytes": 1502,
+      "sha256": "79ca21354199b1debe9b6ddfd780c76662d02986099dd2442e59d1b64cce73a0"
+    },
+    "geopb/kml/1445.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06412021/condicoes/1445/9b4c9c6d24d64a65ada11e8daadf5f71.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:26Z",
+      "bytes": 1487,
+      "sha256": "8f1b34d90e1e63bdaa2a9600a2928e479fb1b05b57e190d3ae33befb43d65530"
+    },
+    "geopb/kml/1446.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06452021/condicoes/1446/15d228bb1f204722820dea4a0cef55dc.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:23Z",
+      "bytes": 1494,
+      "sha256": "870426791932691c454b9932b5400d6b9b33f1f6567a0134ed796ca7f773f129"
+    },
+    "geopb/kml/145.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08602023/condicoes/145/5ab225ec427d435fbf7b99efeee39b71.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:39Z",
+      "bytes": 1490,
+      "sha256": "a303aa7026c263ee4ccb04ca10efa9528de8e3a9520613980248658020cfb435"
+    },
+    "geopb/kml/146.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08622023/condicoes/146/b35ae6d2762b4b0f993858f2042ad325.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:38Z",
+      "bytes": 1497,
+      "sha256": "d9f30b60381517971cb2a8db3477d347abbe4625d53772b7e038e5c2019aab1c"
+    },
+    "geopb/kml/1471.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06342021/condicoes/1471/9d7dab236e1b4f70925cb1ec1ebe8937.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:31Z",
+      "bytes": 1485,
+      "sha256": "917de105d414e5c805ed38df12f87ea3aa744042ff85145566d02478aca15606"
+    },
+    "geopb/kml/1474.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06292021/condicoes/1474/87a30602ddf943bb833566c141eaeee5.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:31Z",
+      "bytes": 1486,
+      "sha256": "ecff85123aa39352cf5b143646918602bf78cfa9cc7598067248de541b065ced"
+    },
+    "geopb/kml/177.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08532023/condicoes/177/74e090fb8b3546ce94e2e7a67a9a8ce5.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:40Z",
+      "bytes": 1498,
+      "sha256": "3546925bceb4825f9f4807cadebf7f27deb54aab5be2309bf23ab2be3d579c2a"
+    },
+    "geopb/kml/180.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08512023/condicoes/180/f1f2ca1192724f5897210e758d406626.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:40Z",
+      "bytes": 1482,
+      "sha256": "ea7b74f2aaa248bc2b4958a40146605537c6ec2a178881c6c1cce13e22c48109"
+    },
+    "geopb/kml/181.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08522023/condicoes/181/455c0969fb774ec49b9c5b218aa07cca.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:41Z",
+      "bytes": 1497,
+      "sha256": "699cef9c63aa7f4a53f8dcd70638f153662f26aee57e04178de07a91b63258e7"
+    },
+    "geopb/kml/187.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08502023/condicoes/187/79136c429b5d475ea2d18f790f087ca8.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:41Z",
+      "bytes": 1492,
+      "sha256": "942e1de8bf9a9eb44e30fa456f2caa54a73ada27cad880713eb56c4c0610f542"
+    },
+    "geopb/kml/192.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08492023/condicoes/192/8e26574a0153441da02b1e82abe2843e.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:42Z",
+      "bytes": 1517,
+      "sha256": "48956d9f14d51d702e04327c81bfb071d56354e2ce337054848388ee1177ef2d"
+    },
+    "geopb/kml/200.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08482023/condicoes/200/5ce1b2158fd24c5db44fb650517daab1.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:43Z",
+      "bytes": 1507,
+      "sha256": "2e2b784b455731e500397e64328fb4195af8f4218bd727344ab921aff8089b89"
+    },
+    "geopb/kml/221.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08422023/condicoes/221/aa97c1962de044b7a0eeb54d52e94b5a.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:43Z",
+      "bytes": 1486,
+      "sha256": "6cfd81db73c8dcf0193492928f5462993386faca8f394f1b3ec7efeb401a76de"
+    },
+    "geopb/kml/233.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08412023/condicoes/233/06839f9ea21f420db30d13cab35de057.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:44Z",
+      "bytes": 1518,
+      "sha256": "318d937d3d23211b617321900f11c3a507cdc01f8d31b69990f30a1808e452f8"
+    },
+    "geopb/kml/2368.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/09132024/condicoes/2368/e97298b2abff473fbec8ce2d09585564.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:33Z",
+      "bytes": 1543,
+      "sha256": "20bfbefdc44bee53608bcba4b141673d59b2448eb402fa9aa6c1cc783cee1993"
+    },
+    "geopb/kml/244.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08402023/condicoes/244/3d126b00477c4295bc1a9d93d3b333b9.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:45Z",
+      "bytes": 1520,
+      "sha256": "8cd0c89f84e32b8131de27d5a3c31a2d7921549083cf7b432f59086d18041eca"
+    },
+    "geopb/kml/296.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08382023/condicoes/296/cdb8a97ab5d94b5599a9c2140b5e09b9.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:46Z",
+      "bytes": 1529,
+      "sha256": "f2adb6c21db63fd5acdc00240382ccaf832c6d3db50d1d8dc8d5b21b27243c67"
+    },
+    "geopb/kml/297.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08372023/condicoes/297/72f2de1276e041bb9b8a61aa6c5b55e7.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:45Z",
+      "bytes": 971,
+      "sha256": "95afd8d105249b429c223086cbf00658e8fec2acf7acdcced53f0222af4ba3e4"
+    },
+    "geopb/kml/300.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08352023/condicoes/300/645830065fba4b3f83cd8baf9f5f195e.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:46Z",
+      "bytes": 1508,
+      "sha256": "5a6b613b3618f0606b0b4ac51eec62ef08e5716f807e7ed5cea4e5b35b56f452"
+    },
+    "geopb/kml/312.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08342023/condicoes/312/072a5d1097414afaa9e977edc9232223.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:47Z",
+      "bytes": 3255,
+      "sha256": "9a114acdcc9d96d1e1298cee02bd2e0819dcbf6b831eb7e23cd42481910feecd"
+    },
+    "geopb/kml/318.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08312023/condicoes/318/11639776b60f4a63853f894ce3e99db6.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:47Z",
+      "bytes": 1508,
+      "sha256": "020b30d7bb85de974c51e75cc67ae35374f2cd40232bb427a41f0ca4be502a05"
+    },
+    "geopb/kml/32.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08862023/condicoes/32/5574d5d63af7458ca616e77965a8d382.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:09Z",
+      "bytes": 1524,
+      "sha256": "3c8e8f4abe49c581120ef156c33064dc878d04899a177d0776ea74690cad4327"
+    },
+    "geopb/kml/33.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08852023/condicoes/33/a5d40ba7e065494182b001e6fb7cadc5.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:08Z",
+      "bytes": 1499,
+      "sha256": "53a5ee5e106ca5410bcae2338130e1b955edf5e6da3f3bb5fb63810e9cf3ee2f"
+    },
+    "geopb/kml/339.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08292023/condicoes/339/c175d9cf1c89465ca5f77ed856973fce.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:02Z",
+      "bytes": 1512,
+      "sha256": "8c040773a0572ed314081e5571e5156fd55f9ba9908822e57a8e4228bf0dcd03"
+    },
+    "geopb/kml/344.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08222023/condicoes/344/dcda8e069c154dd180e88ad4a74715ff.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:02Z",
+      "bytes": 1501,
+      "sha256": "52bc86947a7d29d194d98b9e9e0eb4f70f2c1bf29540138cb0a59be93b82fee2"
+    },
+    "geopb/kml/35.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08842023/condicoes/35/032ccc32ffb846d18e3a1175112bbaf1.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:11Z",
+      "bytes": 1502,
+      "sha256": "537a10e028028f4d97ef38ee8d787f4a2615f9525f999f856f084ac5024f92b6"
+    },
+    "geopb/kml/357.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08272023/condicoes/357/ec26421d65fa4b29bdb902f197dd8d1d.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:03Z",
+      "bytes": 1514,
+      "sha256": "ffcc7fb9e1c8a7a1dccfd5c9d86b6328664c4ca81f09b6fc0bbe9969c5635095"
+    },
+    "geopb/kml/363.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08252023/condicoes/363/54d3a3c04c8243b28a18bff71561ee26.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:04Z",
+      "bytes": 1501,
+      "sha256": "290f4dd61e891a55738e87a5d7f3db1e3fd7a1239535d0f6135385cf96d688bd"
+    },
+    "geopb/kml/368.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08242023/condicoes/368/278e36fa51c84a9fb2b56415982f826b.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:04Z",
+      "bytes": 1489,
+      "sha256": "92dbafe62aa800ef7b5c3078414efb3b3ea033c53f1fa7591be00d3c03f04e96"
+    },
+    "geopb/kml/377.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08232023/condicoes/377/0a2989929088481f964621ab7f86caa0.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:05Z",
+      "bytes": 1529,
+      "sha256": "5758684669e0177265266e476688ea721ff766fb606739339aaa2b3b9a4d1b26"
+    },
+    "geopb/kml/383.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08212023/condicoes/383/5373f4731d434ab8ad0abf35666ba576.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:06Z",
+      "bytes": 1501,
+      "sha256": "52088d3bf21bfaff7ca06f026becf709ad4abf1d8f027d022f86703935b90d08"
+    },
+    "geopb/kml/40.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08832023/condicoes/40/259624e8ecc24500a72139e0b7046313.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:13Z",
+      "bytes": 1513,
+      "sha256": "7f6a145c6d7f6bcdb35e81da102f02ed28cf04ec8d344e15da5c0ef0b590e412"
+    },
+    "geopb/kml/419.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08172023/condicoes/419/1375b25dd2114858b26ee1b4ec849a89.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:08Z",
+      "bytes": 1501,
+      "sha256": "6cfb84126080c319002b7a104ec57d48ceeb0315ddc8d783b554b1d2067e37bf"
+    },
+    "geopb/kml/49.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08822023/condicoes/49/936a3b83a4554245b2846725f46b9ff2.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:15Z",
+      "bytes": 1508,
+      "sha256": "cf8bf250ef9f0e8319dbc97516583e8cafb3005cf6577e83c812096bb9664de9"
+    },
+    "geopb/kml/51.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08792023/condicoes/51/06a608774be84518bf55ea6a9fa1be84.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:16Z",
+      "bytes": 1512,
+      "sha256": "67cffdebd3b2a36ce10a2ba2778da47474aca7d2311b39b02215915ca9fb4d5a"
+    },
+    "geopb/kml/548.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08052022/condicoes/548/da5f4c1ec17e4e07b9178f81b7ced461.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:09Z",
+      "bytes": 1498,
+      "sha256": "18aaed5a4e9096fedf3b1e20d25e861fc23367ed7216004891b77c121fa85380"
+    },
+    "geopb/kml/56.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08802023/condicoes/56/16ad5133e84d48ddaa90ba99ff8f8b7a.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:16Z",
+      "bytes": 1513,
+      "sha256": "2471ff5cb3144f4e03355a47f6c7e0d61f4812f6481e8b4704623477125470c7"
+    },
+    "geopb/kml/57.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08782023/condicoes/57/d90231d6a7284ee393e14059964bdd6e.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:17Z",
+      "bytes": 1498,
+      "sha256": "e5fa9190eafae63f7a1fd4a7ced45372de182c9d5781014eef7d0bc29c28002e"
+    },
+    "geopb/kml/63.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08762023/condicoes/63/c821be00cc0a42d9a4851af43e59e6ea.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:18Z",
+      "bytes": 1528,
+      "sha256": "ff9d133c35b77d055b1ea360cc73ab938068bcc48bcbc3af195cb684970b645d"
+    },
+    "geopb/kml/657.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/07042022/condicoes/657/7876ea15bdd645539e7847e64bcf5986.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:12Z",
+      "bytes": 1490,
+      "sha256": "38cd0d0e2bb20cd713aae7286f7cf581b83f18fb9a5cd1a142f3d18eb0d90851"
+    },
+    "geopb/kml/690.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06992022/condicoes/690/327da0517c884b16979fda20ae92f416.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:12Z",
+      "bytes": 1498,
+      "sha256": "db4981c42f9bb966f5c47324f7ab4c99748ecdd48491482d261c2ab0aa9ac46f"
+    },
+    "geopb/kml/73.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08742023/condicoes/73/69e650f10692454999f7bf2b0755528d.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:28Z",
+      "bytes": 1835,
+      "sha256": "fc751d0cc463853df2c21995b74bd52aa345907a70973fea9cbb194d83cedb98"
+    },
+    "geopb/kml/798.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/06902022/condicoes/798/bf524160d21b41af8ef003ce5f4ba249.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:14Z",
+      "bytes": 1497,
+      "sha256": "1157189113cd267977d545d430297dc75470e1b77ab61ae4e5699a78c27637ab"
+    },
+    "geopb/kml/82.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08722023/condicoes/82/f486a46de8dc4f10ae4257f7b2068cce.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:32Z",
+      "bytes": 1517,
+      "sha256": "53d37b35ffc155db65c547f8900a54a535ea17a42c7b978a76dd9e738f56489e"
+    },
+    "geopb/kml/86.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08712023/condicoes/86/fa13427c699c40d19c44e838dc0c5788.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:33Z",
+      "bytes": 1490,
+      "sha256": "664fbc51140cfced9485c7012f8d95f754698e06876ebdc1c4dffea51a2aef51"
+    },
+    "geopb/kml/96.kml": {
+      "url": "https://download.tce.pb.gov.br/geopb/826/obras/08682023/condicoes/96/fb3104ad424b482cbcc3820e4898fcf7.kml",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:40:35Z",
+      "bytes": 1490,
+      "sha256": "8f94594dbc81d840cd43f80173be9d793dd7ba0194a8440d72da1f8a6d492f24"
+    },
+    "geopb/medicoes-jp.json": {
+      "url": "https://geopb.tce.pb.gov.br/api/v1/obras/{id}/medicoes",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:37:36Z",
+      "bytes": 8644626,
+      "sha256": "2dac25df907c1813678f93b0bf820d7cd05439daa12c62a9a26f04dc9c0cfc65"
+    },
+    "geopb/obras-jp.json": {
+      "url": "https://geopb.tce.pb.gov.br/api/v1/obras/listaCompleta/ (filtrado: municipioId 96, órgãos municipais)",
+      "fonte": "TCE-PB - GeoPB (georreferenciamento de obras públicas), API pública",
+      "baixado_em": "2026-12-28T20:28:30Z",
+      "bytes": 10749035,
+      "sha256": "05259a44c03c21118a445f5449117e86ead95ae40d67b661b19b5265dd04e3b9"
+    },
+    "tce_pb/despesas-2021.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2021.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
+      "baixado_em": "2026-12-28T20:31:04Z",
+      "bytes": 2308894,
+      "sha256": "ac004635fcba33c795d6006f415ac91ee962a589c559ad495df56becda501eaf"
+    },
+    "tce_pb/despesas-2022.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2022.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
+      "baixado_em": "2026-12-28T20:31:09Z",
+      "bytes": 2588227,
+      "sha256": "6bcfcfe037487c9328f1ce2b6503caa8a523c85f449e799d7713433d714e220a"
+    },
+    "tce_pb/despesas-2023.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2023.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
+      "baixado_em": "2026-12-28T20:31:14Z",
+      "bytes": 2883251,
+      "sha256": "c49e1be6e7819adbeed241f3631dc4b1633a3d68096619767637265f7ae2c84d"
+    },
+    "tce_pb/despesas-2024.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2024.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
+      "baixado_em": "2026-12-28T20:31:18Z",
+      "bytes": 3120860,
+      "sha256": "257a5d47aa0fab5f40c3c339fc994bdd18d2bee939a4ce245601fb9a071f313a"
+    },
+    "tce_pb/despesas-2025.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2025.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
+      "baixado_em": "2026-12-28T20:31:25Z",
+      "bytes": 4047753,
+      "sha256": "5a5e0ca297cc559f0c494bf173645534f22c2df40d5e0a28d6b5d576be6e5c4b"
+    },
+    "tce_pb/despesas-2026.zip": {
+      "url": "https://download.tce.pb.gov.br/dados-abertos/dados-por-municipio/095/despesas/despesas-2026.zip",
+      "fonte": "TCE-PB - Dados Abertos do SAGRES - Despesas por município",
+      "baixado_em": "2026-12-28T20:31:30Z",
+      "bytes": 3857431,
+      "sha256": "f04d601644bd91a8779fa9015e0a66a85c793b525d021b0403d9fcd964155e34"
+    }
+  }
+}

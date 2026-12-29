@@ -48,7 +48,7 @@ def main(modo: str = "camara") -> None:
     }
     if modo == "completo":
         print("Atualização automática completa: SAPL da Câmara, despesas, folha e licitações do TCE-PB, IPCA e população "
-              "(IBGE) e SICONFI.\n")
+              "(IBGE), SICONFI, obras (GeoPB) e previdência.\n")
     else:
         print("Atualização automática dos dados da Câmara (SAPL e despesas do TCE-PB do ano corrente).\n")
     print(f"Comparação com `{REF}`.\n")
@@ -87,6 +87,17 @@ def main(modo: str = "camara") -> None:
         a, d = _meta("metadados.json", Path("data/processed/licitacoes"))
         print(f"Licitações do Executivo (TCE-PB): {a.get('licitacoes', '?')} → {d.get('licitacoes')}, homologadas até "
               f"{d.get('ultima_homologacao')}; recorte do CNPJ (Receita, manual): {d.get('receita_cnpj')}.")
+        a, d = _meta("metadados.json", Path("data/processed/orcamento"))
+        tot = pd.read_csv("data/processed/orcamento/orcamento_total.csv").iloc[-1]
+        print(f"Orçamento por função (RREO Anexo 02): {len(a.get('anos', []))} → {len(d.get('anos', []))} anos; "
+              f"{int(tot['ano'])} até o {int(tot['bimestre'])}º bimestre.")
+        a, d = _meta("metadados.json", Path("data/processed/obras"))
+        ca, cd = a.get("checagens", {}), d["checagens"]
+        print(f"Obras (GeoPB): {ca.get('obras', '?')} → {cd['obras']}; com empenho ligado: "
+              f"{ca.get('obras_com_empenho', '?')} → {cd['obras_com_empenho']}.")
+        a, d = _meta("metadados.json", Path("data/processed/previdencia"))
+        print(f"Previdência: CRP até {(a.get('crp_meses') or ['?', '?'])[1]} → até {d['crp_meses'][1]}; "
+              f"Suplemento {d['suplemento']}.")
     else:
         print(f"Folha, despesas por órgão e RGF não são atualizados nesta rodada (folha até "
               f"{d.get('ultimo_mes_folha')}); a rodada mensal (dia 15) atualiza.")
