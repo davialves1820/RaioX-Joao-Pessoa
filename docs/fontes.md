@@ -45,3 +45,21 @@ licença**, por isso ele só entra onde não há alternativa oficial acessível,
 | **Coordenadas de 3 escolas** que o INEP publica sem localização | o INEP atual não tem a coordenada | só coordenadas que não se repetem em outras escolas (o geodata-jp põe 12 escolas num mesmo ponto genérico, descartado) |
 
 Os parques, que antes também vinham do geodata-jp, agora vêm do shapefile oficial do Filipeia, idêntico ao anterior.
+
+## Temas sem fonte acessível
+
+Temas da seção Prefeitura que ficam fora do painel por falta de uma fonte oficial acessível
+([issue #60](https://github.com/davialves1820/RaioX-Joao-Pessoa/issues/60)). O painel mostra a lacuna e o
+motivo na aba *Sobre os dados* da página Prefeitura; nada é estimado no lugar. Investigação de 29/12/2026:
+
+| Tema | Onde é publicado | O que foi tentado | Resultado |
+|---|---|---|---|
+| Decretos e portarias | Diário Oficial do Município (Semanário Oficial), no portal da Prefeitura; as edições recentes são assinadas na plataforma 1Doc | portal `joaopessoa.pb.gov.br` | HTTP 403 (firewall contra acesso automatizado), o mesmo bloqueio do Filipeia |
+| | | plataforma 1Doc (`joaopessoa.1doc.com.br`) | exige login; só a verificação de assinatura de um documento é pública |
+| | | [Querido Diário](https://queridodiario.org.br/) (Open Knowledge Brasil), API pública, território 2507507 | cópias de 4.219 edições, de 04/01/2013 a 18/06/2026 (sem edições novas desde então); as edições recentes são imagens escaneadas (a de 18/06/2026 tem 42 páginas e 17 mil caracteres de texto, sem nenhum decreto legível), e o texto extraído mistura o expediente de gestões diferentes. Ler as imagens (OCR) daria uma lista com erros e sem garantia de estar completa. A API respondeu com erro (520, 403 ou tempo esgotado) em cerca de metade das consultas |
+| Frota de veículos | Portal da Transparência da Prefeitura | `transparencia.joaopessoa.pb.gov.br` | HTTP 403 |
+| | | dados abertos do TCE-PB (repositório `download.tce.pb.gov.br/dados-abertos`, município 095) | só há despesas, receitas, servidores e licitações; nenhum conjunto de frota |
+
+Caminhos possíveis: um pedido pela Lei de Acesso à Informação (e-SIC da Prefeitura) com a lista em planilha, ou
+uma nova fonte oficial acessível. Se o Querido Diário voltar a receber edições com texto, os decretos podem ser
+extraídos de lá, conferindo cada um com o PDF de origem.

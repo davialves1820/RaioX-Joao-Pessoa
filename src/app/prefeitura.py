@@ -708,7 +708,8 @@ def aba_leis(lei: dict) -> None:
     leis, meta = lei["leis"], lei["meta"]
     st.caption(_md(f"Leis aprovadas pela Câmara e sancionadas pelo prefeito, de {meta['ano_inicial']} em diante, como "
                    "registradas no SAPL da Câmara. A página da Câmara traz também resoluções, decretos legislativos e "
-                   "a tramitação de cada projeto."))
+                   "a tramitação de cada projeto. Decretos e portarias do prefeito não estão aqui: o motivo está em "
+                   "*Sobre os dados*, em \"O que ainda não está aqui\"."))
     anos = [dl_leis.TODOS] + sorted(leis["ano"].unique(), reverse=True)
     tipos = [dl_leis.TODOS] + [t for t in ["Lei", "Lei Complementar", "Emenda à Lei Orgânica"] if t in set(leis["tipo"])]
     origens = [dl_leis.TODOS] + [dl_leis.ROTULO_ORIGEM[o] for o in dl_leis.ORDEM_ORIGEM if o in set(leis["origem"])]
@@ -772,8 +773,40 @@ def aba_leis(lei: dict) -> None:
     _lista_leis(dl_leis.emendas_lom(leis))
 
 
+# Temas da seção Prefeitura sem fonte oficial acessível (issue #60; investigação em docs/fontes.md).
+LACUNAS = [
+    ("Decretos e portarias",
+     "Diário Oficial do Município (Semanário Oficial), no portal da Prefeitura; as edições recentes são assinadas "
+     "na plataforma 1Doc",
+     "o portal bloqueia acesso automatizado (HTTP 403), e o 1Doc só abre com login. As cópias do Querido Diário "
+     "vão até 18/06/2026, e as edições recentes são imagens escaneadas, sem texto: ler as imagens daria uma lista "
+     "com erros e sem garantia de estar completa"),
+    ("Frota de veículos",
+     "Portal da Transparência da Prefeitura",
+     "o portal bloqueia acesso automatizado (HTTP 403), e os dados abertos do TCE-PB não têm a frota (só despesas, "
+     "receitas, folha e licitações)"),
+]
+QUERIDO_DIARIO = "https://queridodiario.org.br/"
+
+
+def lacunas() -> None:
+    """Temas sem fonte acessível: o que falta, por quê e onde procurar (nada é estimado no lugar)."""
+    st.markdown("#### O que ainda não está aqui")
+    linhas = "\n".join(f"| **{tema_}** | {onde} | {motivo} |" for tema_, onde, motivo in LACUNAS)
+    st.markdown("| Tema | Onde é publicado | Por que não está no painel |\n|---|---|---|\n" + linhas)
+    st.markdown(
+        f"- **Para consultar um decreto ou portaria:** o [Querido Diário]({QUERIDO_DIARIO}), projeto da Open "
+        "Knowledge Brasil, guarda cópias do Diário Oficial de João Pessoa de 2013 a 18/06/2026 (escolha o "
+        "município na pesquisa). A busca por palavra não encontra o que está nas edições escaneadas.\n"
+        "- **Para pedir os dados:** a Lei de Acesso à Informação (Lei 12.527/2011) permite pedir à Prefeitura, "
+        "pelo Serviço de Informação ao Cidadão (e-SIC), a lista de decretos, de portarias ou da frota em planilha.\n"
+        "- Se você conhece uma fonte oficial acessível para esses temas, a contribuição é bem-vinda no "
+        "[repositório do projeto](https://github.com/davialves1820/RaioX-Joao-Pessoa/issues/60).")
+
+
 def aba_sobre(dados: dict) -> None:
     meta = dados["meta"]
+    lacunas()
     st.markdown("#### Fontes")
     st.markdown(
         "- **Tribunal Superior Eleitoral**, [Portal de Dados Abertos](https://dadosabertos.tse.jus.br/), eleição de "
@@ -785,6 +818,10 @@ def aba_sobre(dados: dict) -> None:
         "- **Receita Federal, dados abertos do CNPJ:** situação, atividade, data de abertura e quadro de sócios das "
         "empresas vencedoras (recorte manual, atualizado a cada trimestre).\n"
         "- **Câmara Municipal, SAPL:** leis municipais de 2021 em diante, com o autor do projeto de origem.\n"
+        "- **TCE-PB, GeoPB:** obras cadastradas pelos órgãos municipais, com situação, localização e medições; "
+        "os empenhos das obras vêm do SAGRES.\n"
+        "- **Ministério da Previdência Social:** Suplemento do Servidor Público e situação mensal do CRP do "
+        "regime próprio dos servidores (IPM).\n"
         "- **Tesouro Nacional, SICONFI:** Relatório de Gestão Fiscal do Executivo, para conferir a folha.")
     st.markdown("#### Regras")
     st.markdown(
