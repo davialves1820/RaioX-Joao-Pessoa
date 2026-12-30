@@ -16,7 +16,7 @@ Página **"Prefeitura"** (`/prefeitura`), em abas:
 - **Campanha:** receitas de cada candidato por origem (Fundo Partidário, Fundo Eleitoral, partido, pessoas físicas,
   recursos próprios), despesas contratadas e despesas por tipo de gasto;
 - **Bens declarados:** bens do prefeito e do vice eleitos, por tipo;
-- **Sobre os dados:** fontes, regras e limitações.
+- **Sobre os dados:** o que ainda não está no painel (decretos, portarias e frota, sem fonte acessível; ver [Fontes](fontes.md#temas-sem-fonte-acessível)), fontes, regras e limitações.
 
 Tabelas e listas, sem gráficos. Candidatos aparecem em ordem de votos só no resultado da eleição; nas demais
 tabelas, em ordem alfabética. O painel mostra o **número de doações** de pessoas físicas, não o de doadores, porque
